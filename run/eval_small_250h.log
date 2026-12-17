@@ -1,0 +1,32 @@
+﻿python.exe : d:\learning\audio_sed_detection\train\kws\src\eval_far.py:56: FutureWarning: You are using `torch.load` wi
+th `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to
+ construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/py
+torch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_onl
+y` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects wil
+l no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.seriali
+zation.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full
+ control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+所在位置 行:15 字符: 991
++ ... NG='utf-8'; & D:\LenovoSoftstore\Install\anaconda3\python.exe "d:\lea ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (d:\learning\aud...mental feature.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  state = torch.load(ckpt_path, map_location="cpu")
+[model] ctc_small.pt (arch=small, dev_loss=0.4254)
+d:\learning\audio_sed_detection\train\kws\src\eval_far.py:101: FutureWarning: `torch.cuda.amp.autocast(args...)` is dep
+recated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.no_grad(), torch.cuda.amp.autocast(enabled=device.type == "cuda"):
+[eval] 关键词 18 个, 负样本 155000 条
+[neg] 块 0: 累计 0.1 小时, 候选点 2652 个
+d:\learning\audio_sed_detection\train\kws\src\eval_far.py:101: FutureWarning: `torch.cuda.amp.autocast(args...)` is dep
+recated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.no_grad(), torch.cuda.amp.autocast(enabled=device.type == "cuda"):
+[neg] 块 5: 累计 0.5 小时, 候选点 6992 个
+[neg] 块 10: 累计 0.9 小时, 候选点 7553 个
+[neg] 块 15: 累计 1.3 小时, 候选点 10272 个
+[neg] 块 20: 累计 1.8 小时, 候选点 12396 个
+[neg] 块 25: 累计 2.2 小时, 候选点 14609 个
+[neg] 块 30: 累计 2.6 小时, 候选点 18249 个
+[neg] 块 35: 累计 3.0 小时, 候选点 21414 个
+[neg] 块 40: 累计 3.4 小时, 候选点 24363 个

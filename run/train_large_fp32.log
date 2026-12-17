@@ -1,0 +1,40 @@
+﻿python.exe : d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args.
+..)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+所在位置 行:15 字符: 991
++ ... NG='utf-8'; & D:\LenovoSoftstore\Install\anaconda3\python.exe "d:\lea ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (d:\learning\aud...uda')` instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+[assets] units=154 cmvn=True noise=200400帧
+[data] 并入补充正样本 360 条
+[model] arch=large 参数量 4777.6 K
+d:\learning\audio_sed_detection\train\kws\src\train_ctc.py:202: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is 
+deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=device.type == "cuda" and TRAIN["amp"])
+[train] arch=large amp=False batch=96 max_frames=36000
+d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is depre
+cated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is depre
+cated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is depre
+cated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is depre
+cated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is depre
+cated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is depre
+cated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+d:\learning\audio_sed_detection\train\kws\src\train_ctc.py:149: FutureWarning: `torch.cuda.amp.autocast(args...)` is de
+precated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=use_amp):
+[train] ep0 step100 loss=21.4084 lr=5.05e-05
+[train] ep0 step200 loss=4.6678 lr=1.00e-04
+[train] ep0 step300 loss=4.5015 lr=1.50e-04

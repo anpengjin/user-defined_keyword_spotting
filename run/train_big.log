@@ -1,0 +1,68 @@
+﻿python.exe : d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args.
+..)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+所在位置 行:15 字符: 991
++ ... NG='utf-8'; & D:\LenovoSoftstore\Install\anaconda3\python.exe "d:\lea ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (d:\learning\aud...uda')` instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+[assets] units=154 cmvn=True noise=200400帧
+[data] 并入补充正样本 360 条
+[model] arch=big 参数量 4169.9 K
+d:\learning\audio_sed_detection\train\kws\src\train_ctc.py:204: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is 
+deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=device.type == "cuda" and TRAIN["amp"])
+[train] arch=big amp=True batch=40 max_frames=16000
+d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is depre
+cated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is depre
+cated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is depre
+cated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is depre
+cated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is depre
+cated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is depre
+cated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+d:\learning\audio_sed_detection\train\kws\src\train_ctc.py:151: FutureWarning: `torch.cuda.amp.autocast(args...)` is de
+precated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=use_amp):
+D:\LenovoSoftstore\Install\anaconda3\Lib\site-packages\torch\optim\lr_scheduler.py:224: UserWarning: Detected call of `
+lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order:
+ `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value o
+f the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rat
+e
+  warnings.warn(
+[train] ep0 step100 loss=18.8838 lr=5.05e-05
+[train] ep0 step200 loss=4.5235 lr=1.00e-04
+[train] ep0 step300 loss=4.5734 lr=1.50e-04
+[train] ep0 step400 loss=4.4953 lr=2.00e-04
+[train] ep0 step500 loss=4.4847 lr=2.51e-04
+[train] ep0 step600 loss=4.5027 lr=3.00e-04
+[train] ep0 step700 loss=4.4698 lr=3.51e-04
+[train] ep0 step800 loss=4.3756 lr=4.00e-04
+[train] ep0 step900 loss=4.3651 lr=4.00e-04
+[train] ep0 step1000 loss=4.2333 lr=4.00e-04
+[train] ep0 step1100 loss=4.2749 lr=4.00e-04
+[train] ep0 step1200 loss=4.2289 lr=4.00e-04
+[train] ep0 step1300 loss=4.4776 lr=4.00e-04
+[train] ep0 step1400 loss=4.2676 lr=4.00e-04
+[train] ep0 step1500 loss=4.5139 lr=4.00e-04
+[train] ep0 step1600 loss=4.3906 lr=4.00e-04
+[train] ep0 step1700 loss=4.8958 lr=4.00e-04
+[train] ep0 step1800 loss=4.3398 lr=3.99e-04
+[train] ep0 step1900 loss=4.2148 lr=3.99e-04
+[train] ep0 step2000 loss=4.1670 lr=3.99e-04
+[train] ep0 step2100 loss=4.2296 lr=3.99e-04
+[train] ep0 step2200 loss=4.5345 lr=3.99e-04
+[train] ep0 step2300 loss=4.1791 lr=3.99e-04
+[train] ep0 step2400 loss=4.2589 lr=3.99e-04
+[train] ep0 step2500 loss=4.2161 lr=3.98e-04

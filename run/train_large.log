@@ -1,0 +1,112 @@
+﻿[assets] units=154 cmvn=True noise=200400帧
+[model] arch=large 参数量 4777.6 K
+python.exe : d:\learning\audio_sed_detection\train\kws\src\train_ctc.py:193: FutureWarning: `torch.cuda.amp.GradScaler(
+args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+所在位置 行:15 字符: 991
++ ... NG='utf-8'; & D:\LenovoSoftstore\Install\anaconda3\python.exe "d:\lea ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (d:\learning\aud...s...)` instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  scaler = torch.cuda.amp.GradScaler(enabled=device.type == "cuda")
+d:\learning\audio_sed_detection\train\kws\src\train_ctc.py:140: FutureWarning: `torch.cuda.amp.autocast(args...)` is de
+precated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=device.type == "cuda"):
+D:\LenovoSoftstore\Install\anaconda3\Lib\site-packages\torch\optim\lr_scheduler.py:224: UserWarning: Detected call of `
+lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order:
+ `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value o
+f the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rat
+e
+  warnings.warn(
+[train] ep0 step100 loss=20.1712 lr=5.05e-05
+[train] ep0 step200 loss=4.5831 lr=1.00e-04
+[train] ep0 step300 loss=4.5799 lr=1.50e-04
+[train] ep0 step400 loss=4.4971 lr=2.00e-04
+[train] ep0 step500 loss=4.5581 lr=2.51e-04
+[train] ep0 step600 loss=4.2301 lr=3.00e-04
+[train] ep0 step700 loss=4.3376 lr=3.51e-04
+[train] ep0 step800 loss=4.1444 lr=4.00e-04
+[train] ep0 step900 loss=4.2087 lr=4.00e-04
+[train] ep0 step1000 loss=4.2057 lr=4.00e-04
+[train] ep0 step1100 loss=4.3324 lr=4.00e-04
+[train] ep0 step1200 loss=4.2841 lr=4.00e-04
+[train] ep0 step1300 loss=4.2291 lr=4.00e-04
+[train] ep0 step1400 loss=4.2560 lr=4.00e-04
+[train] ep0 step1500 loss=4.4829 lr=4.00e-04
+[train] ep0 step1600 loss=4.3813 lr=4.00e-04
+[train] ep0 step1700 loss=4.2203 lr=4.00e-04
+[train] ep0 step1800 loss=4.1971 lr=3.99e-04
+[train] ep0 step1900 loss=4.2646 lr=3.99e-04
+[train] ep0 step2000 loss=4.2205 lr=3.99e-04
+[train] ep0 step2100 loss=4.5222 lr=3.99e-04
+[train] ep0 step2200 loss=4.2118 lr=3.99e-04
+[train] ep0 step2300 loss=4.2033 lr=3.99e-04
+[train] ep0 step2400 loss=4.6124 lr=3.99e-04
+[train] ep0 step2500 loss=4.1998 lr=3.98e-04
+[train] ep0 step2600 loss=4.1666 lr=3.98e-04
+[train] ep0 step2700 loss=4.4952 lr=3.98e-04
+[train] ep0 step2800 loss=4.4710 lr=3.98e-04
+[train] ep0 step2900 loss=4.2326 lr=3.98e-04
+[train] ep0 step3000 loss=4.2625 lr=3.97e-04
+[epoch] 0 dev_loss=4.5202 用时 9.4 分钟
+[ckpt] 保存 d:\learning\audio_sed_detection\train\kws\run\ctc_large.pt (dev_loss=4.5202)
+[train] ep1 step3100 loss=4.2517 lr=3.97e-04
+[train] ep1 step3200 loss=4.2184 lr=3.97e-04
+[train] ep1 step3300 loss=4.2715 lr=3.97e-04
+[train] ep1 step3400 loss=4.2434 lr=3.96e-04
+[train] ep1 step3500 loss=4.3603 lr=3.96e-04
+[train] ep1 step3600 loss=4.1662 lr=3.96e-04
+[train] ep1 step3700 loss=4.3374 lr=3.95e-04
+[train] ep1 step3800 loss=4.3144 lr=3.95e-04
+[train] ep1 step3900 loss=4.1597 lr=3.95e-04
+[train] ep1 step4000 loss=4.2406 lr=3.94e-04
+[train] ep1 step4100 loss=4.2011 lr=3.94e-04
+[train] ep1 step4200 loss=4.2427 lr=3.94e-04
+[train] ep1 step4300 loss=4.3739 lr=3.93e-04
+[train] ep1 step4400 loss=4.3586 lr=3.93e-04
+[train] ep1 step4500 loss=4.3328 lr=3.92e-04
+[train] ep1 step4600 loss=4.1589 lr=3.92e-04
+[train] ep1 step4700 loss=4.1507 lr=3.92e-04
+[train] ep1 step4800 loss=4.3536 lr=3.91e-04
+[train] ep1 step4900 loss=4.5988 lr=3.91e-04
+[train] ep1 step5000 loss=4.2803 lr=3.90e-04
+[train] ep1 step5100 loss=4.1964 lr=3.90e-04
+[train] ep1 step5200 loss=4.3600 lr=3.89e-04
+[train] ep1 step5300 loss=4.5190 lr=3.89e-04
+[train] ep1 step5400 loss=4.3104 lr=3.88e-04
+[train] ep1 step5500 loss=4.3816 lr=3.88e-04
+[train] ep1 step5600 loss=4.2055 lr=3.87e-04
+[train] ep1 step5700 loss=4.7428 lr=3.87e-04
+[train] ep1 step5800 loss=4.2211 lr=3.86e-04
+[train] ep1 step5900 loss=4.4635 lr=3.86e-04
+[train] ep1 step6000 loss=4.2410 lr=3.85e-04
+[epoch] 1 dev_loss=4.4628 用时 9.0 分钟
+[ckpt] 保存 d:\learning\audio_sed_detection\train\kws\run\ctc_large.pt (dev_loss=4.4628)
+[train] ep2 step6100 loss=4.1826 lr=3.85e-04
+[train] ep2 step6200 loss=4.3839 lr=3.84e-04
+[train] ep2 step6300 loss=4.2501 lr=3.83e-04
+[train] ep2 step6400 loss=4.3037 lr=3.83e-04
+[train] ep2 step6500 loss=4.5348 lr=3.82e-04
+[train] ep2 step6600 loss=4.2988 lr=3.82e-04
+[train] ep2 step6700 loss=4.2179 lr=3.81e-04
+[train] ep2 step6800 loss=4.4271 lr=3.80e-04
+[train] ep2 step6900 loss=4.4548 lr=3.80e-04
+[train] ep2 step7000 loss=4.2553 lr=3.79e-04
+[train] ep2 step7100 loss=4.3262 lr=3.78e-04
+[train] ep2 step7200 loss=4.7176 lr=3.78e-04
+[train] ep2 step7300 loss=4.2115 lr=3.77e-04
+[train] ep2 step7400 loss=4.5144 lr=3.76e-04
+[train] ep2 step7500 loss=4.2581 lr=3.76e-04
+[train] ep2 step7600 loss=4.4539 lr=3.75e-04
+[train] ep2 step7700 loss=4.2573 lr=3.74e-04
+[train] ep2 step7800 loss=4.4153 lr=3.73e-04
+[train] ep2 step7900 loss=4.3306 lr=3.73e-04
+[train] ep2 step8000 loss=4.2525 lr=3.72e-04
+[train] ep2 step8100 loss=4.2247 lr=3.71e-04
+[train] ep2 step8200 loss=4.2609 lr=3.70e-04
+[train] ep2 step8300 loss=4.6378 lr=3.70e-04
+[train] ep2 step8400 loss=4.3286 lr=3.69e-04
+[train] ep2 step8500 loss=4.1744 lr=3.68e-04
+[train] ep2 step8600 loss=4.2395 lr=3.67e-04
+[train] ep2 step8700 loss=4.2000 lr=3.66e-04
+[train] ep2 step8800 loss=4.2545 lr=3.66e-04

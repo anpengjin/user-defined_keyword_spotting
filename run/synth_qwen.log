@@ -1,0 +1,743 @@
+﻿python.exe : 'sox' is not recognized as an internal or external command,
+所在位置 行:15 字符: 1037
++ ... NG='utf-8'; & .\.venv_tts\Scripts\python.exe "d:\learning\audio_sed_d ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ('sox' is not re...ternal command,:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+operable program or batch file.
+SoX could not be found!
+
+    If you do not have SoX, proceed here:
+     - - - http://sox.sourceforge.net/ - - -
+
+    If you do (or think that you should) have SoX, double-check your
+    path variables.
+    
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+[qwen-tts] 使用音色 5 个: ['vivian', 'serena', 'uncle_fu', 'dylan', 'eric']
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 救命 | 1.68s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 救命！ | 1.52s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 救命啊 | 1.76s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 快来人，救命 | 2.08s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 救命 | 0.96s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 救命！ | 0.88s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 救命啊 | 1.52s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 快来人，救命 | 2.48s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 救命 | 1.28s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 救命！ | 2.00s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 救命啊 | 2.16s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 快来人，救命 | 2.00s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 救命 | 1.28s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 救命！ | 1.36s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 救命啊 | 1.28s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 快来人，救命 | 1.92s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 救命 | 1.04s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 救命！ | 1.28s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 救命啊 | 1.36s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 快来人，救命 | 1.76s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 打死你 | 2.08s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 打死你！ | 1.68s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 打死你啊 | 1.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 快来人，打死你 | 2.16s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 打死你 | 1.36s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 打死你！ | 1.12s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 打死你啊 | 1.44s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 快来人，打死你 | 1.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 打死你 | 3.84s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 打死你！ | 1.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 打死你啊 | 4.32s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 快来人，打死你 | 2.64s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 打死你 | 1.20s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 打死你！ | 1.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 打死你啊 | 2.24s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 快来人，打死你 | 2.40s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 打死你 | 1.36s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 打死你！ | 0.80s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 打死你啊 | 0.80s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 快来人，打死你 | 1.92s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 弄死你 | 2.08s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 弄死你！ | 1.76s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 弄死你啊 | 2.96s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 快来人，弄死你 | 2.88s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 弄死你 | 1.20s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 弄死你！ | 1.36s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 弄死你啊 | 1.44s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 快来人，弄死你 | 2.08s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 弄死你 | 2.72s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 弄死你！ | 1.76s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 弄死你啊 | 3.12s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 快来人，弄死你 | 2.48s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 弄死你 | 1.76s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 弄死你！ | 1.52s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 弄死你啊 | 1.44s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 快来人，弄死你 | 1.92s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 弄死你 | 1.04s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 弄死你！ | 1.20s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 弄死你啊 | 0.80s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 快来人，弄死你 | 1.84s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 打架了 | 2.08s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 打架了！ | 1.84s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 打架了啊 | 1.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 快来人，打架了 | 2.40s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 打架了 | 1.44s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 打架了！ | 1.20s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 打架了啊 | 1.44s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 快来人，打架了 | 2.16s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 打架了 | 1.76s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 打架了！ | 2.24s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 打架了啊 | 2.16s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 快来人，打架了 | 4.32s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 打架了 | 1.52s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 打架了！ | 1.84s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 打架了啊 | 2.00s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 快来人，打架了 | 2.40s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 打架了 | 0.88s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 打架了！ | 1.04s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 打架了啊 | 1.20s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 快来人，打架了 | 2.32s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 我要报警 | 1.84s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 我要报警！ | 1.92s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 我要报警啊 | 2.16s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 快来人，我要报警 | 2.72s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 我要报警 | 1.36s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 我要报警！ | 1.12s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 我要报警啊 | 1.68s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 快来人，我要报警 | 2.64s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 我要报警 | 4.00s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 我要报警！ | 2.32s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 我要报警啊 | 2.72s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 快来人，我要报警 | 3.52s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 我要报警 | 1.68s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 我要报警！ | 1.28s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 我要报警啊 | 2.08s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 快来人，我要报警 | 2.88s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 我要报警 | 0.96s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 我要报警！ | 1.92s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 我要报警啊 | 1.92s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 快来人，我要报警 | 1.68s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 打死他 | 1.68s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 打死他！ | 2.48s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 打死他啊 | 2.08s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 快来人，打死他 | 2.24s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 打死他 | 1.36s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 打死他！ | 1.28s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 打死他啊 | 1.20s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 快来人，打死他 | 1.76s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 打死他 | 3.04s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 打死他！ | 2.40s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 打死他啊 | 2.08s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 快来人，打死他 | 2.40s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 打死他 | 1.84s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 打死他！ | 2.00s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 打死他啊 | 2.88s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 快来人，打死他 | 2.40s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 打死他 | 0.72s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 打死他！ | 1.44s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 打死他啊 | 1.28s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 快来人，打死他 | 1.84s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 别打我 | 2.00s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 别打我！ | 1.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 别打我啊 | 1.84s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 快来人，别打我 | 2.48s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 别打我 | 1.28s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 别打我！ | 1.12s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 别打我啊 | 1.52s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 快来人，别打我 | 2.16s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 别打我 | 1.76s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 别打我！ | 2.24s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 别打我啊 | 2.08s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 快来人，别打我 | 3.52s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 别打我 | 1.52s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 别打我！ | 1.52s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 别打我啊 | 1.76s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 快来人，别打我 | 2.40s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 别打我 | 1.12s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 别打我！ | 1.04s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 别打我啊 | 1.28s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 快来人，别打我 | 1.52s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 别打了 | 1.76s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 别打了！ | 1.04s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 别打了啊 | 2.00s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 快来人，别打了 | 2.24s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 别打了 | 1.12s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 别打了！ | 1.36s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 别打了啊 | 1.20s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 快来人，别打了 | 1.84s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 别打了 | 2.32s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 别打了！ | 1.52s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 别打了啊 | 1.68s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 快来人，别打了 | 2.16s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 别打了 | 1.20s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 别打了！ | 1.76s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 别打了啊 | 1.68s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 快来人，别打了 | 2.24s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 别打了 | 1.28s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 别打了！ | 2.00s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 别打了啊 | 1.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 快来人，别打了 | 1.68s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 往死里打 | 1.68s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 往死里打！ | 2.32s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 往死里打啊 | 1.68s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 快来人，往死里打 | 2.48s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 往死里打 | 1.44s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 往死里打！ | 1.44s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 往死里打啊 | 1.84s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 快来人，往死里打 | 2.16s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 往死里打 | 4.88s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 往死里打！ | 1.68s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 往死里打啊 | 2.80s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 快来人，往死里打 | 2.96s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 往死里打 | 1.36s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 往死里打！ | 2.16s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 往死里打啊 | 1.76s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 快来人，往死里打 | 2.32s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 往死里打 | 1.28s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 往死里打！ | 1.44s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 往死里打啊 | 2.08s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 快来人，往死里打 | 2.16s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 打不死你 | 1.76s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 打不死你！ | 1.68s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 打不死你啊 | 2.00s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 快来人，打不死你 | 2.80s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 打不死你 | 1.52s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 打不死你！ | 1.52s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 打不死你啊 | 1.44s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 快来人，打不死你 | 2.16s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 打不死你 | 6.56s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 打不死你！ | 3.04s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 打不死你啊 | 2.80s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 快来人，打不死你 | 3.28s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 打不死你 | 1.28s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 打不死你！ | 1.36s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 打不死你啊 | 1.76s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 快来人，打不死你 | 2.48s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 打不死你 | 0.88s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 打不死你！ | 1.12s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 打不死你啊 | 1.44s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 快来人，打不死你 | 2.24s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 谁来救救我 | 2.48s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 谁来救救我！ | 2.72s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 谁来救救我啊 | 2.24s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 快来人，谁来救救我 | 3.84s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 谁来救救我 | 1.76s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 谁来救救我！ | 1.92s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 谁来救救我啊 | 2.00s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 快来人，谁来救救我 | 2.56s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 谁来救救我 | 3.52s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 谁来救救我！ | 2.56s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 谁来救救我啊 | 2.88s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 快来人，谁来救救我 | 3.84s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 谁来救救我 | 1.84s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 谁来救救我！ | 1.84s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 谁来救救我啊 | 2.80s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 快来人，谁来救救我 | 2.64s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 谁来救救我 | 1.28s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 谁来救救我！ | 1.76s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 谁来救救我啊 | 1.76s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 快来人，谁来救救我 | 2.48s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 你服不服 | 2.32s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 你服不服！ | 2.40s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 你服不服啊 | 2.24s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 快来人，你服不服 | 2.40s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 你服不服 | 1.28s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 你服不服！ | 1.28s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 你服不服啊 | 1.52s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 快来人，你服不服 | 2.16s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 你服不服 | 2.08s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 你服不服！ | 2.16s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 你服不服啊 | 2.64s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 快来人，你服不服 | 2.72s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 你服不服 | 2.24s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 你服不服！ | 2.48s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 你服不服啊 | 1.84s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 快来人，你服不服 | 2.72s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 你服不服 | 1.20s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 你服不服！ | 0.80s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 你服不服啊 | 0.96s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 快来人，你服不服 | 1.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 你去死 | 1.52s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 你去死！ | 1.68s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 你去死啊 | 1.76s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 快来人，你去死 | 2.40s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 你去死 | 1.20s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 你去死！ | 1.44s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 你去死啊 | 1.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 快来人，你去死 | 2.16s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 你去死 | 2.48s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 你去死！ | 1.36s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 你去死啊 | 2.96s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 快来人，你去死 | 3.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 你去死 | 1.84s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 你去死！ | 2.40s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 你去死啊 | 2.08s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 快来人，你去死 | 2.40s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 你去死 | 0.88s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 你去死！ | 0.80s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 你去死啊 | 1.04s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 快来人，你去死 | 2.72s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 求求你 | 2.00s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 求求你！ | 2.08s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 求求你啊 | 2.40s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 快来人，求求你 | 2.56s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 求求你 | 1.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 求求你！ | 1.36s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 求求你啊 | 1.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 快来人，求求你 | 1.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 求求你 | 20.24s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 求求你！ | 1.20s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 求求你啊 | 2.40s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 快来人，求求你 | 3.52s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 求求你 | 1.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 求求你！ | 1.68s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 求求你啊 | 1.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 快来人，求求你 | 2.40s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 求求你 | 1.44s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 求求你！ | 0.80s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 求求你啊 | 1.04s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 快来人，求求你 | 1.76s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 凶什么凶 | 1.92s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 凶什么凶！ | 1.84s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 凶什么凶啊 | 2.80s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 快来人，凶什么凶 | 2.32s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 凶什么凶 | 1.44s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 凶什么凶！ | 1.36s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 凶什么凶啊 | 2.32s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 快来人，凶什么凶 | 2.08s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 凶什么凶 | 2.56s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 凶什么凶！ | 2.64s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 凶什么凶啊 | 5.20s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 快来人，凶什么凶 | 2.56s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 凶什么凶 | 1.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 凶什么凶！ | 1.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 凶什么凶啊 | 2.00s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 快来人，凶什么凶 | 2.64s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 凶什么凶 | 2.32s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 凶什么凶！ | 2.00s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 凶什么凶啊 | 2.16s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 快来人，凶什么凶 | 2.32s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 什么素质 | 1.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 什么素质！ | 2.48s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 什么素质啊 | 2.00s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 快来人，什么素质 | 2.56s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 什么素质 | 1.28s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 什么素质！ | 1.52s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 什么素质啊 | 1.76s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 快来人，什么素质 | 2.16s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 什么素质 | 2.40s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 什么素质！ | 1.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 什么素质啊 | 1.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 快来人，什么素质 | 3.52s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 什么素质 | 1.76s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 什么素质！ | 1.76s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 什么素质啊 | 1.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 快来人，什么素质 | 2.08s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 什么素质 | 1.04s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 什么素质！ | 1.20s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 什么素质啊 | 1.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 快来人，什么素质 | 1.84s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 有没有道德 | 1.92s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 有没有道德！ | 1.84s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 有没有道德啊 | 1.84s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 快来人，有没有道德 | 3.04s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 有没有道德 | 1.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 有没有道德！ | 1.84s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 有没有道德啊 | 1.44s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 快来人，有没有道德 | 2.32s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 有没有道德 | 2.08s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 有没有道德！ | 2.24s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 有没有道德啊 | 3.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 快来人，有没有道德 | 3.28s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 有没有道德 | 2.16s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 有没有道德！ | 2.24s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 有没有道德啊 | 2.16s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 快来人，有没有道德 | 3.04s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 有没有道德 | 1.12s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 有没有道德！ | 1.04s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 有没有道德啊 | 1.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 快来人，有没有道德 | 2.32s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 叫保安 | 1.60s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 叫保安！ | 1.68s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 叫保安啊 | 2.08s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] vivian | 快来人，叫保安 | 2.56s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 叫保安 | 1.20s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 叫保安！ | 1.36s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 叫保安啊 | 1.52s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] serena | 快来人，叫保安 | 1.76s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 叫保安 | 2.16s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 叫保安！ | 2.80s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 叫保安啊 | 1.68s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] uncle_fu | 快来人，叫保安 | 2.16s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 叫保安 | 1.68s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 叫保安！ | 1.20s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 叫保安啊 | 1.52s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] dylan | 快来人，叫保安 | 2.24s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 叫保安 | 1.68s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 叫保安！ | 1.20s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 叫保安啊 | 0.96s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[qwen-tts] eric | 快来人，叫保安 | 2.08s
+[qwen-tts] 共合成 360 条 -> d:\learning\audio_sed_detection\train\kws\data\tts_qwen

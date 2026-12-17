@@ -1,0 +1,6 @@
+﻿[mine] 待处理 38 条 manifest=d:\learning\audio_sed_detection\train\kws\data\web\raw_todo.jsonl seg=60s vad=False beam=1 threads=4
+[mine] 已加载 40 条历史记录用于去重
+[mine] 1/38 d0s9KVXe0N8 dur=634s 命中 0 条 (累计 0)
+[mine] 2/38 DgjjrY25Mvw dur=710s 命中 0 条 (累计 0)
+[mine] 3/38 S9OnMbeUf4o dur=183s 命中 0 条 (累计 0)
+[mine] 4/38 pLewdhVbNs0 dur=379s 命中 0 条 (累计 0)

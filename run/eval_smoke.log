@@ -1,0 +1,83 @@
+﻿python.exe : d:\learning\audio_sed_detection\train\kws\src\eval_far.py:57: FutureWarning: You are using `torch.load` wi
+th `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to
+ construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/py
+torch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_onl
+y` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects wil
+l no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.seriali
+zation.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full
+ control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+所在位置 行:15 字符: 1773
++ ... n\kws\src'; & D:\LenovoSoftstore\Install\anaconda3\python.exe "d:\lea ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (d:\learning\aud...mental feature.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  state = torch.load(ckpt_path, map_location="cpu")
+[eval] 关键词 18 个, 负样本 20000 条
+[neg] 块 0: 累计 0.1 小时, 候选点 0 个
+[neg] 块 5: 累计 0.5 小时, 候选点 0 个
+[neg] 块 10: 累计 0.9 小时, 候选点 0 个
+[neg] 块 15: 累计 1.3 小时, 候选点 0 个
+[neg] 块 20: 累计 1.8 小时, 候选点 0 个
+[neg] 块 25: 累计 2.2 小时, 候选点 0 个
+[neg] 块 30: 累计 2.6 小时, 候选点 0 个
+[neg] 块 35: 累计 3.0 小时, 候选点 0 个
+[neg] 块 40: 累计 3.4 小时, 候选点 0 个
+[neg] 块 45: 累计 3.8 小时, 候选点 0 个
+[neg] 块 50: 累计 4.3 小时, 候选点 0 个
+[neg] 块 55: 累计 4.7 小时, 候选点 0 个
+[neg] 块 60: 累计 5.1 小时, 候选点 0 个
+[neg] 块 65: 累计 5.5 小时, 候选点 0 个
+[neg] 块 70: 累计 5.9 小时, 候选点 0 个
+[neg] 块 75: 累计 6.4 小时, 候选点 0 个
+[neg] 块 80: 累计 6.8 小时, 候选点 0 个
+[neg] 块 85: 累计 7.2 小时, 候选点 0 个
+[neg] 块 90: 累计 7.6 小时, 候选点 0 个
+[neg] 块 95: 累计 8.0 小时, 候选点 0 个
+[neg] 块 100: 累计 8.5 小时, 候选点 0 个
+[neg] 块 105: 累计 8.9 小时, 候选点 0 个
+[eval] 正样本 720 条, 负样本时长 9.1 h
+
+=== 整机 FA24<=5 (每词预算 0.11 次/9.1 h) ===
+关键词	阈值	召回率	本词FA24	跨词误触发率
+救命	0.00	0.000	0.0	0.000
+打死你	0.00	0.000	0.0	0.000
+弄死你	0.00	0.000	0.0	0.000
+打架了	0.00	0.000	0.0	0.000
+我要报警	0.00	0.000	0.0	0.000
+打死他	0.00	0.000	0.0	0.000
+别打我	0.00	0.000	0.0	0.000
+别打了	0.00	0.000	0.0	0.000
+往死里打	0.00	0.000	0.0	0.000
+打不死你	0.00	0.000	0.0	0.000
+谁来救救我	0.00	0.000	0.0	0.000
+你服不服	0.00	0.000	0.0	0.000
+你去死	0.00	0.000	0.0	0.000
+求求你	0.00	0.000	0.0	0.000
+凶什么凶	0.00	0.000	0.0	0.000
+什么素质	0.00	0.000	0.0	0.000
+有没有道德	0.00	0.000	0.0	0.000
+叫保安	0.00	0.000	0.0	0.000
+平均召回率 0.000 | 整机实际误唤醒 0.0 次/24h (9.1 h 中出现 0 次)
+
+=== 整机 FA24<=20 (每词预算 0.42 次/9.1 h) ===
+关键词	阈值	召回率	本词FA24	跨词误触发率
+救命	0.00	0.000	0.0	0.000
+打死你	0.00	0.000	0.0	0.000
+弄死你	0.00	0.000	0.0	0.000
+打架了	0.00	0.000	0.0	0.000
+我要报警	0.00	0.000	0.0	0.000
+打死他	0.00	0.000	0.0	0.000
+别打我	0.00	0.000	0.0	0.000
+别打了	0.00	0.000	0.0	0.000
+往死里打	0.00	0.000	0.0	0.000
+打不死你	0.00	0.000	0.0	0.000
+谁来救救我	0.00	0.000	0.0	0.000
+你服不服	0.00	0.000	0.0	0.000
+你去死	0.00	0.000	0.0	0.000
+求求你	0.00	0.000	0.0	0.000
+凶什么凶	0.00	0.000	0.0	0.000
+什么素质	0.00	0.000	0.0	0.000
+有没有道德	0.00	0.000	0.0	0.000
+叫保安	0.00	0.000	0.0	0.000
+平均召回率 0.000 | 整机实际误唤醒 0.0 次/24h (9.1 h 中出现 0 次)

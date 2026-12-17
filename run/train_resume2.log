@@ -1,0 +1,408 @@
+﻿python.exe : D:\LenovoSoftstore\Install\anaconda3\Lib\site-packages\torch\nn\modules\module.py:1326: UserWarning: expan
+dable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\builder\
+windows\pytorch\c10/cuda/CUDAAllocatorConfig.h:28.)
+所在位置 行:15 字符: 1830
++ ... ents:True'; & D:\LenovoSoftstore\Install\anaconda3\python.exe "d:\lea ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\LenovoSoftst...orConfig.h:28.):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  return t.to(
+[assets] units=154 cmvn=True noise=200400帧
+[model] 参数量 703.5 K
+d:\learning\audio_sed_detection\train\kws\src\train_ctc.py:106: FutureWarning: You are using `torch.load` with `weights
+_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct 
+malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/
+main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be 
+flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer
+ be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_
+safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of
+ the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  state = torch.load(CKPT_PATH, map_location="cpu")
+[resume] 从 epoch3 续训 (step=4036, best_loss=0.6922)
+d:\learning\audio_sed_detection\train\kws\src\train_ctc.py:176: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is 
+deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=device.type == "cuda")
+d:\learning\audio_sed_detection\train\kws\src\train_ctc.py:125: FutureWarning: `torch.cuda.amp.autocast(args...)` is de
+precated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=device.type == "cuda"):
+D:\LenovoSoftstore\Install\anaconda3\Lib\site-packages\torch\optim\lr_scheduler.py:224: UserWarning: Detected call of `
+lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order:
+ `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value o
+f the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rat
+e
+  warnings.warn(
+[train] ep3 step4100 loss=1.1364 lr=3.94e-04
+[train] ep3 step4200 loss=1.1536 lr=3.94e-04
+[train] ep3 step4300 loss=1.0846 lr=3.93e-04
+[train] ep3 step4400 loss=1.1404 lr=3.93e-04
+[train] ep3 step4500 loss=1.1604 lr=3.92e-04
+[train] ep3 step4600 loss=1.1175 lr=3.92e-04
+[train] ep3 step4700 loss=1.0582 lr=3.92e-04
+[train] ep3 step4800 loss=1.0786 lr=3.91e-04
+[train] ep3 step4900 loss=1.0618 lr=3.91e-04
+[train] ep3 step5000 loss=1.0951 lr=3.90e-04
+[train] ep3 step5100 loss=1.0848 lr=3.90e-04
+[train] ep3 step5200 loss=1.0358 lr=3.89e-04
+[train] ep3 step5300 loss=1.0834 lr=3.89e-04
+[train] ep3 step5400 loss=1.1078 lr=3.88e-04
+[train] ep3 step5500 loss=1.0640 lr=3.88e-04
+[train] ep3 step5600 loss=1.1009 lr=3.87e-04
+[train] ep3 step5700 loss=1.0962 lr=3.87e-04
+[train] ep3 step5800 loss=1.1027 lr=3.86e-04
+[train] ep3 step5900 loss=1.0594 lr=3.86e-04
+[train] ep3 step6000 loss=1.0515 lr=3.85e-04
+[epoch] 3 dev_loss=0.6816 用时 7.8 分钟
+[ckpt] 保存 d:\learning\audio_sed_detection\train\kws\run\ctc_best.pt (dev_loss=0.6816)
+[train] ep4 step6100 loss=1.0509 lr=3.85e-04
+[train] ep4 step6200 loss=1.0542 lr=3.84e-04
+[train] ep4 step6300 loss=1.0634 lr=3.83e-04
+[train] ep4 step6400 loss=1.0445 lr=3.83e-04
+[train] ep4 step6500 loss=1.0499 lr=3.82e-04
+[train] ep4 step6600 loss=1.0394 lr=3.82e-04
+[train] ep4 step6700 loss=1.1359 lr=3.81e-04
+[train] ep4 step6800 loss=1.1190 lr=3.80e-04
+[train] ep4 step6900 loss=1.0637 lr=3.80e-04
+[train] ep4 step7000 loss=1.0248 lr=3.79e-04
+[train] ep4 step7100 loss=1.0764 lr=3.78e-04
+[train] ep4 step7200 loss=0.9865 lr=3.78e-04
+[train] ep4 step7300 loss=1.0001 lr=3.77e-04
+[train] ep4 step7400 loss=1.0094 lr=3.76e-04
+[train] ep4 step7500 loss=1.0193 lr=3.76e-04
+[train] ep4 step7600 loss=0.9728 lr=3.75e-04
+[train] ep4 step7700 loss=0.9940 lr=3.74e-04
+[train] ep4 step7800 loss=1.0214 lr=3.73e-04
+[train] ep4 step7900 loss=1.0179 lr=3.73e-04
+[train] ep4 step8000 loss=1.0043 lr=3.72e-04
+[epoch] 4 dev_loss=0.6128 用时 7.1 分钟
+[ckpt] 保存 d:\learning\audio_sed_detection\train\kws\run\ctc_best.pt (dev_loss=0.6128)
+[train] ep5 step8100 loss=0.9963 lr=3.71e-04
+[train] ep5 step8200 loss=0.9755 lr=3.70e-04
+[train] ep5 step8300 loss=1.0012 lr=3.70e-04
+[train] ep5 step8400 loss=1.0631 lr=3.69e-04
+[train] ep5 step8500 loss=1.0009 lr=3.68e-04
+[train] ep5 step8600 loss=1.0286 lr=3.67e-04
+[train] ep5 step8700 loss=1.0423 lr=3.66e-04
+[train] ep5 step8800 loss=0.9907 lr=3.66e-04
+[train] ep5 step8900 loss=1.0181 lr=3.65e-04
+[train] ep5 step9000 loss=1.0675 lr=3.64e-04
+[train] ep5 step9100 loss=1.0515 lr=3.63e-04
+[train] ep5 step9200 loss=0.9932 lr=3.62e-04
+[train] ep5 step9300 loss=0.9956 lr=3.61e-04
+[train] ep5 step9400 loss=1.0023 lr=3.60e-04
+[train] ep5 step9500 loss=0.9623 lr=3.60e-04
+[train] ep5 step9600 loss=1.0042 lr=3.59e-04
+[train] ep5 step9700 loss=0.9705 lr=3.58e-04
+[train] ep5 step9800 loss=0.9642 lr=3.57e-04
+[train] ep5 step9900 loss=1.0103 lr=3.56e-04
+[train] ep5 step10000 loss=0.9732 lr=3.55e-04
+[epoch] 5 dev_loss=0.5855 用时 7.1 分钟
+[ckpt] 保存 d:\learning\audio_sed_detection\train\kws\run\ctc_best.pt (dev_loss=0.5855)
+[train] ep6 step10100 loss=1.0700 lr=3.54e-04
+[train] ep6 step10200 loss=0.9612 lr=3.53e-04
+[train] ep6 step10300 loss=0.9884 lr=3.52e-04
+[train] ep6 step10400 loss=0.9375 lr=3.51e-04
+[train] ep6 step10500 loss=0.9574 lr=3.50e-04
+[train] ep6 step10600 loss=0.9650 lr=3.49e-04
+[train] ep6 step10700 loss=0.9289 lr=3.48e-04
+[train] ep6 step10800 loss=0.9464 lr=3.47e-04
+[train] ep6 step10900 loss=0.9320 lr=3.46e-04
+[train] ep6 step11000 loss=0.9600 lr=3.45e-04
+[train] ep6 step11100 loss=0.9829 lr=3.44e-04
+[train] ep6 step11200 loss=0.9648 lr=3.43e-04
+[train] ep6 step11300 loss=0.9391 lr=3.42e-04
+[train] ep6 step11400 loss=0.9964 lr=3.41e-04
+[train] ep6 step11500 loss=1.0071 lr=3.40e-04
+[train] ep6 step11600 loss=0.9400 lr=3.39e-04
+[train] ep6 step11700 loss=0.9541 lr=3.38e-04
+[train] ep6 step11800 loss=0.9945 lr=3.37e-04
+[train] ep6 step11900 loss=0.9386 lr=3.36e-04
+[train] ep6 step12000 loss=0.9513 lr=3.35e-04
+[train] ep6 step12100 loss=0.9688 lr=3.34e-04
+[epoch] 6 dev_loss=0.5779 用时 7.1 分钟
+[ckpt] 保存 d:\learning\audio_sed_detection\train\kws\run\ctc_best.pt (dev_loss=0.5779)
+[train] ep7 step12200 loss=0.9276 lr=3.33e-04
+[train] ep7 step12300 loss=0.9396 lr=3.31e-04
+[train] ep7 step12400 loss=0.8878 lr=3.30e-04
+[train] ep7 step12500 loss=0.9331 lr=3.29e-04
+[train] ep7 step12600 loss=0.9884 lr=3.28e-04
+[train] ep7 step12700 loss=0.9409 lr=3.27e-04
+[train] ep7 step12800 loss=0.9241 lr=3.26e-04
+[train] ep7 step12900 loss=0.9452 lr=3.25e-04
+[train] ep7 step13000 loss=0.9030 lr=3.24e-04
+[train] ep7 step13100 loss=0.9098 lr=3.22e-04
+[train] ep7 step13200 loss=0.9091 lr=3.21e-04
+[train] ep7 step13300 loss=0.8998 lr=3.20e-04
+[train] ep7 step13400 loss=0.8941 lr=3.19e-04
+[train] ep7 step13500 loss=0.9772 lr=3.18e-04
+[train] ep7 step13600 loss=0.9105 lr=3.16e-04
+[train] ep7 step13700 loss=0.9489 lr=3.15e-04
+[train] ep7 step13800 loss=0.9520 lr=3.14e-04
+[train] ep7 step13900 loss=0.9512 lr=3.13e-04
+[train] ep7 step14000 loss=0.9265 lr=3.12e-04
+[train] ep7 step14100 loss=0.9636 lr=3.10e-04
+[epoch] 7 dev_loss=0.5857 用时 7.1 分钟
+[train] ep8 step14200 loss=0.9269 lr=3.09e-04
+[train] ep8 step14300 loss=0.9103 lr=3.08e-04
+[train] ep8 step14400 loss=0.8994 lr=3.07e-04
+[train] ep8 step14500 loss=0.9073 lr=3.05e-04
+[train] ep8 step14600 loss=0.9196 lr=3.04e-04
+[train] ep8 step14700 loss=0.8796 lr=3.03e-04
+[train] ep8 step14800 loss=0.9034 lr=3.02e-04
+[train] ep8 step14900 loss=0.9052 lr=3.00e-04
+[train] ep8 step15000 loss=0.9174 lr=2.99e-04
+[train] ep8 step15100 loss=0.9002 lr=2.98e-04
+[train] ep8 step15200 loss=0.8667 lr=2.97e-04
+[train] ep8 step15300 loss=0.8857 lr=2.95e-04
+[train] ep8 step15400 loss=0.8935 lr=2.94e-04
+[train] ep8 step15500 loss=0.8882 lr=2.93e-04
+[train] ep8 step15600 loss=0.9038 lr=2.91e-04
+[train] ep8 step15700 loss=0.9039 lr=2.90e-04
+[train] ep8 step15800 loss=0.9194 lr=2.89e-04
+[train] ep8 step15900 loss=0.9626 lr=2.88e-04
+[train] ep8 step16000 loss=0.8476 lr=2.86e-04
+[train] ep8 step16100 loss=0.8733 lr=2.85e-04
+[epoch] 8 dev_loss=0.5302 用时 7.1 分钟
+[ckpt] 保存 d:\learning\audio_sed_detection\train\kws\run\ctc_best.pt (dev_loss=0.5302)
+[train] ep9 step16200 loss=0.8635 lr=2.84e-04
+[train] ep9 step16300 loss=0.8641 lr=2.82e-04
+[train] ep9 step16400 loss=0.8845 lr=2.81e-04
+[train] ep9 step16500 loss=0.8671 lr=2.80e-04
+[train] ep9 step16600 loss=0.8435 lr=2.78e-04
+[train] ep9 step16700 loss=0.8648 lr=2.77e-04
+[train] ep9 step16800 loss=0.8848 lr=2.76e-04
+[train] ep9 step16900 loss=0.8194 lr=2.74e-04
+[train] ep9 step17000 loss=0.8563 lr=2.73e-04
+[train] ep9 step17100 loss=0.8377 lr=2.72e-04
+[train] ep9 step17200 loss=0.8565 lr=2.70e-04
+[train] ep9 step17300 loss=0.8831 lr=2.69e-04
+[train] ep9 step17400 loss=0.8646 lr=2.67e-04
+[train] ep9 step17500 loss=0.8577 lr=2.66e-04
+[train] ep9 step17600 loss=0.9037 lr=2.65e-04
+[train] ep9 step17700 loss=0.8837 lr=2.63e-04
+[train] ep9 step17800 loss=0.8934 lr=2.62e-04
+[train] ep9 step17900 loss=0.8234 lr=2.61e-04
+[train] ep9 step18000 loss=0.8253 lr=2.59e-04
+[train] ep9 step18100 loss=0.8178 lr=2.58e-04
+[epoch] 9 dev_loss=0.5255 用时 7.1 分钟
+[ckpt] 保存 d:\learning\audio_sed_detection\train\kws\run\ctc_best.pt (dev_loss=0.5255)
+[train] ep10 step18200 loss=0.8861 lr=2.57e-04
+[train] ep10 step18300 loss=0.8379 lr=2.55e-04
+[train] ep10 step18400 loss=0.8582 lr=2.54e-04
+[train] ep10 step18500 loss=0.8496 lr=2.52e-04
+[train] ep10 step18600 loss=0.8254 lr=2.51e-04
+[train] ep10 step18700 loss=0.8354 lr=2.50e-04
+[train] ep10 step18800 loss=0.8374 lr=2.48e-04
+[train] ep10 step18900 loss=0.8209 lr=2.47e-04
+[train] ep10 step19000 loss=0.8412 lr=2.45e-04
+[train] ep10 step19100 loss=0.8507 lr=2.44e-04
+[train] ep10 step19200 loss=0.8616 lr=2.43e-04
+[train] ep10 step19300 loss=0.8050 lr=2.41e-04
+[train] ep10 step19400 loss=0.8278 lr=2.40e-04
+[train] ep10 step19500 loss=0.8516 lr=2.38e-04
+[train] ep10 step19600 loss=0.8447 lr=2.37e-04
+[train] ep10 step19700 loss=0.8174 lr=2.36e-04
+[train] ep10 step19800 loss=0.8059 lr=2.34e-04
+[train] ep10 step19900 loss=0.8338 lr=2.33e-04
+[train] ep10 step20000 loss=0.8416 lr=2.31e-04
+[train] ep10 step20100 loss=0.8308 lr=2.30e-04
+[epoch] 10 dev_loss=0.5025 用时 7.1 分钟
+[ckpt] 保存 d:\learning\audio_sed_detection\train\kws\run\ctc_best.pt (dev_loss=0.5025)
+[train] ep11 step20200 loss=0.8068 lr=2.28e-04
+[train] ep11 step20300 loss=0.8297 lr=2.27e-04
+[train] ep11 step20400 loss=0.7949 lr=2.26e-04
+[train] ep11 step20500 loss=0.8089 lr=2.24e-04
+[train] ep11 step20600 loss=0.7842 lr=2.23e-04
+[train] ep11 step20700 loss=0.8120 lr=2.21e-04
+[train] ep11 step20800 loss=0.8317 lr=2.20e-04
+[train] ep11 step20900 loss=0.8140 lr=2.19e-04
+[train] ep11 step21000 loss=0.8597 lr=2.17e-04
+[train] ep11 step21100 loss=0.8092 lr=2.16e-04
+[train] ep11 step21200 loss=0.8062 lr=2.14e-04
+[train] ep11 step21300 loss=0.8009 lr=2.13e-04
+[train] ep11 step21400 loss=0.8140 lr=2.12e-04
+[train] ep11 step21500 loss=0.8582 lr=2.10e-04
+[train] ep11 step21600 loss=0.8522 lr=2.09e-04
+[train] ep11 step21700 loss=0.8344 lr=2.07e-04
+[train] ep11 step21800 loss=0.8292 lr=2.06e-04
+[train] ep11 step21900 loss=0.7905 lr=2.04e-04
+[train] ep11 step22000 loss=0.8059 lr=2.03e-04
+[train] ep11 step22100 loss=0.8271 lr=2.02e-04
+[epoch] 11 dev_loss=0.4774 用时 7.1 分钟
+[ckpt] 保存 d:\learning\audio_sed_detection\train\kws\run\ctc_best.pt (dev_loss=0.4774)
+[train] ep12 step22200 loss=0.7336 lr=2.00e-04
+[train] ep12 step22300 loss=0.7917 lr=1.99e-04
+[train] ep12 step22400 loss=0.7731 lr=1.97e-04
+[train] ep12 step22500 loss=0.8010 lr=1.96e-04
+[train] ep12 step22600 loss=0.8194 lr=1.95e-04
+[train] ep12 step22700 loss=0.7969 lr=1.93e-04
+[train] ep12 step22800 loss=0.8392 lr=1.92e-04
+[train] ep12 step22900 loss=0.7911 lr=1.90e-04
+[train] ep12 step23000 loss=0.7939 lr=1.89e-04
+[train] ep12 step23100 loss=0.7757 lr=1.88e-04
+[train] ep12 step23200 loss=0.7808 lr=1.86e-04
+[train] ep12 step23300 loss=0.7691 lr=1.85e-04
+[train] ep12 step23400 loss=0.7918 lr=1.83e-04
+[train] ep12 step23500 loss=0.7816 lr=1.82e-04
+[train] ep12 step23600 loss=0.7912 lr=1.81e-04
+[train] ep12 step23700 loss=0.8406 lr=1.79e-04
+[train] ep12 step23800 loss=0.7611 lr=1.78e-04
+[train] ep12 step23900 loss=0.7590 lr=1.77e-04
+[train] ep12 step24000 loss=0.7568 lr=1.75e-04
+[train] ep12 step24100 loss=0.7835 lr=1.74e-04
+[train] ep12 step24200 loss=0.7541 lr=1.73e-04
+[epoch] 12 dev_loss=0.4582 用时 7.1 分钟
+[ckpt] 保存 d:\learning\audio_sed_detection\train\kws\run\ctc_best.pt (dev_loss=0.4582)
+[train] ep13 step24300 loss=0.7656 lr=1.71e-04
+[train] ep13 step24400 loss=0.8607 lr=1.70e-04
+[train] ep13 step24500 loss=0.7801 lr=1.68e-04
+[train] ep13 step24600 loss=0.7583 lr=1.67e-04
+[train] ep13 step24700 loss=0.7622 lr=1.66e-04
+[train] ep13 step24800 loss=0.7794 lr=1.64e-04
+[train] ep13 step24900 loss=0.7566 lr=1.63e-04
+[train] ep13 step25000 loss=0.7563 lr=1.62e-04
+[train] ep13 step25100 loss=0.7598 lr=1.60e-04
+[train] ep13 step25200 loss=0.7458 lr=1.59e-04
+[train] ep13 step25300 loss=0.7651 lr=1.58e-04
+[train] ep13 step25400 loss=0.7567 lr=1.56e-04
+[train] ep13 step25500 loss=0.7770 lr=1.55e-04
+[train] ep13 step25600 loss=0.7682 lr=1.54e-04
+[train] ep13 step25700 loss=0.7737 lr=1.52e-04
+[train] ep13 step25800 loss=0.7582 lr=1.51e-04
+[train] ep13 step25900 loss=0.7615 lr=1.50e-04
+[train] ep13 step26000 loss=0.7631 lr=1.49e-04
+[train] ep13 step26100 loss=0.7505 lr=1.47e-04
+[train] ep13 step26200 loss=0.7527 lr=1.46e-04
+[epoch] 13 dev_loss=0.4636 用时 7.1 分钟
+[train] ep14 step26300 loss=0.7830 lr=1.45e-04
+[train] ep14 step26400 loss=0.7724 lr=1.43e-04
+[train] ep14 step26500 loss=0.7443 lr=1.42e-04
+[train] ep14 step26600 loss=0.7527 lr=1.41e-04
+[train] ep14 step26700 loss=0.7541 lr=1.40e-04
+[train] ep14 step26800 loss=0.7290 lr=1.38e-04
+[train] ep14 step26900 loss=0.7394 lr=1.37e-04
+[train] ep14 step27000 loss=0.7483 lr=1.36e-04
+[train] ep14 step27100 loss=0.7580 lr=1.35e-04
+[train] ep14 step27200 loss=0.7481 lr=1.33e-04
+[train] ep14 step27300 loss=0.7844 lr=1.32e-04
+[train] ep14 step27400 loss=0.7399 lr=1.31e-04
+[train] ep14 step27500 loss=0.7361 lr=1.30e-04
+[train] ep14 step27600 loss=0.7513 lr=1.28e-04
+[train] ep14 step27700 loss=0.7604 lr=1.27e-04
+[train] ep14 step27800 loss=0.7988 lr=1.26e-04
+[train] ep14 step27900 loss=0.7400 lr=1.25e-04
+[train] ep14 step28000 loss=0.7334 lr=1.24e-04
+[train] ep14 step28100 loss=0.7513 lr=1.22e-04
+[train] ep14 step28200 loss=0.7290 lr=1.21e-04
+[epoch] 14 dev_loss=0.4496 用时 7.1 分钟
+[ckpt] 保存 d:\learning\audio_sed_detection\train\kws\run\ctc_best.pt (dev_loss=0.4496)
+[train] ep15 step28300 loss=0.7455 lr=1.20e-04
+[train] ep15 step28400 loss=0.7504 lr=1.19e-04
+[train] ep15 step28500 loss=0.7374 lr=1.18e-04
+[train] ep15 step28600 loss=0.7459 lr=1.16e-04
+[train] ep15 step28700 loss=0.7233 lr=1.15e-04
+[train] ep15 step28800 loss=0.7575 lr=1.14e-04
+[train] ep15 step28900 loss=0.8084 lr=1.13e-04
+[train] ep15 step29000 loss=0.7383 lr=1.12e-04
+[train] ep15 step29100 loss=0.7365 lr=1.11e-04
+[train] ep15 step29200 loss=0.7568 lr=1.10e-04
+[train] ep15 step29300 loss=0.7458 lr=1.09e-04
+[train] ep15 step29400 loss=0.7451 lr=1.07e-04
+[train] ep15 step29500 loss=0.7277 lr=1.06e-04
+[train] ep15 step29600 loss=0.7598 lr=1.05e-04
+[train] ep15 step29700 loss=0.7300 lr=1.04e-04
+[train] ep15 step29800 loss=0.7187 lr=1.03e-04
+[train] ep15 step29900 loss=0.7081 lr=1.02e-04
+[train] ep15 step30000 loss=0.7538 lr=1.01e-04
+[train] ep15 step30100 loss=0.7256 lr=9.99e-05
+[train] ep15 step30200 loss=0.7054 lr=9.89e-05
+[epoch] 15 dev_loss=0.4377 用时 7.1 分钟
+[ckpt] 保存 d:\learning\audio_sed_detection\train\kws\run\ctc_best.pt (dev_loss=0.4377)
+[train] ep16 step30300 loss=0.7107 lr=9.78e-05
+[train] ep16 step30400 loss=0.7183 lr=9.68e-05
+[train] ep16 step30500 loss=0.7181 lr=9.58e-05
+[train] ep16 step30600 loss=0.7702 lr=9.47e-05
+[train] ep16 step30700 loss=0.7667 lr=9.37e-05
+[train] ep16 step30800 loss=0.7320 lr=9.27e-05
+[train] ep16 step30900 loss=0.7487 lr=9.17e-05
+[train] ep16 step31000 loss=0.7274 lr=9.07e-05
+[train] ep16 step31100 loss=0.7174 lr=8.98e-05
+[train] ep16 step31200 loss=0.7273 lr=8.88e-05
+[train] ep16 step31300 loss=0.7231 lr=8.78e-05
+[train] ep16 step31400 loss=0.7138 lr=8.69e-05
+[train] ep16 step31500 loss=0.7078 lr=8.59e-05
+[train] ep16 step31600 loss=0.7193 lr=8.50e-05
+[train] ep16 step31700 loss=0.7159 lr=8.40e-05
+[train] ep16 step31800 loss=0.6969 lr=8.31e-05
+[train] ep16 step31900 loss=0.7283 lr=8.22e-05
+[train] ep16 step32000 loss=0.7092 lr=8.13e-05
+[train] ep16 step32100 loss=0.7056 lr=8.04e-05
+[train] ep16 step32200 loss=0.7174 lr=7.95e-05
+[epoch] 16 dev_loss=0.4285 用时 7.1 分钟
+[ckpt] 保存 d:\learning\audio_sed_detection\train\kws\run\ctc_best.pt (dev_loss=0.4285)
+[train] ep17 step32300 loss=0.7242 lr=7.86e-05
+[train] ep17 step32400 loss=0.7071 lr=7.78e-05
+[train] ep17 step32500 loss=0.7269 lr=7.69e-05
+[train] ep17 step32600 loss=0.7422 lr=7.61e-05
+[train] ep17 step32700 loss=0.7409 lr=7.52e-05
+[train] ep17 step32800 loss=0.7214 lr=7.44e-05
+[train] ep17 step32900 loss=0.7103 lr=7.36e-05
+[train] ep17 step33000 loss=0.6990 lr=7.27e-05
+[train] ep17 step33100 loss=0.6940 lr=7.19e-05
+[train] ep17 step33200 loss=0.7424 lr=7.11e-05
+[train] ep17 step33300 loss=0.7267 lr=7.03e-05
+[train] ep17 step33400 loss=0.7187 lr=6.96e-05
+[train] ep17 step33500 loss=0.7125 lr=6.88e-05
+[train] ep17 step33600 loss=0.6992 lr=6.80e-05
+[train] ep17 step33700 loss=0.7055 lr=6.73e-05
+[train] ep17 step33800 loss=0.7030 lr=6.65e-05
+[train] ep17 step33900 loss=0.7294 lr=6.58e-05
+[train] ep17 step34000 loss=0.7239 lr=6.51e-05
+[train] ep17 step34100 loss=0.6921 lr=6.44e-05
+[train] ep17 step34200 loss=0.7264 lr=6.36e-05
+[train] ep17 step34300 loss=0.7123 lr=6.30e-05
+[epoch] 17 dev_loss=0.4284 用时 7.1 分钟
+[ckpt] 保存 d:\learning\audio_sed_detection\train\kws\run\ctc_best.pt (dev_loss=0.4284)
+[train] ep18 step34400 loss=0.7062 lr=6.23e-05
+[train] ep18 step34500 loss=0.6966 lr=6.16e-05
+[train] ep18 step34600 loss=0.7379 lr=6.09e-05
+[train] ep18 step34700 loss=0.7016 lr=6.03e-05
+[train] ep18 step34800 loss=0.7539 lr=5.96e-05
+[train] ep18 step34900 loss=0.6970 lr=5.90e-05
+[train] ep18 step35000 loss=0.7116 lr=5.84e-05
+[train] ep18 step35100 loss=0.6866 lr=5.77e-05
+[train] ep18 step35200 loss=0.7131 lr=5.71e-05
+[train] ep18 step35300 loss=0.6859 lr=5.65e-05
+[train] ep18 step35400 loss=0.6954 lr=5.59e-05
+[train] ep18 step35500 loss=0.6990 lr=5.54e-05
+[train] ep18 step35600 loss=0.6850 lr=5.48e-05
+[train] ep18 step35700 loss=0.7174 lr=5.42e-05
+[train] ep18 step35800 loss=0.6885 lr=5.37e-05
+[train] ep18 step35900 loss=0.6984 lr=5.32e-05
+[train] ep18 step36000 loss=0.7048 lr=5.26e-05
+[train] ep18 step36100 loss=0.7045 lr=5.21e-05
+[train] ep18 step36200 loss=0.7023 lr=5.16e-05
+[train] ep18 step36300 loss=0.7207 lr=5.11e-05
+[epoch] 18 dev_loss=0.4254 用时 7.1 分钟
+[ckpt] 保存 d:\learning\audio_sed_detection\train\kws\run\ctc_best.pt (dev_loss=0.4254)
+[train] ep19 step36400 loss=0.6796 lr=5.06e-05
+[train] ep19 step36500 loss=0.7034 lr=5.02e-05
+[train] ep19 step36600 loss=0.6787 lr=4.97e-05
+[train] ep19 step36700 loss=0.7383 lr=4.93e-05
+[train] ep19 step36800 loss=0.7087 lr=4.88e-05
+[train] ep19 step36900 loss=0.6851 lr=4.84e-05
+[train] ep19 step37000 loss=0.6896 lr=4.80e-05
+[train] ep19 step37100 loss=0.6976 lr=4.75e-05
+[train] ep19 step37200 loss=0.7014 lr=4.71e-05
+[train] ep19 step37300 loss=0.6927 lr=4.68e-05
+[train] ep19 step37400 loss=0.6904 lr=4.64e-05
+[train] ep19 step37500 loss=0.7064 lr=4.60e-05
+[train] ep19 step37600 loss=0.7222 lr=4.57e-05
+[train] ep19 step37700 loss=0.7297 lr=4.53e-05
+[train] ep19 step37800 loss=0.6914 lr=4.50e-05
+[train] ep19 step37900 loss=0.7012 lr=4.46e-05
+[train] ep19 step38000 loss=0.7052 lr=4.43e-05
+[train] ep19 step38100 loss=0.6832 lr=4.40e-05
+[train] ep19 step38200 loss=0.6917 lr=4.37e-05
+[train] ep19 step38300 loss=0.6922 lr=4.35e-05
+[epoch] 19 dev_loss=0.4257 用时 7.2 分钟

@@ -1,0 +1,19 @@
+﻿[mine] 待处理 16 条 manifest=d:\learning\audio_sed_detection\train\kws\run\_selected_videos.jsonl seg=60s vad=False beam=1 threads=4
+[mine] 已加载 16 条历史记录用于去重
+[mine] 1/16 taWPSIP0ihA dur=797s 命中 0 条 (累计 0)
+[mine] 2/16 gYO7QJjIRmU dur=1057s 命中 3 条 (累计 3)
+[mine] 3/16 53KnC3AjFok dur=2860s 命中 3 条 (累计 6)
+[mine] 4/16 AgwhlVijLSM dur=2618s 命中 3 条 (累计 9)
+[mine] 5/16 oLuGc2emTq0 dur=2972s 命中 2 条 (累计 11)
+[mine] 6/16 8XJ0vvZorik dur=2412s 命中 2 条 (累计 13)
+[mine] 7/16 S96M5XQw2jI dur=3143s 命中 1 条 (累计 14)
+[mine] 8/16 YHv3GLGf-WI dur=3249s 命中 0 条 (累计 14)
+[mine] 9/16 FnctE0hjXq8 dur=1863s 命中 0 条 (累计 14)
+[mine] 10/16 VY-RHlDVtU4 dur=2642s 命中 0 条 (累计 14)
+[mine] 11/16 aspUzBSxyq8 dur=2935s 命中 5 条 (累计 19)
+[mine] 12/16 DIQjFYmN99c dur=2055s 命中 2 条 (累计 21)
+[mine] 13/16 UYE2J7fhdcQ dur=306s 命中 1 条 (累计 22)
+[mine] 14/16 G0uquTpPunc dur=3434s 命中 2 条 (累计 24)
+[mine] 15/16 wcwuo2bNiLs dur=3080s 命中 0 条 (累计 24)
+[mine] 16/16 Zkq7uAq0Ync dur=2258s 命中 0 条 (累计 24)
+[mine] 共切出 24 条新真实正样本 -> d:\learning\audio_sed_detection\train\kws\data\web\manifest_pos.jsonl

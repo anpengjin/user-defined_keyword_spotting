@@ -1,0 +1,107 @@
+﻿python.exe : d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args.
+..)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+所在位置 行:15 字符: 1804
++ ... NG='utf-8'; & D:\LenovoSoftstore\Install\anaconda3\python.exe "d:\lea ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (d:\learning\aud...uda')` instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+[assets] units=154 cmvn=True noise=200400帧
+[data] 并入补充正样本 1524 条
+[model] arch=small 参数量 703.5 K
+d:\learning\audio_sed_detection\train\kws\src\train_ctc.py:204: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is 
+deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=device.type == "cuda" and TRAIN["amp"])
+[train] arch=small amp=True batch=96 max_frames=36000
+d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is depre
+cated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is depre
+cated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is depre
+cated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is depre
+cated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is depre
+cated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is depre
+cated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+d:\learning\audio_sed_detection\train\kws\src\train_ctc.py:151: FutureWarning: `torch.cuda.amp.autocast(args...)` is de
+precated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=use_amp):
+D:\LenovoSoftstore\Install\anaconda3\Lib\site-packages\torch\optim\lr_scheduler.py:224: UserWarning: Detected call of `
+lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order:
+ `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value o
+f the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rat
+e
+  warnings.warn(
+[train] ep0 step100 loss=31.5148 lr=5.05e-05
+[train] ep0 step200 loss=6.0231 lr=1.00e-04
+[train] ep0 step300 loss=4.5332 lr=1.50e-04
+[train] ep0 step400 loss=4.6823 lr=2.00e-04
+[train] ep0 step500 loss=4.6110 lr=2.51e-04
+[train] ep0 step600 loss=4.5787 lr=3.00e-04
+[train] ep0 step700 loss=4.5143 lr=3.51e-04
+[train] ep0 step800 loss=4.5629 lr=4.00e-04
+[train] ep0 step900 loss=4.5794 lr=4.00e-04
+[train] ep0 step1000 loss=4.5618 lr=4.00e-04
+[train] ep0 step1100 loss=4.5055 lr=4.00e-04
+[train] ep0 step1200 loss=4.4336 lr=4.00e-04
+[train] ep0 step1300 loss=4.3360 lr=4.00e-04
+[train] ep0 step1400 loss=4.1602 lr=4.00e-04
+[train] ep0 step1500 loss=3.5715 lr=4.00e-04
+[train] ep0 step1600 loss=3.1818 lr=4.00e-04
+[train] ep0 step1700 loss=2.9169 lr=4.00e-04
+[train] ep0 step1800 loss=2.5107 lr=3.99e-04
+[train] ep0 step1900 loss=2.2817 lr=3.99e-04
+[train] ep0 step2000 loss=2.1808 lr=3.99e-04
+d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is depre
+cated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is depre
+cated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is depre
+cated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+[epoch] 0 dev_loss=1.7651 用时 13.4 分钟
+[ckpt] 保存 d:\learning\audio_sed_detection\train\kws\run\ctc_small.pt (dev_loss=1.7651)
+[train] ep1 step2100 loss=2.4887 lr=3.99e-04
+[train] ep1 step2200 loss=2.0314 lr=3.99e-04
+[train] ep1 step2300 loss=2.0169 lr=3.99e-04
+[train] ep1 step2400 loss=1.9053 lr=3.99e-04
+[train] ep1 step2500 loss=1.8578 lr=3.98e-04
+[train] ep1 step2600 loss=1.7513 lr=3.98e-04
+[train] ep1 step2700 loss=1.8928 lr=3.98e-04
+[train] ep1 step2800 loss=1.7593 lr=3.98e-04
+[train] ep1 step2900 loss=1.6723 lr=3.98e-04
+[train] ep1 step3000 loss=1.5983 lr=3.97e-04
+[train] ep1 step3100 loss=1.5683 lr=3.97e-04
+[train] ep1 step3200 loss=1.5933 lr=3.97e-04
+[train] ep1 step3300 loss=1.5590 lr=3.97e-04
+[train] ep1 step3400 loss=1.5415 lr=3.96e-04
+[train] ep1 step3500 loss=1.4135 lr=3.96e-04
+[train] ep1 step3600 loss=1.4205 lr=3.96e-04
+[train] ep1 step3700 loss=1.4767 lr=3.95e-04
+[train] ep1 step3800 loss=1.3445 lr=3.95e-04
+[train] ep1 step3900 loss=1.4204 lr=3.95e-04
+[train] ep1 step4000 loss=1.3866 lr=3.94e-04
+[epoch] 1 dev_loss=0.9660 用时 10.2 分钟
+[ckpt] 保存 d:\learning\audio_sed_detection\train\kws\run\ctc_small.pt (dev_loss=0.9660)
+[train] ep2 step4100 loss=1.3091 lr=3.94e-04
+[train] ep2 step4200 loss=1.4414 lr=3.94e-04
+[train] ep2 step4300 loss=1.3446 lr=3.93e-04
+[train] ep2 step4400 loss=1.2840 lr=3.93e-04
+[train] ep2 step4500 loss=1.2595 lr=3.92e-04
+[train] ep2 step4600 loss=1.3300 lr=3.92e-04
+[train] ep2 step4700 loss=1.3071 lr=3.92e-04
+[train] ep2 step4800 loss=1.2627 lr=3.91e-04
+[train] ep2 step4900 loss=1.3657 lr=3.91e-04
+[train] ep2 step5000 loss=1.2865 lr=3.90e-04
+[train] ep2 step5100 loss=1.3004 lr=3.90e-04

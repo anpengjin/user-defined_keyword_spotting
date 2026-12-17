@@ -1,0 +1,81 @@
+﻿[assets] units=154 cmvn=True noise=200400帧
+[model] 参数量 703.5 K
+python.exe : d:\learning\audio_sed_detection\train\kws\src\train_ctc.py:106: FutureWarning: You are using `torch.load` 
+with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible 
+to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/
+pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_o
+nly` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects w
+ill no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.seria
+lization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have fu
+ll control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+所在位置 行:15 字符: 1773
++ ... n\kws\src'; & D:\LenovoSoftstore\Install\anaconda3\python.exe "d:\lea ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (d:\learning\aud...mental feature.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  state = torch.load(CKPT_PATH, map_location="cpu")
+[resume] 从 epoch1 续训 (step=0, best_loss=inf)
+d:\learning\audio_sed_detection\train\kws\src\train_ctc.py:176: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is 
+deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=device.type == "cuda")
+d:\learning\audio_sed_detection\train\kws\src\train_ctc.py:125: FutureWarning: `torch.cuda.amp.autocast(args...)` is de
+precated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=device.type == "cuda"):
+D:\LenovoSoftstore\Install\anaconda3\Lib\site-packages\torch\optim\lr_scheduler.py:224: UserWarning: Detected call of `
+lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order:
+ `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value o
+f the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rat
+e
+  warnings.warn(
+[train] ep1 step100 loss=1.4102 lr=5.05e-05
+[train] ep1 step200 loss=1.3459 lr=1.00e-04
+[train] ep1 step300 loss=1.3298 lr=1.50e-04
+[train] ep1 step400 loss=1.3592 lr=2.00e-04
+[train] ep1 step500 loss=1.3571 lr=2.51e-04
+[train] ep1 step600 loss=1.3566 lr=3.00e-04
+[train] ep1 step700 loss=1.2684 lr=3.51e-04
+[train] ep1 step800 loss=1.3155 lr=4.00e-04
+[train] ep1 step900 loss=1.3114 lr=4.00e-04
+[train] ep1 step1000 loss=1.3320 lr=4.00e-04
+[train] ep1 step1100 loss=1.2772 lr=4.00e-04
+[train] ep1 step1200 loss=1.2486 lr=4.00e-04
+[train] ep1 step1300 loss=1.2831 lr=4.00e-04
+[train] ep1 step1400 loss=1.2910 lr=4.00e-04
+[train] ep1 step1500 loss=1.2592 lr=4.00e-04
+[train] ep1 step1600 loss=1.3126 lr=4.00e-04
+[train] ep1 step1700 loss=1.3086 lr=4.00e-04
+[train] ep1 step1800 loss=1.2104 lr=3.99e-04
+[train] ep1 step1900 loss=1.1798 lr=3.99e-04
+[train] ep1 step2000 loss=1.1875 lr=3.99e-04
+[epoch] 1 dev_loss=0.8073 用时 7.9 分钟
+[ckpt] 保存 d:\learning\audio_sed_detection\train\kws\run\ctc_best.pt (dev_loss=0.8073)
+[train] ep2 step2100 loss=1.2181 lr=3.99e-04
+[train] ep2 step2200 loss=1.1933 lr=3.99e-04
+[train] ep2 step2300 loss=1.2055 lr=3.99e-04
+[train] ep2 step2400 loss=1.1739 lr=3.99e-04
+[train] ep2 step2500 loss=1.2070 lr=3.98e-04
+[train] ep2 step2600 loss=1.1762 lr=3.98e-04
+[train] ep2 step2700 loss=1.2683 lr=3.98e-04
+[train] ep2 step2800 loss=1.1957 lr=3.98e-04
+[train] ep2 step2900 loss=1.1685 lr=3.98e-04
+[train] ep2 step3000 loss=1.1866 lr=3.97e-04
+[train] ep2 step3100 loss=1.1798 lr=3.97e-04
+[train] ep2 step3200 loss=1.1398 lr=3.97e-04
+[train] ep2 step3300 loss=1.1124 lr=3.97e-04
+[train] ep2 step3400 loss=1.1073 lr=3.96e-04
+[train] ep2 step3500 loss=1.1199 lr=3.96e-04
+[train] ep2 step3600 loss=1.0973 lr=3.96e-04
+[train] ep2 step3700 loss=1.1111 lr=3.95e-04
+[train] ep2 step3800 loss=1.0828 lr=3.95e-04
+[train] ep2 step3900 loss=1.1462 lr=3.95e-04
+[train] ep2 step4000 loss=1.0783 lr=3.94e-04
+[epoch] 2 dev_loss=0.6922 用时 48.4 分钟
+[ckpt] 保存 d:\learning\audio_sed_detection\train\kws\run\ctc_best.pt (dev_loss=0.6922)
+[train] ep3 step4100 loss=1.0768 lr=3.94e-04
+[train] ep3 step4200 loss=1.0928 lr=3.94e-04
+[train] ep3 step4300 loss=1.1121 lr=3.93e-04
+[train] ep3 step4400 loss=1.1976 lr=3.93e-04
+[train] ep3 step4500 loss=1.0640 lr=3.92e-04
+[train] ep3 step4600 loss=1.1609 lr=3.92e-04
+[train] ep3 step4700 loss=1.0842 lr=3.92e-04

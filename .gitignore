@@ -1,0 +1,13 @@
+# 数据与模型权重不入库（体积过大）
+data/
+models/
+.venv_tts/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 临时产物
+run/_subtest/
+*.tmp
+*.mp3
