@@ -655,7 +655,158 @@ cd d:\learning\audio_sed_detection\train\kws
 
 ---
 
-## 12. 一页速查
+## 12. 参数量扩到 5M 的结构升级建议
+
+### 12.1 先明确约束：限制不在"总参数量"，而在"单层 GRU 的宽度"
+
+实测事实：
+
+- `small`（conv48 + GRU192×2，703.5K）可训练，dev 0.4254，平均召回 0.935；
+- `mid`（conv48 + GRU384×2，2.007M）可训练，dev 0.3055，平均召回 0.947；
+- `big`（conv96 + GRU512×2，4.17M）与 `large`（conv48 + GRU640×2，4.78M）**不收敛**，
+  ep0 dev 就停在 4.18~4.83，逐词召回全 0；
+- 排查过 lr（含更低 lr）、batch、`max_frames`、fp16/bf16/fp32、梯度裁剪、数据管线，
+  并用 8 句小数据做过拟合（loss 能到 1.09，说明实现正确）。
+
+因此 5M 预算的升级方向是**加深、加宽卷积、换掉宽 GRU**，而不是继续加宽单层 GRU。
+任何新结构都必须保持三个不变量，否则解码/评估/导出全部要改：
+
+1. 输出 154 类（声韵母单元，blank=0）；
+2. 时间下采样固定 2（输出 50 帧/秒），`logits_lengths()` 与 CTC 长度一致；
+3. 流式可携带状态（GRU 隐状态 / 卷积感受野 / 注意力块缓存）。
+
+### 12.2 候选结构（按落地顺序，均在 5M 预算内）
+
+#### A. 加深 GRU（首选：改动最小、风险最低）
+
+`conv96 + GRU384×4 + dropout0.2`，实测参数量约 **3.97M**。
+
+- 单层 kernel 宽度 384 已在 `mid` 上验证可收敛（384×2），加深到 4 层不触发宽 kernel 问题；
+- 参数量增加主要来自第 2~4 层（每层约 887K），比把 hidden 拉到 640 更安全；
+- 代价：每 epoch 约 +30%~50%，建议 `lr 3e-4`、`warmup 1600`、`dropout 0.2`。
+
+```python
+MODEL_DEEP = {
+    "conv_channels": 96,
+    "gru_hidden": 384,
+    "gru_layers": 4,
+    "time_stride": 2,
+    "dropout": 0.20,
+}
+# train_ctc.py 的 ARCH_TRAIN 需要新增一项，避免 4GB 显存 OOM：
+# "deep": {"batch_size": 72, "max_frames": 28000}
+```
+
+#### B. LSTM 替换 GRU（同预算更"矮"）
+
+LSTM 每层比 GRU 多一组门参数（4 组 vs 3 组），同 hidden 下参数约 1.33 倍：
+
+| 配置 | 估算参数量 |
+|---|---:|
+| conv48 + LSTM384×2 | 2.63M |
+| conv48 + LSTM384×3 | 3.82M |
+| conv48 + LSTM448×3 | 约 5.0M |
+
+KWS/小模型 ASR 文献普遍报告"同参数量下 LSTM 略优于 GRU"，代价是更慢。
+**但必须冒烟验证**：cuDNN 的宽 LSTM 很可能复现 GRU 的宽 kernel 问题，先跑 2~3 epoch 看 dev 是否能降到 2.0 以下。
+
+#### C. 双路 / 分组 GRU（绕开宽 kernel 的直接办法）
+
+把 hidden 拆成两路并行 GRU 再 concat，单路宽度保持在已验证区间：
+
+- `2 × GRU384×2` + conv96 + fc(768→154)：约 **4.1M**，每路 kernel 宽度 384；
+- 想更接近 5M 可以把 conv 加到 128 通道，或每路 416。
+
+```python
+class DualGRU(nn.Module):
+    def __init__(self, in_dim, hidden, layers):
+        super().__init__()
+        self.left = nn.GRU(in_dim, hidden, layers, batch_first=True)
+        self.right = nn.GRU(in_dim, hidden, layers, batch_first=True)
+
+    def forward(self, x, state=None):
+        # state 拆成 (h_left, h_right)，流式时分别透传
+        left, right = self.left(x), self.right(x)
+        return torch.cat([left[0], right[0]], dim=-1), (left[1], right[1])
+```
+
+#### D. 全卷积 TCN / QuartzNet 风格（最容易做流式）
+
+depthwise-separable 1D 卷积堆叠，dilation 1/2/4/8，无 RNN：
+
+- 通道 448、8 块 depthwise-separable（k=5）+ 输入投影 + 线性头 ≈ **3.4M**；
+- 通道 512、10 块 ≈ **5.3M**（典型 5M 档）；
+- 流式只需缓存卷积感受野（几十帧），**不需要跨块隐状态**，端侧实现比 GRU 简单；
+- 风险：CTC 收敛通常需要更长训练（30+ epoch）与更强正则，远场鲁棒性要实测。
+
+#### E. Conformer-lite（长上下文最强，复杂度最高）
+
+4 层、d_model 192、4 heads、FFN 768、depthwise conv k=15，块状注意力（左上下文 1.6s，Emformer 风格）：
+
+- 参数量约 **4.2M**；
+- 对"拖音、语速变化、整句上下文"建模最好，理论上最有可能突破 TTS→真实远场的域差；
+- 4GB 显存下需要减 batch（32~48）或梯度检查点，训练时间约为 GRU 方案的 2 倍；
+- 流式必须做块状/分块注意力，否则延迟不可接受。
+
+#### F. BC-ResNet 编码器 + CTC 头（KWS 专用结构）
+
+Broadcasted Residual Learning 是 Google Speech Commands 上小参数 SOTA 的结构（BC-ResNet 系列）：
+
+- 用频率下采样 + 广播残差块做编码器（2~3M），最后一层换成帧级线性 + CTC；
+- 优点：参数效率高、对关键词这类短时模式友好；
+- 风险：原结构是"整段分类"，改成帧级 CTC 后需要重新验证收敛与帧率对齐。
+
+#### G. 不增加部署参数的方案：蒸馏
+
+5M 学生 + 更大教师（mid，或服务端 `faster-whisper small`）在无标注真实语音上做软标签蒸馏：
+
+- 部署模型仍是 5M 以内，但能吃到教师对真实远场语音的"知识"；
+- 对当前 10 个零真实样本的词，**合成数据 + 蒸馏的收益大概率大于单纯加参数**。
+
+### 12.3 对比与取舍
+
+| 方案 | 约参数 | 流式友好度 | 预期收益 | 主要风险 |
+|---|---:|---|---|---|
+| A 深 GRU 384×4 | 3.97M | 高（延迟 +2 层） | 中高 | 训练变慢，需重调 lr/warmup |
+| B LSTM 384×3 | 3.82M | 高 | 中 | 宽 LSTM 可能同样不收敛，须冒烟 |
+| C 双路 GRU 384×2×2 | 4.1M | 高 | 中高 | 实现/流式状态稍复杂 |
+| D TCN 512×10 | 5.3M | 最高（无状态） | 中 | 收敛慢，远场鲁棒性待测 |
+| E Conformer-lite | 4.2M | 中（需块注意力） | 高 | 显存/实现复杂度最高 |
+| F BC-ResNet + CTC | 2~3M | 高 | 中高 | 分类转帧级需验证 |
+| G 蒸馏（5M 学生） | 学生 ≤5M | 不变 | 高 | 需教师推理与无标注真实语音 |
+
+一句话取舍：**要稳妥先做 A；想绕开宽 kernel 做 C；要流式最简单做 D；要上限做 E；要性价比做 G。**
+
+### 12.4 大模型配套的超参调整
+
+容量上去后，原超参直接套用往往欠拟合或过拟合，建议同步调整：
+
+| 项 | 原值 | 5M 建议 |
+|---|---|---|
+| lr | 4e-4 | 3e-4 |
+| warmup_steps | 800 | 1600 |
+| dropout | 0.15 | 0.20~0.25 |
+| SpecAug | 2×2（宽 6/10） | 3×3（宽 8/12） |
+| epochs | 20 | 30 |
+| batch / max_frames | 96 / 36000 | 按显存减到 72 / 28000 或 64 / 24000 |
+
+### 12.5 验收口径（不许只看 dev loss）
+
+1. **收敛性冒烟**：3 epoch 内 dev CTC 必须降到 2.0 以下（big/large 当年是 4.2+）；
+2. **同口径对比**：`eval_far.py --neg-limit 20000 --pos-limit 360 --targets 5`，与 small 0.935 / mid 0.947 对齐；
+3. **误唤醒不能变差**：整机 FA24 在 9.1h 上仍为 0，且 500h 全量流上界不劣于 small；
+4. **端侧可落地**：导出 ONNX + int8 后，2s 块流式延迟不超过 2.2s，CPU 占用可接受；
+5. **保持解码不变**：输出 154 类、50 帧/秒、GRU/卷积状态可跨块传递。
+
+### 12.6 预期收益要冷静
+
+mid 比 small 只高了 1.2 个召回点（0.935→0.947），说明**当前主要瓶颈是数据域差，不是模型容量**。
+5M 结构预计再涨 0.5~1.5 个点，且很可能集中在"救命/往死里打/求求你"这类弱词上；
+如果目标是真实远场稳定可用，**补真实正样本（尤其 10 个零样本词）比换结构更划算**。
+
+---
+
+## 13. 一页速查
 
 ```
 数据: 334h 训练 + 522h 负样本 + 1524 条补充正样本
