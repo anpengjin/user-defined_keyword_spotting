@@ -58,6 +58,10 @@ run/                   训练日志、checkpoint、导出产物
 
 `data/` 与 `models/` 因体积过大不入库；按教程第 9 节命令可完整复现。
 
+TTS 权重（Qwen3-TTS 0.6B / 1.7B）及合成用法见 [docs/tts_usage.md](docs/tts_usage.md)：
+两套权重合计约 5.6GB，超过 GitHub 单文件 100MB / Release 2GB / LFS 免费 1GB 的限制，
+仓库只保留代码与用法，权重请按文档第 1 节从官方仓库下载。
+
 ## 快速开始
 
 ```powershell
