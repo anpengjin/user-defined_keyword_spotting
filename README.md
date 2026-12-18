@@ -20,8 +20,16 @@
 
 | 模型 | 参数量 | dev CTC | 平均召回（FA24=5 目标） | 整机 FA24 |
 |---|---:|---:|---:|---:|
-| small | 703.5K | 0.4254 | 0.935 | 0（9.1h 负样本） |
-| mid | 2.007M | 0.3055 | 0.947 | 0（9.1h 负样本） |
+| **small（推荐部署）** | 703.5K | 0.4254 | **0.935** | 0（9.1h 负样本） |
+| mid | 2.007M | 0.3055 | **0.947** | 0（9.1h 负样本） |
+| small v3（+1524 条补充正样本） | 703.5K | 0.4173 | 0.868（回退） | 0（9.1h 负样本） |
+
+`run/ctc_small_base425.pt` 是推荐基线（即上表 small），`run/ctc_small.pt` 是 v3（指标更差，仅留档）。
+
+> v3 实验说明：加入 Qwen3-TTS 1620 条 + 网络真实片段 65 条后，dev CTC 变好但跨音色召回从
+> 0.935 掉到 0.868，65 条真实影视片段上的置信度也同步变差（-0.392 → -0.574）。
+> 结论：**补充合成正样本比例过高会把模型拉向 TTS 域**，加数据必须用召回/FA 验收。
+> 详见教程 7.3.1 与第 10 节踩坑 13/14。
 
 > 说明：整机 FA 结论目前基于 9.1h 负样本子集，95% 置信上界约 7.9 次/24h，
 > 尚不能承诺 FA≤1；4M 以上模型在本机 4GB 显存下无法收敛（详见教程第 4 节）。
@@ -56,8 +64,8 @@ run/                   训练日志、checkpoint、导出产物
 $env:PYTHONPATH='<repo>/src'
 python src\build_features.py --split all --noise
 python src\train_ctc.py --arch small --epochs 20
-python src\eval_far.py --ckpt run\ctc_small.pt --neg-limit 20000 --pos-limit 360 --targets 5
-python src\export_onnx.py --ckpt run\ctc_small.pt --outdir run\export
+python src\eval_far.py --ckpt run\ctc_small_base425.pt --neg-limit 20000 --pos-limit 360 --targets 5
+python src\export_onnx.py --ckpt run\ctc_small_base425.pt --outdir run\export_best
 python src\stream_demo.py --wav test.wav --keyword all --chunk 2.0 --threshold -0.30
 ```
 

@@ -1,0 +1,71 @@
+﻿python.exe : d:\learning\audio_sed_detection\train\kws\src\model.py:20: FutureWarning: `torch.cuda.amp.custom_fwd(args.
+..)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+所在位置 行:17 字符: 1
++ & $py "d:\learning\audio_sed_detection\train\kws\src\eval_far.py" --c ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (d:\learning\aud...uda')` instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+d:\learning\audio_sed_detection\train\kws\src\eval_far.py:56: FutureWarning: You are using `torch.load` with `weights_o
+nly=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct ma
+licious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/ma
+in/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be fl
+ipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer b
+e allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_sa
+fe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of t
+he loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  state = torch.load(ckpt_path, map_location="cpu")
+[model] ctc_small.pt (arch=small, dev_loss=0.4173)
+d:\learning\audio_sed_detection\train\kws\src\eval_far.py:101: FutureWarning: `torch.cuda.amp.autocast(args...)` is dep
+recated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.no_grad(), torch.cuda.amp.autocast(enabled=device.type == "cuda"):
+[eval] 关键词 18 个, 负样本 20000 条
+[neg] 块 0: 累计 0.1 小时, 候选点 2290 个
+d:\learning\audio_sed_detection\train\kws\src\eval_far.py:101: FutureWarning: `torch.cuda.amp.autocast(args...)` is dep
+recated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.no_grad(), torch.cuda.amp.autocast(enabled=device.type == "cuda"):
+[neg] 块 5: 累计 0.5 小时, 候选点 7129 个
+[neg] 块 10: 累计 0.9 小时, 候选点 10901 个
+[neg] 块 15: 累计 1.3 小时, 候选点 15251 个
+[neg] 块 20: 累计 1.8 小时, 候选点 20313 个
+[neg] 块 25: 累计 2.2 小时, 候选点 24193 个
+[neg] 块 30: 累计 2.6 小时, 候选点 28884 个
+[neg] 块 35: 累计 3.0 小时, 候选点 32557 个
+[neg] 块 40: 累计 3.4 小时, 候选点 36231 个
+[neg] 块 45: 累计 3.8 小时, 候选点 39513 个
+[neg] 块 50: 累计 4.3 小时, 候选点 42413 个
+[neg] 块 55: 累计 4.7 小时, 候选点 46259 个
+[neg] 块 60: 累计 5.1 小时, 候选点 49540 个
+[neg] 块 65: 累计 5.5 小时, 候选点 54546 个
+[neg] 块 70: 累计 5.9 小时, 候选点 57850 个
+[neg] 块 75: 累计 6.4 小时, 候选点 60059 个
+[neg] 块 80: 累计 6.8 小时, 候选点 63846 个
+[neg] 块 85: 累计 7.2 小时, 候选点 68135 个
+[neg] 块 90: 累计 7.6 小时, 候选点 73096 个
+[neg] 块 95: 累计 8.0 小时, 候选点 77527 个
+[neg] 块 100: 累计 8.5 小时, 候选点 81418 个
+[neg] 块 105: 累计 8.9 小时, 候选点 86259 个
+[eval] 正样本 360 条, 负样本时长 9.1 h
+
+=== 整机 FA24<=5 (每词预算 0.11 次/9.1 h) ===
+关键词	阈值	召回率	本词FA24	跨词误触发率
+救命	-0.09	0.638	0.0	0.000
+打死你	-0.10	1.000	0.0	0.009
+弄死你	-0.10	0.735	0.0	0.000
+打架了	-0.08	0.905	0.0	0.000
+我要报警	-0.09	1.000	0.0	0.000
+打死他	-0.11	1.000	0.0	0.000
+别打我	-0.11	0.918	0.0	0.000
+别打了	-0.11	1.000	0.0	0.000
+往死里打	-0.11	0.654	0.0	0.000
+打不死你	-0.14	0.667	0.0	0.000
+谁来救救我	-0.14	nan	0.0	0.000
+你服不服	-0.15	1.000	0.0	0.000
+你去死	-0.11	1.000	0.0	0.000
+求求你	-0.12	0.500	0.0	0.000
+凶什么凶	-0.11	1.000	0.0	0.000
+什么素质	-0.13	nan	0.0	0.000
+有没有道德	-0.12	nan	0.0	0.000
+叫保安	-0.10	1.000	0.0	0.000
+平均召回率 0.868 | 整机实际误唤醒 0.0 次/24h (9.1 h 中出现 0 次)

@@ -1,0 +1,483 @@
+{
+  "units": {
+    "<blank>": 0,
+    "a1": 1,
+    "a2": 2,
+    "a3": 3,
+    "a4": 4,
+    "a5": 5,
+    "ai1": 6,
+    "ai2": 7,
+    "ai3": 8,
+    "ai4": 9,
+    "an1": 10,
+    "an2": 11,
+    "an3": 12,
+    "an4": 13,
+    "ang1": 14,
+    "ang2": 15,
+    "ang3": 16,
+    "ang4": 17,
+    "ao1": 18,
+    "ao2": 19,
+    "ao3": 20,
+    "ao4": 21,
+    "b": 22,
+    "c": 23,
+    "ch": 24,
+    "d": 25,
+    "e1": 26,
+    "e2": 27,
+    "e3": 28,
+    "e4": 29,
+    "e5": 30,
+    "ei1": 31,
+    "ei2": 32,
+    "ei3": 33,
+    "ei4": 34,
+    "en1": 35,
+    "en2": 36,
+    "en3": 37,
+    "en4": 38,
+    "en5": 39,
+    "eng1": 40,
+    "eng2": 41,
+    "eng3": 42,
+    "eng4": 43,
+    "er2": 44,
+    "er3": 45,
+    "er4": 46,
+    "f": 47,
+    "g": 48,
+    "h": 49,
+    "i1": 50,
+    "i2": 51,
+    "i3": 52,
+    "i4": 53,
+    "i5": 54,
+    "ia1": 55,
+    "ia2": 56,
+    "ia3": 57,
+    "ia4": 58,
+    "ian1": 59,
+    "ian2": 60,
+    "ian3": 61,
+    "ian4": 62,
+    "iang1": 63,
+    "iang2": 64,
+    "iang3": 65,
+    "iang4": 66,
+    "iao1": 67,
+    "iao2": 68,
+    "iao3": 69,
+    "iao4": 70,
+    "ie1": 71,
+    "ie2": 72,
+    "ie3": 73,
+    "ie4": 74,
+    "in1": 75,
+    "in2": 76,
+    "in3": 77,
+    "in4": 78,
+    "ing1": 79,
+    "ing2": 80,
+    "ing3": 81,
+    "ing4": 82,
+    "iong1": 83,
+    "iong2": 84,
+    "iu1": 85,
+    "iu2": 86,
+    "iu3": 87,
+    "iu4": 88,
+    "j": 89,
+    "k": 90,
+    "l": 91,
+    "m": 92,
+    "n": 93,
+    "o1": 94,
+    "o2": 95,
+    "o3": 96,
+    "o4": 97,
+    "ong1": 98,
+    "ong2": 99,
+    "ong3": 100,
+    "ong4": 101,
+    "ou1": 102,
+    "ou2": 103,
+    "ou3": 104,
+    "ou4": 105,
+    "p": 106,
+    "q": 107,
+    "r": 108,
+    "s": 109,
+    "sh": 110,
+    "t": 111,
+    "u1": 112,
+    "u2": 113,
+    "u3": 114,
+    "u4": 115,
+    "ua1": 116,
+    "ua2": 117,
+    "ua3": 118,
+    "ua4": 119,
+    "uai1": 120,
+    "uai2": 121,
+    "uai3": 122,
+    "uai4": 123,
+    "uan1": 124,
+    "uan2": 125,
+    "uan3": 126,
+    "uan4": 127,
+    "uang1": 128,
+    "uang2": 129,
+    "uang3": 130,
+    "uang4": 131,
+    "ue1": 132,
+    "ue2": 133,
+    "ue3": 134,
+    "ue4": 135,
+    "ui1": 136,
+    "ui2": 137,
+    "ui3": 138,
+    "ui4": 139,
+    "un1": 140,
+    "un2": 141,
+    "un3": 142,
+    "un4": 143,
+    "uo1": 144,
+    "uo2": 145,
+    "uo3": 146,
+    "uo4": 147,
+    "v3": 148,
+    "v4": 149,
+    "ve4": 150,
+    "x": 151,
+    "z": 152,
+    "zh": 153
+  },
+  "tensors": [
+    {
+      "name": "conv1.0.bias",
+      "shape": [
+        48
+      ],
+      "dtype": "int8",
+      "scale": 0.0032096411299517773,
+      "offset": 0
+    },
+    {
+      "name": "conv1.0.weight",
+      "shape": [
+        48,
+        1,
+        3,
+        3
+      ],
+      "dtype": "int8",
+      "scale": 0.004155679481236014,
+      "offset": 48
+    },
+    {
+      "name": "conv1.1.bias",
+      "shape": [
+        48
+      ],
+      "dtype": "int8",
+      "scale": 0.0039038559583228403,
+      "offset": 480
+    },
+    {
+      "name": "conv1.1.running_mean",
+      "shape": [
+        48
+      ],
+      "dtype": "fp32",
+      "scale": 1.0,
+      "offset": 528
+    },
+    {
+      "name": "conv1.1.running_var",
+      "shape": [
+        48
+      ],
+      "dtype": "fp32",
+      "scale": 1.0,
+      "offset": 720
+    },
+    {
+      "name": "conv1.1.weight",
+      "shape": [
+        48
+      ],
+      "dtype": "int8",
+      "scale": 0.010965161436186062,
+      "offset": 912
+    },
+    {
+      "name": "conv2.0.bias",
+      "shape": [
+        48
+      ],
+      "dtype": "int8",
+      "scale": 0.001158206481633224,
+      "offset": 960
+    },
+    {
+      "name": "conv2.0.weight",
+      "shape": [
+        48,
+        48,
+        3,
+        3
+      ],
+      "dtype": "int8",
+      "scale": 0.0040315549204668665,
+      "offset": 1008
+    },
+    {
+      "name": "conv2.1.bias",
+      "shape": [
+        48
+      ],
+      "dtype": "int8",
+      "scale": 0.002803422803953877,
+      "offset": 21744
+    },
+    {
+      "name": "conv2.1.running_mean",
+      "shape": [
+        48
+      ],
+      "dtype": "fp32",
+      "scale": 1.0,
+      "offset": 21792
+    },
+    {
+      "name": "conv2.1.running_var",
+      "shape": [
+        48
+      ],
+      "dtype": "fp32",
+      "scale": 1.0,
+      "offset": 21984
+    },
+    {
+      "name": "conv2.1.weight",
+      "shape": [
+        48
+      ],
+      "dtype": "int8",
+      "scale": 0.009316400280148964,
+      "offset": 22176
+    },
+    {
+      "name": "conv3.0.bias",
+      "shape": [
+        48
+      ],
+      "dtype": "int8",
+      "scale": 0.0012451416160177997,
+      "offset": 22224
+    },
+    {
+      "name": "conv3.0.weight",
+      "shape": [
+        48,
+        48,
+        3,
+        3
+      ],
+      "dtype": "int8",
+      "scale": 0.0032242806408348985,
+      "offset": 22272
+    },
+    {
+      "name": "conv3.1.bias",
+      "shape": [
+        48
+      ],
+      "dtype": "int8",
+      "scale": 0.0021032798947311763,
+      "offset": 43008
+    },
+    {
+      "name": "conv3.1.running_mean",
+      "shape": [
+        48
+      ],
+      "dtype": "fp32",
+      "scale": 1.0,
+      "offset": 43056
+    },
+    {
+      "name": "conv3.1.running_var",
+      "shape": [
+        48
+      ],
+      "dtype": "fp32",
+      "scale": 1.0,
+      "offset": 43248
+    },
+    {
+      "name": "conv3.1.weight",
+      "shape": [
+        48
+      ],
+      "dtype": "int8",
+      "scale": 0.009345174774410218,
+      "offset": 43440
+    },
+    {
+      "name": "conv4.0.bias",
+      "shape": [
+        48
+      ],
+      "dtype": "int8",
+      "scale": 0.0010268736308015238,
+      "offset": 43488
+    },
+    {
+      "name": "conv4.0.weight",
+      "shape": [
+        48,
+        48,
+        3,
+        3
+      ],
+      "dtype": "int8",
+      "scale": 0.0024310296445380986,
+      "offset": 43536
+    },
+    {
+      "name": "conv4.1.bias",
+      "shape": [
+        48
+      ],
+      "dtype": "int8",
+      "scale": 0.0024022762700328677,
+      "offset": 64272
+    },
+    {
+      "name": "conv4.1.running_mean",
+      "shape": [
+        48
+      ],
+      "dtype": "fp32",
+      "scale": 1.0,
+      "offset": 64320
+    },
+    {
+      "name": "conv4.1.running_var",
+      "shape": [
+        48
+      ],
+      "dtype": "fp32",
+      "scale": 1.0,
+      "offset": 64512
+    },
+    {
+      "name": "conv4.1.weight",
+      "shape": [
+        48
+      ],
+      "dtype": "int8",
+      "scale": 0.007708656036947656,
+      "offset": 64704
+    },
+    {
+      "name": "fc.bias",
+      "shape": [
+        154
+      ],
+      "dtype": "int8",
+      "scale": 0.004386565347356121,
+      "offset": 64752
+    },
+    {
+      "name": "fc.weight",
+      "shape": [
+        154,
+        192
+      ],
+      "dtype": "int8",
+      "scale": 0.008808828714325673,
+      "offset": 64906
+    },
+    {
+      "name": "gru.bias_hh_l0",
+      "shape": [
+        576
+      ],
+      "dtype": "int8",
+      "scale": 0.002861234850770845,
+      "offset": 94474
+    },
+    {
+      "name": "gru.bias_hh_l1",
+      "shape": [
+        576
+      ],
+      "dtype": "int8",
+      "scale": 0.005021599334055983,
+      "offset": 95050
+    },
+    {
+      "name": "gru.bias_ih_l0",
+      "shape": [
+        576
+      ],
+      "dtype": "int8",
+      "scale": 0.001429480361187552,
+      "offset": 95626
+    },
+    {
+      "name": "gru.bias_ih_l1",
+      "shape": [
+        576
+      ],
+      "dtype": "int8",
+      "scale": 0.0031052046404110166,
+      "offset": 96202
+    },
+    {
+      "name": "gru.weight_hh_l0",
+      "shape": [
+        576,
+        192
+      ],
+      "dtype": "int8",
+      "scale": 0.007846600427402286,
+      "offset": 96778
+    },
+    {
+      "name": "gru.weight_hh_l1",
+      "shape": [
+        576,
+        192
+      ],
+      "dtype": "int8",
+      "scale": 0.008795439727663055,
+      "offset": 207370
+    },
+    {
+      "name": "gru.weight_ih_l0",
+      "shape": [
+        576,
+        480
+      ],
+      "dtype": "int8",
+      "scale": 0.005549047875592089,
+      "offset": 317962
+    },
+    {
+      "name": "gru.weight_ih_l1",
+      "shape": [
+        576,
+        192
+      ],
+      "dtype": "int8",
+      "scale": 0.010721522053395669,
+      "offset": 594442
+    }
+  ]
+}
