@@ -9,5 +9,6 @@ __pycache__/
 
 # 临时产物
 run/_subtest/
+run/tts_parts/
 *.tmp
 *.mp3

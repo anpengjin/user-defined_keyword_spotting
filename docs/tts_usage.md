@@ -51,6 +51,36 @@ models/qwen3tts-1.7b-custom/
 
 校验：`model.safetensors` 大小 3,833,402,552 字节；两套模型合计 13 个条目。
 
+### 1.3 备用：从 GitHub Release 分卷获取（1.7B）
+
+1.7B 权重 3.83GB 超过 Release 单资产 2GB 限制，如本项目发布过 Release，
+会按 1.9GB 切成三卷（0.6B 约 1.75GB，可单卷）：
+
+| 分卷 | 大小（字节） | sha256（前 16 位） |
+|---|---:|---|
+| `model.safetensors.part01` | 1,900,000,000 | `40ee93851d7320da` |
+| `model.safetensors.part02` | 1,900,000,000 | `5c3f240f5c413b83` |
+| `model.safetensors.part03` | 33,402,552 | `fee6d9048ae87853` |
+| 整文件 | 3,833,402,552 | `38b1d5971bdbd982…b2f5137` |
+
+Windows 下拼回：
+
+```powershell
+cd <下载目录>
+cmd /c copy /b model.safetensors.part01+model.safetensors.part02+model.safetensors.part03 model.safetensors
+Get-FileHash model.safetensors -Algorithm SHA256   # 与上表整文件 sha256 对比
+Move-Item model.safetensors models\qwen3tts-1.7b-custom\model.safetensors
+```
+
+Linux/macOS：
+
+```bash
+cat model.safetensors.part0{1,2,3} > model.safetensors
+sha256sum model.safetensors
+```
+
+拼接后大小必须正好 3,833,402,552 字节，否则权重会被 `from_pretrained` 判为损坏。
+
 ---
 
 ## 2. 安装依赖
