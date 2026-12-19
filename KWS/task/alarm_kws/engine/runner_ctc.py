@@ -1,4 +1,4 @@
-"""训练流式 CTC 声韵母模型（关键词无关，供任意关键词解码复用）。
+﻿"""训练流式 CTC 声韵母模型（关键词无关，供任意关键词解码复用）。
 
 数据来自 build_features.py 生成的离线 float16 Log-Mel 分片，训练期只做
 mel 域增强(加噪/混响近似/增益)与 SpecAug，瓶颈落在 GPU。
@@ -11,7 +11,7 @@ import time
 import numpy as np
 import torch
 
-from config import (
+from KWS.task.alarm_kws.config import (
     AUDIO,
     CKPT_BY_ARCH,
     CMVN_PATH,
@@ -21,7 +21,7 @@ from config import (
     TRAIN,
     VOCAB_PATH,
 )
-from dataset import (
+from KWS.task.alarm_kws.dataset.data import (
     BucketSampler,
     FeatureDataset,
     collate_batch,
@@ -29,8 +29,8 @@ from dataset import (
     load_noise_bank,
     read_durations,
 )
-from model import CTCNet
-from pinyin_units import load_vocab
+from KWS.net.ctc.model import CTCNet
+from KWS.task.alarm_kws.label import load_vocab
 
 # 大模型显存占用更高，按架构调整批大小与单批帧数上限
 ARCH_TRAIN = {

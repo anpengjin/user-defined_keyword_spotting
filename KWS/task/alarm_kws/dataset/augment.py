@@ -1,4 +1,4 @@
-"""波形级数据增强：语速扰动、加噪、混响、电话信道、增益。
+﻿"""波形级数据增强：语速扰动、加噪、混响、电话信道、增益。
 
 噪声/混响以内存缓存的小片段库方式提供，避免每个样本都读取超长音频文件。
 """
@@ -8,7 +8,7 @@ import soundfile as sf
 import torch
 import torchaudio
 
-from config import AUGMENT
+from KWS.task.alarm_kws.config import AUGMENT
 
 
 def resample(wav, orig_sr, target_sr):

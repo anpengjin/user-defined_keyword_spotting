@@ -1,4 +1,4 @@
-"""从视频网站抓取真实中文音频，供关键词正样本挖掘。
+﻿"""从视频网站抓取真实中文音频，供关键词正样本挖掘。
 
 流程: yt-dlp 搜索与关键词相关的短视频/影视片段 -> 下载音轨 -> ffmpeg 转 16k 单声道
 wav。随后用 mine_web_positive.py 做 ASR 转写，切出真正含关键词的片段。
@@ -11,7 +11,7 @@ import time
 import imageio_ffmpeg
 import yt_dlp
 
-from config import KEYWORDS, PROJECT_ROOT
+from KWS.task.alarm_kws.config import KEYWORDS, PROJECT_ROOT
 
 WEB_DIR = os.path.join(PROJECT_ROOT, "data", "web")
 RAW_DIR = os.path.join(WEB_DIR, "raw")

@@ -1,4 +1,4 @@
-"""导出 ONNX(fp32) 与 int8 权重包，供盒端 onnxruntime / 自研 C 引擎使用。
+﻿"""导出 ONNX(fp32) 与 int8 权重包，供盒端 onnxruntime / 自研 C 引擎使用。
 
 说明: 当前环境的 onnxruntime.quantization 导入会崩溃(protobuf ABI 问题)，
 因此 int8 采用"权重 per-tensor 对称量化 + 反量化系数"的权重包形式输出，
@@ -11,9 +11,9 @@ import os
 import numpy as np
 import torch
 
-from config import AUDIO, CKPT_PATH, MODEL, MODEL_VARIANTS, RUN_DIR, VOCAB_PATH
-from model import CTCNet
-from pinyin_units import load_vocab
+from KWS.task.alarm_kws.config import AUDIO, CKPT_PATH, MODEL, MODEL_VARIANTS, RUN_DIR, VOCAB_PATH
+from KWS.net.ctc.model import CTCNet
+from KWS.task.alarm_kws.label import load_vocab
 
 
 def _apply_export(onnx_path, sequence_frames=400, ckpt_path=CKPT_PATH):

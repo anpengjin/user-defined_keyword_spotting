@@ -1,4 +1,4 @@
-"""把 Qwen3-TTS 合成与网络真实正样本并入训练语料清单。
+﻿"""把 Qwen3-TTS 合成与网络真实正样本并入训练语料清单。
 
 输出 data/work/tts_extra_train.jsonl，字段与 tts_train_pos.jsonl 对齐
 (wav, voice, units, keyword, text)，供 prepare_corpus --stage train 合并。
@@ -7,8 +7,8 @@ import argparse
 import json
 import os
 
-from config import PROJECT_ROOT, VOCAB_PATH, WORK_DIR
-from pinyin_units import load_vocab, text_to_units, units_to_ids
+from KWS.task.alarm_kws.config import PROJECT_ROOT, VOCAB_PATH, WORK_DIR
+from KWS.task.alarm_kws.label import load_vocab, text_to_units, units_to_ids
 
 QWEN_MANIFEST = os.path.join(PROJECT_ROOT, "data", "tts_qwen", "manifest.jsonl")
 WEB_MANIFEST = os.path.join(PROJECT_ROOT, "data", "web", "manifest_pos.jsonl")

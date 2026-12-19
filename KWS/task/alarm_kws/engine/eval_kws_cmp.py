@@ -1,4 +1,4 @@
-"""对比两种解码器：本项目 keyword-filler Viterbi vs KWStreamingSearch 的 CTC-FSD。
+﻿"""对比两种解码器：本项目 keyword-filler Viterbi vs KWStreamingSearch 的 CTC-FSD。
 
 同一 ckpt、同一远场仿真、同一负样本块，各自按整机 FA24 预算标定阈值后比较召回。
 为省时间，每个块只做一次 GPU 前向，再用两种解码器分别打分。
@@ -11,10 +11,10 @@ import random
 import numpy as np
 import torch
 
-from config import CMVN_PATH, FEATURE_DIR, KEYWORDS, RUN_DIR
-from dataset import load_cmvn, load_index, load_noise_bank, normalize, read_item_mel
-from decode_keyword import KeywordBank, pick_peaks
-from eval_far import (
+from KWS.task.alarm_kws.config import CMVN_PATH, FEATURE_DIR, KEYWORDS, RUN_DIR
+from KWS.task.alarm_kws.dataset.data import load_cmvn, load_index, load_noise_bank, normalize, read_item_mel
+from KWS.task.alarm_kws.search.decode_keyword import KeywordBank, pick_peaks
+from KWS.task.alarm_kws.engine.eval_far import (
     BLOCK_FRAMES,
     MIN_GAP_FRAMES,
     PEAK_THRESHOLD,
@@ -25,8 +25,8 @@ from eval_far import (
     _simulate_mel,
     _threshold_for_budget,
 )
-from kws_stream_search import StreamSearchBank
-from pinyin_units import keyword_to_units, units_to_ids
+from KWS.task.alarm_kws.search.kws_stream_search import StreamSearchBank
+from KWS.task.alarm_kws.label import keyword_to_units, units_to_ids
 
 
 def _collect_both(model, banks, device, cmvn, records, limit, seed, noise_bank):

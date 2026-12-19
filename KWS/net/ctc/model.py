@@ -1,11 +1,11 @@
-"""流式 CTC 声学模型：Log-Mel -> 卷积下采样 -> 单向前向 GRU -> 声韵母后验。
+﻿"""流式 CTC 声学模型：Log-Mel -> 卷积下采样 -> 单向前向 GRU -> 声韵母后验。
 
 同时提供逐块(streaming)推理接口，供盒端 C 实现对齐参考。
 """
 import torch
 import torch.nn as nn
 
-from config import MODEL
+from KWS.task.alarm_kws.config import MODEL
 
 
 def _make_conv_block(in_channels, out_channels, stride):

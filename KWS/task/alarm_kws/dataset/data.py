@@ -1,4 +1,4 @@
-"""特征读取与数据集：离线 Log-Mel 分片 + mel 域增强 + SpecAug + 按长度分桶。
+﻿"""特征读取与数据集：离线 Log-Mel 分片 + mel 域增强 + SpecAug + 按长度分桶。
 
 训练不再做波形级增强(CPU 是瓶颈)，改为:
     加性噪声(功率谱域正确混合) / 混响近似(时间平滑) / 电话带宽 / 随机增益 / SpecAug
@@ -12,7 +12,7 @@ import torch
 import torchaudio
 from torch.utils.data import Dataset
 
-from config import AUDIO, FEATURE_DIR, TRAIN, WORK_DIR
+from KWS.task.alarm_kws.config import AUDIO, FEATURE_DIR, TRAIN, WORK_DIR
 
 FEATURE_DIM = AUDIO["n_mels"]
 NOISE_BANK_PATH = os.path.join(WORK_DIR, "noise_mels.npy")

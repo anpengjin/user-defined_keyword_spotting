@@ -1,4 +1,4 @@
-"""语料准备：解析 AISHELL-1/3 标注 -> 拼音单元词表 -> 训练/验证/评估 manifest。
+﻿"""语料准备：解析 AISHELL-1/3 标注 -> 拼音单元词表 -> 训练/验证/评估 manifest。
 
 说话人划分:
     AISHELL-1  train -> 训练, dev -> 阈值标定, test -> 误唤醒流
@@ -18,7 +18,7 @@ from collections import Counter
 
 from tqdm import tqdm
 
-from config import (
+from KWS.task.alarm_kws.config import (
     AUDIO,
     EXTRACT_DIR,
     KEYWORDS,
@@ -32,7 +32,7 @@ from config import (
     VOCAB_PATH,
     WORK_DIR,
 )
-from pinyin_units import build_vocab, keyword_to_units, save_vocab, text_to_units, units_to_ids
+from KWS.task.alarm_kws.label import build_vocab, keyword_to_units, save_vocab, text_to_units, units_to_ids
 
 AISHELL1_ROOT = os.path.join(EXTRACT_DIR, "aishell1")
 AISHELL3_ROOT = os.path.join(EXTRACT_DIR, "aishell3")
@@ -257,7 +257,7 @@ def _tts_pairs(split):
 
 def _apply_manifest_positive():
     """生成 train/dev/eval_pos/eval_hardneg(不依赖大规模负样本语料)。"""
-    from pinyin_units import load_vocab
+    from KWS.task.alarm_kws.label import load_vocab
 
     vocab = load_vocab(VOCAB_PATH)
     train_pairs, dev_pairs, _test_pairs = _collect_train_pairs()
@@ -272,7 +272,7 @@ def _apply_manifest_positive():
 
 def _apply_manifest_negative():
     """生成 eval_neg：AISHELL 留出集 + Primewords + KeSpeech 约 500 小时真实语音。"""
-    from pinyin_units import load_vocab
+    from KWS.task.alarm_kws.label import load_vocab
 
     vocab = load_vocab(VOCAB_PATH)
     _train_pairs, _dev_pairs, test_pairs = _collect_train_pairs()

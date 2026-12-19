@@ -1,4 +1,4 @@
-"""把语料离线转换成 float16 Log-Mel 分片，训练/评估直接 memmap 读取。
+﻿"""把语料离线转换成 float16 Log-Mel 分片，训练/评估直接 memmap 读取。
 
 这样做的原因: 波形在线增强受限于 CPU(约 95 条/秒)，500 h 级语料无法在可接受
 时间内训练；改为离线特征后每个 epoch 只做内存拷贝 + SpecAug，GPU 成为瓶颈。
@@ -15,8 +15,8 @@ import os
 import numpy as np
 import torch
 
-from config import AUDIO, CMVN_PATH, DEFAULT_FEATURE_SHARD_MB, FEATURE_DIR
-from dataset import LogMel
+from KWS.task.alarm_kws.config import AUDIO, CMVN_PATH, DEFAULT_FEATURE_SHARD_MB, FEATURE_DIR
+from KWS.task.alarm_kws.dataset.data import LogMel
 
 FEATURE_DIM = AUDIO["n_mels"]
 
@@ -191,7 +191,7 @@ def _apply_noise_bank(device, clips=400, clip_seconds=5.0):
     """把 MUSAN/RIR 噪声离线转成 mel 拼接成一条长序列，供训练期 mel 域加噪。"""
     import glob
 
-    from config import EXTRACT_DIR, WORK_DIR
+    from KWS.task.alarm_kws.config import EXTRACT_DIR, WORK_DIR
 
     musan_root = os.path.join(EXTRACT_DIR, "musan", "musan")
     if not os.path.isdir(musan_root):
@@ -237,7 +237,7 @@ def main():
     parser.add_argument("--cmvn-limit", type=int, default=0, help="0 表示用全部训练数据统计")
     parser.add_argument("--noise", action="store_true", help="同时构建噪声 mel 库")
     args = parser.parse_args()
-    from config import (
+    from KWS.task.alarm_kws.config import (
         MANIFEST_DEV,
         MANIFEST_EVAL_HARDNEG,
         MANIFEST_EVAL_NEG,

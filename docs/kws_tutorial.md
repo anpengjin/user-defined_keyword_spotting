@@ -6,7 +6,7 @@
 - 工程根目录：`kws/`
 - 主训练环境：`D:\LenovoSoftstore\Install\anaconda3\python.exe`（Python 3.12.4 / torch 2.5.0+cu121 / torchaudio 2.5.0 / numpy 1.26.4 / numba 0.59.1 / RTX 3050 Laptop 4GB）
 - TTS & ASR 环境：`kws/.venv_tts`（`qwen-tts`、`faster-whisper`）
-- 所有命令都要先设置：`$env:PYTHONPATH='d:\learning\audio_sed_detection\train\kws\src'`
+- 所有命令都要先设置：`$env:PYTHONPATH='d:\learning\audio_sed_detection\train\kws'`
 
 ---
 
@@ -66,28 +66,77 @@ run/ctc_*.pt                              关键词-填充 Viterbi(18 路)
 | 打死你 | `d a3 s i3 n i3` |
 | 叫保安 | `j iao4 b ao3 an1` |
 
-标签由 `pypinyin` 自动生成（[pinyin_units.py](../src/pinyin_units.py)），韵母做规范化
+标签由 `pypinyin` 自动生成（[label.py](../KWS/task/alarm_kws/label.py)），韵母做规范化
 （`iou→iu`、`uei→ui`、`uen→un`），轻声统一记为声调 5。
 
 ### 1.4 仓库脚本地图
 
 | 阶段 | 脚本 | 作用 |
 |---|---|---|
-| 数据下载 | [download_data.py](../src/download_data.py) | ModelScope 高速源下载/断点续传/流式解压 AISHELL、MUSAN、RIR、Primewords、KeSpeech |
-| 语料准备 | [prepare_corpus.py](../src/prepare_corpus.py) | 解析标注 → 拼音单元 → 词表 → 各 split manifest |
-| 正样本合成 | [synth_keyword.py](../src/synth_keyword.py) | edge-tts 多音色/多韵律合成 18 词 |
-| 正样本合成 | [synth_qwen_tts.py](../src/synth_qwen_tts.py) | Qwen3-TTS 0.6B 第二套音色/模板 |
-| 真实正样本 | [fetch_web_audio.py](../src/fetch_web_audio.py) | yt-dlp 搜索 + 下载影视/短剧音轨 |
-| 真实正样本 | [mine_web_positive.py](../src/mine_web_positive.py) | faster-whisper 转写 + 关键词命中切片 |
-| 真实正样本 | [mine_web_via_subs.py](../src/mine_web_via_subs.py) | 用 YouTube 自动字幕挖片段（备用方案） |
-| 合并 | [build_extra_positives.py](../src/build_extra_positives.py) | Qwen + 网络片段 → `tts_extra_train.jsonl` |
-| 特征 | [build_features.py](../src/build_features.py) | 波形 → float16 Log-Mel 分片 + CMVN + 噪声 mel 库 |
-| 训练 | [train_ctc.py](../src/train_ctc.py) | 流式 CTC 训练（AMP/桶采样/验证/保存） |
-| 解码 | [decode_keyword.py](../src/decode_keyword.py) | 关键词-填充 Viterbi（numba 批量） |
-| 二阶段 | [stage2.py](../src/stage2.py) | 19 类窗口校验网络（可选） |
-| 评估 | [eval_far.py](../src/eval_far.py) | 召回 + 整机 FA/24h + 阈值标定 |
-| 导出 | [export_onnx.py](../src/export_onnx.py) | ONNX(fp32) + int8 权重包 |
-| 演示 | [stream_demo.py](../src/stream_demo.py) | 模拟盒端 2s 分块流式推理 |
+| 数据下载 | [download.py](../KWS/task/alarm_kws/dataset/download.py) | ModelScope 高速源下载/断点续传/流式解压 AISHELL、MUSAN、RIR、Primewords、KeSpeech |
+| 语料准备 | [corpus.py](../KWS/task/alarm_kws/dataset/corpus.py) | 解析标注 → 拼音单元 → 词表 → 各 split manifest |
+| 正样本合成 | [synth_edge.py](../KWS/task/alarm_kws/dataset/synth_edge.py) | edge-tts 多音色/多韵律合成 18 词 |
+| 正样本合成 | [synth_qwen.py](../KWS/task/alarm_kws/dataset/synth_qwen.py) | Qwen3-TTS 0.6B 第二套音色/模板 |
+| 真实正样本 | [fetch_web.py](../KWS/task/alarm_kws/dataset/fetch_web.py) | yt-dlp 搜索 + 下载影视/短剧音轨 |
+| 真实正样本 | [mine_positive.py](../KWS/task/alarm_kws/dataset/mine_positive.py) | faster-whisper 转写 + 关键词命中切片 |
+| 真实正样本 | [mine_subs.py](../KWS/task/alarm_kws/dataset/mine_subs.py) | 用 YouTube 自动字幕挖片段（备用方案） |
+| 合并 | [extra_positives.py](../KWS/task/alarm_kws/dataset/extra_positives.py) | Qwen + 网络片段 → `tts_extra_train.jsonl` |
+| 特征 | [features.py](../KWS/task/alarm_kws/dataset/features.py) | 波形 → float16 Log-Mel 分片 + CMVN + 噪声 mel 库 |
+| 训练 | [train.py](../KWS/train.py) | 流式 CTC 训练（AMP/桶采样/验证/保存） |
+| 解码 | [decode_keyword.py](../KWS/task/alarm_kws/search/decode_keyword.py) | 关键词-填充 Viterbi（numba 批量） |
+| 二阶段 | [stage2.py](../KWS/task/alarm_kws/search/stage2.py) | 19 类窗口校验网络（可选） |
+| 评估 | [eval_far.py](../KWS/task/alarm_kws/engine/eval_far.py) | 召回 + 整机 FA/24h + 阈值标定 |
+| 导出 | [export.py](../KWS/export.py) | ONNX(fp32) + int8 权重包 |
+| 演示 | [infer.py](../KWS/infer.py) | 模拟盒端 2s 分块流式推理 |
+| 解码对比 | [eval_kws_cmp.py](../KWS/task/alarm_kws/engine/eval_kws_cmp.py) | 本项目 filler vs KWStreamingSearch CTC-FSD |
+| CDC 复现 | [eval_cdc.py](../KWS/task/alarm_kws/engine/eval_cdc.py) | 辅助头 + 余弦一致性融合评估 |
+
+### 1.5 目录结构（对齐 AudioEnhancer 的工程布局）
+
+代码按"入口 / 网络 / 任务 / 引擎"四层拆分，入口脚本只做 CLI，网络定义只做张量流，
+任务目录承载 config、数据集与解码，引擎目录放训练与评估流程：
+
+```
+kws/
+├── KWS/                                  # 主包，所有命令以 python -m KWS.xxx 运行
+│   ├── train.py                          # 训练入口  -> engine/runner_ctc.py
+│   ├── infer.py                          # 流式推理演示
+│   ├── export.py                         # ONNX + int8 导出
+│   ├── net/
+│   │   └── ctc/model.py                  # CTCNet（含 CDC 辅助头）/ StreamingCTC
+│   ├── task/
+│   │   └── alarm_kws/
+│   │       ├── config.py                 # 路径、AUDIO/MODEL/TRAIN/AUGMENT/KEYWORDS
+│   │       ├── label.py                  # 声韵母单元表、关键词 -> 单元序列
+│   │       ├── dataset/
+│   │       │   ├── data.py               # FeatureDataset / BucketSampler / collate
+│   │       │   ├── augment.py            # mel 域增强
+│   │       │   ├── download.py           # 数据下载
+│   │       │   ├── corpus.py             # 标注 -> manifest
+│   │       │   ├── synth_edge.py         # edge-tts 合成
+│   │       │   ├── synth_qwen.py         # Qwen3-TTS 合成（需 .venv_tts）
+│   │       │   ├── fetch_web.py          # yt-dlp 抓音轨
+│   │       │   ├── mine_positive.py      # ASR 切真实片段（需 .venv_tts）
+│   │       │   ├── mine_subs.py          # 字幕挖片段（备用）
+│   │       │   ├── extra_positives.py    # 合成 + 真实片段合并
+│   │       │   └── features.py           # 离线 f16 特征包
+│   │       ├── search/
+│   │       │   ├── decode_keyword.py     # 关键词-填充 Viterbi（本项目解码）
+│   │       │   ├── kws_stream_search.py  # KWStreamingSearch CTC-FSD 批量复现
+│   │       │   └── stage2.py             # 二阶段窗口校验
+│   │       └── engine/
+│   │           ├── runner_ctc.py         # 训练/验证/保存主循环
+│   │           ├── eval_far.py           # 召回 + 整机 FA/24h
+│   │           ├── eval_kws_cmp.py       # 解码器对比
+│   │           └── eval_cdc.py           # CDC 融合评估
+├── docs/                                 # 教程与 TTS 用法
+├── run/                                  # ckpt / ONNX / 日志
+├── data/                                 # 数据集、特征包（不入库）
+└── models/                               # TTS 权重（不入库）
+```
+
+运行约定：`cd kws` 后设 `$env:PYTHONPATH='<kws 绝对路径>'`，全部命令用 `python -m KWS.xxx`，
+不再依赖把 `src/` 加进 PYTHONPATH。
 
 ---
 
@@ -152,13 +201,13 @@ GPU 变成瓶颈，一个 epoch 降到约 10 分钟。代价是增强被限制�
 
 ### 2.4 正样本合成（这一部分决定了召回上限）
 
-**edge-tts（主合成）**（[synth_keyword.py](../src/synth_keyword.py)）
+**edge-tts（主合成）**（[synth_edge.py](../KWS/task/alarm_kws/dataset/synth_edge.py)）
 
 - 训练音色 7 个（含辽宁、陕西口音），评估音色 4 个（含台湾腔），**训练/验收音色互斥**，避免评估乐观偏差。
 - 文本模板 4 条：`{kw}`、`{kw}啊`、`快{kw}`、`快来人啊{kw}`。
 - 韵律变体：语速 5 档（-20%~+20%）、音高 4 档、音量 3 档，每条文本取 12 个变体（按 md5 稳定选取，可复现）。
 
-**Qwen3-TTS（补充音色/韵律）**（[synth_qwen_tts.py](../src/synth_qwen_tts.py)）
+**Qwen3-TTS（补充音色/韵律）**（[synth_qwen_tts.py](../KWS/task/alarm_kws/dataset/synth_qwen.py)）
 
 - 5 个中文音色：vivian、serena、uncle_fu、dylan（北京）、eric（四川）。
 - 模板 14 条，覆盖独立词、动作上下文、情绪拖音：
@@ -173,7 +222,7 @@ GPU 变成瓶颈，一个 epoch 降到约 10 分钟。代价是增强被限制�
 - 产物：`data/tts_qwen/<speaker>/<keyword>_<模板号>.wav` + `manifest.jsonl`（字段 `wav/keyword/text/spk/source/duration`）。
 - 长词（`有没有道德`/`叫保安`/`什么素质`）合成最慢，补齐到 90 条/词需要分多轮跑（脚本 `_next_index` 支持续跑，不会覆盖）。
 
-**网络真实片段（影视/短剧）**（[fetch_web_audio.py](../src/fetch_web_audio.py) + [mine_web_positive.py](../src/mine_web_positive.py)）
+**网络真实片段（影视/短剧）**（[fetch_web.py](../KWS/task/alarm_kws/dataset/fetch_web.py) + [mine_positive.py](../KWS/task/alarm_kws/dataset/mine_positive.py)）
 
 1. `yt-dlp` 用 `ytsearch` 搜索 `"{关键词} 短剧 全集"` 等查询，按时长 60s~1h、标题含汉字过滤；
 2. 下载 `bestaudio`，ffmpeg 转 16k 单声道 wav；
@@ -241,7 +290,7 @@ GPU 变成瓶颈，一个 epoch 降到约 10 分钟。代价是增强被限制�
 
 ### 4.1 主模型 CTCNet
 
-代码：[model.py](../src/model.py)
+代码：[model.py](../KWS/net/ctc/model.py)
 
 ```
 输入 mel [B, T, 40]  (T 为 10ms 帧)
@@ -280,7 +329,7 @@ Dropout(0.15) → Linear(H → 154 单元 logits)
 
 ### 4.3 流式推理
 
-`StreamingCTC`（[model.py](../src/model.py)）做块级推理：
+`StreamingCTC`（[model.py](../KWS/net/ctc/model.py)）做块级推理：
 
 - 每 `chunk_frames=200`（2 秒）前向一次，**跨块携带 GRU 隐状态**；
 - 卷积在块边界用 padding 近似（误差 <2 帧），盒端 C 实现可以缓存卷积尾帧做精确对齐，接口不变；
@@ -360,7 +409,7 @@ v3 的 dev loss 虽然更好（0.4254 → 0.4173），但阈值化后的跨音�
 
 ## 6. 解码：关键词-填充 Viterbi
 
-代码：[decode_keyword.py](../src/decode_keyword.py)
+代码：[decode_keyword.py](../KWS/task/alarm_kws/search/decode_keyword.py)
 
 ### 6.1 状态图
 
@@ -404,7 +453,7 @@ confidence[t] = ( 到达终止状态的最佳路径得分 - Σ_{i=t-used+1..t} b
 
 ## 7. 评估口径
 
-代码：[eval_far.py](../src/eval_far.py)
+代码：[eval_far.py](../KWS/task/alarm_kws/engine/eval_far.py)
 
 ### 7.1 远场仿真
 
@@ -524,7 +573,7 @@ v3 相对基线的变化（同口径、同负样本）：
 ### 8.3 流式演示
 
 ```powershell
-$env:PYTHONPATH='d:\learning\audio_sed_detection\train\kws\src'
+$env:PYTHONPATH='d:\learning\audio_sed_detection\train\kws'
 & "D:\LenovoSoftstore\Install\anaconda3\python.exe" stream_demo.py `
     --wav test.wav --keyword all --chunk 2.0 --threshold -0.30
 ```
@@ -557,7 +606,7 @@ $env:PYTHONPATH='d:\learning\audio_sed_detection\train\kws\src'
 ### 9.1 准备环境
 
 ```powershell
-$env:PYTHONPATH='d:\learning\audio_sed_detection\train\kws\src'
+$env:PYTHONPATH='d:\learning\audio_sed_detection\train\kws'
 cd d:\learning\audio_sed_detection\train\kws
 
 # 主环境（训练/评估/导出）
@@ -590,27 +639,27 @@ cd d:\learning\audio_sed_detection\train\kws
 & python synth_keyword.py --limit 12
 
 # Qwen3-TTS：5 音色 × 14 模板 × 18 词（CPU 很慢，可分批/断点续跑）
-& ".\venv_tts\Scripts\python.exe" .\src\synth_qwen_tts.py --templates 14
+& ".\venv_tts\Scripts\python.exe" .\-m KWS.task.alarm_kws.dataset.synth_qwen --templates 14
 ```
 
 ### 9.5 挖真实正样本（可选）
 
 ```powershell
 # 1) 下载影视/短剧音轨（每词 3 条）
-& python src\fetch_web_audio.py --words all --per-word 3
+& python -m KWS.task.alarm_kws.dataset.fetch_web --words all --per-word 3
 
 # 2) ASR 切片（Windows 必须 60s 分段 + 关 VAD + beam=1）
-& ".\venv_tts\Scripts\python.exe" src\mine_web_positive.py `
+& ".\venv_tts\Scripts\python.exe" -m KWS.task.alarm_kws.dataset.mine_positive `
     --manifest data\web\raw_meta.jsonl --segment-sec 60 --beam-size 1 --threads 4
 
 # 3) 合并 Qwen + 网络片段为补充正样本清单
-& python src\build_extra_positives.py
+& python -m KWS.task.alarm_kws.dataset.extra_positives
 ```
 
 ### 9.6 特征包
 
 ```powershell
-& python src\build_features.py --split all --noise
+& python -m KWS.task.alarm_kws.dataset.features --split all --noise
 # 会构建 train/dev/eval_pos/eval_neg/eval_hardneg/extra_pos + cmvn + noise_mels
 ```
 
@@ -618,13 +667,13 @@ cd d:\learning\audio_sed_detection\train\kws
 
 ```powershell
 # small 基线
-& python src\train_ctc.py --arch small --epochs 20
+& python -m KWS.train --arch small --epochs 20
 
 # 中等模型（可选）
-& python src\train_ctc.py --arch mid --epochs 20
+& python -m KWS.train --arch mid --epochs 20
 
 # 续训
-& python src\train_ctc.py --arch small --epochs 20 --resume
+& python -m KWS.train --arch small --epochs 20 --resume
 ```
 
 日志实时写入 `run\train_<arch>.log` 更方便排查（建议启动时重定向）。
@@ -632,18 +681,18 @@ cd d:\learning\audio_sed_detection\train\kws
 ### 9.8 评估
 
 ```powershell
-& python src\eval_far.py --ckpt run\ctc_small.pt `
+& python -m KWS.task.alarm_kws.engine.eval_far --ckpt run\ctc_small.pt `
     --neg-limit 20000 --pos-limit 360 --targets 5
 
 # 全量 500h（很慢，建议放后台）
-& python src\eval_far.py --ckpt run\ctc_small.pt --neg-limit 0 --pos-limit 0 --targets 1,5
+& python -m KWS.task.alarm_kws.engine.eval_far --ckpt run\ctc_small.pt --neg-limit 0 --pos-limit 0 --targets 1,5
 ```
 
 ### 9.9 导出与流式验证
 
 ```powershell
-& python src\export_onnx.py --ckpt run\ctc_small.pt --outdir run\export
-& python src\stream_demo.py --wav test.wav --keyword all --chunk 2.0 --threshold -0.30
+& python -m KWS.export --ckpt run\ctc_small.pt --outdir run\export
+& python -m KWS.infer --wav test.wav --keyword all --chunk 2.0 --threshold -0.30
 ```
 
 ---
@@ -910,7 +959,7 @@ SJTU X-LANCE 三篇 KWS 论文的官方解码实现仓库。本节记录把它�
 
 设置：`ctc_small_base425.pt`（703K，dev 0.4254），负样本 20000 条 = 9.1 小时，
 正样本 360 条，远场仿真与阈值标定流程完全一致。为提速把 CTC-FSD 用 numba 批量重写
-（[src/kws_stream_search.py](../src/kws_stream_search.py)，语义逐行对齐原实现，仅省略永不触发的 PSD）。
+（[kws_stream_search.py](../KWS/task/alarm_kws/search/kws_stream_search.py)，语义逐行对齐原实现，仅省略永不触发的 PSD）。
 
 | 解码器 | 平均召回（FA24≤1） | 平均召回（FA24≤5） | 平均召回（FA24≤10） | 整机 FA24 |
 |---|---:|---:|---:|---:|
@@ -981,14 +1030,14 @@ dev CTC：0.4254（基线）→ **0.4718**（ep0）→ 0.4792（ep1，未改善�
 - **复现命令**：
 
 ```powershell
-$env:PYTHONPATH='d:\learning\audio_sed_detection\train\kws\src'
+$env:PYTHONPATH='d:\learning\audio_sed_detection\train\kws'
 
 # 实验 A：同模型换解码器
-python src\eval_kws_cmp.py --ckpt run\ctc_small_base425.pt --neg-limit 20000 --pos-limit 360 --targets 1,5,10
+python -m KWS.task.alarm_kws.engine.eval_kws_cmp --ckpt run\ctc_small_base425.pt --neg-limit 20000 --pos-limit 360 --targets 1,5,10
 
 # 实验 B：加辅助头热启动训练 + CDC 融合评估
-python src\train_ctc.py --arch small_cdc --aux-weight 0.3 --init run\ctc_small_base425.pt --epochs 4 --no-extra
-python src\eval_cdc.py --ckpt run\ctc_small_cdc.pt --neg-limit 20000 --pos-limit 360 --targets 1,5,10
+python -m KWS.train --arch small_cdc --aux-weight 0.3 --init run\ctc_small_base425.pt --epochs 4 --no-extra
+python -m KWS.task.alarm_kws.engine.eval_cdc --ckpt run\ctc_small_cdc.pt --neg-limit 20000 --pos-limit 360 --targets 1,5,10
 ```
 
 产物：`run\decoder_cmp_ctc_small_base425.json`、`run\cdc_cmp_ctc_small_cdc.json`、`run\ctc_small_cdc.pt`。

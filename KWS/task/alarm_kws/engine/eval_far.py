@@ -1,4 +1,4 @@
-"""评估：18 个报警盒关键词的召回率与整机 24 小时误唤醒次数(FA/24h)。
+﻿"""评估：18 个报警盒关键词的召回率与整机 24 小时误唤醒次数(FA/24h)。
 
 正样本 = 留出音色 TTS 合成的 18 词 × 4 种上下文 × 多韵律
 负样本 = 约 500 小时真实语音(Primewords / KeSpeech / AISHELL 留出集)
@@ -16,11 +16,11 @@ import random
 import numpy as np
 import torch
 
-from config import AUDIO, CKPT_PATH, CMVN_PATH, FEATURE_DIR, KEYWORDS, MODEL_VARIANTS, VOCAB_PATH
-from dataset import load_cmvn, load_index, load_noise_bank, normalize, read_item_mel
-from decode_keyword import KeywordBank, pick_peaks
-from model import CTCNet
-from pinyin_units import keyword_to_units, load_vocab, units_to_ids
+from KWS.task.alarm_kws.config import AUDIO, CKPT_PATH, CMVN_PATH, FEATURE_DIR, KEYWORDS, MODEL_VARIANTS, VOCAB_PATH
+from KWS.task.alarm_kws.dataset.data import load_cmvn, load_index, load_noise_bank, normalize, read_item_mel
+from KWS.task.alarm_kws.search.decode_keyword import KeywordBank, pick_peaks
+from KWS.net.ctc.model import CTCNet
+from KWS.task.alarm_kws.label import keyword_to_units, load_vocab, units_to_ids
 
 BLOCK_FRAMES = 60000  # 约 10 分钟一个块，控制内存与 Viterbi 长度
 MIN_GAP_FRAMES = 50   # 同一关键词 0.5 秒内只算一次触发
@@ -31,7 +31,7 @@ def _apply_stage2(stage2, device, mel, peaks, keyword_index):
     """二阶段校验：只保留分类器判为该关键词的候选点。"""
     if stage2 is None or peaks.size == 0:
         return peaks
-    from stage2 import _apply_window, score_windows
+    from KWS.task.alarm_kws.search.stage2 import _apply_window, score_windows
 
     windows = [_apply_window(mel, int(frame), rng=None) for frame in peaks]
     probs = score_windows(stage2, device, windows)
@@ -41,7 +41,7 @@ def _apply_stage2(stage2, device, mel, peaks, keyword_index):
 
 def _apply_stage2_scores(stage2, device, mel, confidence, best):
     """正样本：逐关键词取最高置信度那一帧，若二阶段判为其他类则判负。"""
-    from stage2 import _apply_window, score_windows
+    from KWS.task.alarm_kws.search.stage2 import _apply_window, score_windows
 
     peaks = confidence.argmax(axis=1)
     windows = [_apply_window(mel, int(frame), rng=None) for frame in peaks]
@@ -254,7 +254,7 @@ def main():
     print("[eval] 关键词 %d 个, 负样本 %d 条" % (len(KEYWORDS), len(records)))
     stage2 = None
     if args.stage2:
-        from stage2 import load_stage2
+        from KWS.task.alarm_kws.search.stage2 import load_stage2
 
         stage2 = load_stage2(device=device)
         print("[eval] 二阶段校验: %s" % ("启用" if stage2 is not None else "未找到模型，跳过"))

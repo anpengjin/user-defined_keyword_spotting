@@ -142,23 +142,23 @@ print(wav.shape, sr)
 
 ## 4. 批量合成脚本（本项目用法）
 
-脚本：[src/synth_qwen_tts.py](../src/synth_qwen_tts.py)
+脚本：[synth_qwen.py](../KWS/task/alarm_kws/dataset/synth_qwen.py)
 
 ```powershell
 cd d:\learning\audio_sed_detection\train\kws
 $py = ".\.venv_tts\Scripts\python.exe"
 
 # 0.6B，5 音色 × 14 模板 × 18 词（首次/补量都跑这条）
-& $py src\synth_qwen_tts.py --templates 14
+& $py -m KWS.task.alarm_kws.dataset.synth_qwen --templates 14
 
 # 换 1.7B
-& $py src\synth_qwen_tts.py --model models\qwen3tts-1.7b-custom --templates 14
+& $py -m KWS.task.alarm_kws.dataset.synth_qwen --model models\qwen3tts-1.7b-custom --templates 14
 
 # 只补某几个词（长词合成慢，可单独跑）
-& $py src\synth_qwen_tts.py --words 有没有道德,叫保安,什么素质 --templates 14
+& $py -m KWS.task.alarm_kws.dataset.synth_qwen --words 有没有道德,叫保安,什么素质 --templates 14
 
 # 清空旧 manifest 重来（wav 文件不会删）
-& $py src\synth_qwen_tts.py --templates 14 --clear
+& $py -m KWS.task.alarm_kws.dataset.synth_qwen --templates 14 --clear
 ```
 
 | 参数 | 默认 | 说明 |
@@ -196,13 +196,13 @@ manifest 行缓冲，中断也保留已合成条目。
 
 ```powershell
 # 1) 合并 Qwen + 网络真实片段 -> data/work/tts_extra_train.jsonl
-& "D:\LenovoSoftstore\Install\anaconda3\python.exe" src\build_extra_positives.py
+& "D:\LenovoSoftstore\Install\anaconda3\python.exe" -m KWS.task.alarm_kws.dataset.extra_positives
 
 # 2) 单独构建补充特征包（不动主特征包）
-& "D:\LenovoSoftstore\Install\anaconda3\python.exe" src\build_features.py --split extra_pos
+& "D:\LenovoSoftstore\Install\anaconda3\python.exe" -m KWS.task.alarm_kws.dataset.features --split extra_pos
 
 # 3) 训练时自动并入（日志会打印 [data] 并入补充正样本 N 条）
-& "D:\LenovoSoftstore\Install\anaconda3\python.exe" src\train_ctc.py --arch small --epochs 20
+& "D:\LenovoSoftstore\Install\anaconda3\python.exe" -m KWS.train --arch small --epochs 20
 ```
 
 `build_features.py` 会把 TTS 输出统一重采样到 16k、单声道、计算 Log-Mel；

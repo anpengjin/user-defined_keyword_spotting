@@ -1,4 +1,4 @@
-"""用 Qwen3-TTS(0.6B CustomVoice) 合成 18 个关键词的多音色语音。
+﻿"""用 Qwen3-TTS(0.6B CustomVoice) 合成 18 个关键词的多音色语音。
 
 与 edge-tts 互补：Qwen3-TTS 提供另一套预置音色与韵律，增加正样本说话人多样性。
 需在独立环境运行(依赖 qwen-tts/transformers，与主训练环境隔离):
@@ -16,7 +16,7 @@ import soundfile as sf
 import torch
 from qwen_tts import Qwen3TTSModel
 
-from config import KEYWORDS, PROJECT_ROOT
+from KWS.task.alarm_kws.config import KEYWORDS, PROJECT_ROOT
 
 # 模板分三类：独立词 / 上下文带动作 / 情绪强调——覆盖远场/喊叫声/紧急求助
 TEMPLATES = [

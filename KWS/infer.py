@@ -1,4 +1,4 @@
-"""流式演示：模拟盒端 0.2s 分块推理 + 关键词-填充检测，打印触发结果。
+﻿"""流式演示：模拟盒端 0.2s 分块推理 + 关键词-填充检测，打印触发结果。
 
 用法:
     python stream_demo.py --wav xxx.wav                # 检测 18 个关键词
@@ -9,11 +9,11 @@ import argparse
 import numpy as np
 import torch
 
-from config import AUDIO, CKPT_PATH, CMVN_PATH, KEYWORDS, MODEL_VARIANTS, VOCAB_PATH
-from dataset import LogMel, load_cmvn, normalize
-from decode_keyword import KeywordBank
-from model import CTCNet, StreamingCTC
-from pinyin_units import keyword_to_units, load_vocab, units_to_ids
+from KWS.task.alarm_kws.config import AUDIO, CKPT_PATH, CMVN_PATH, KEYWORDS, MODEL_VARIANTS, VOCAB_PATH
+from KWS.task.alarm_kws.dataset.data import LogMel, load_cmvn, normalize
+from KWS.task.alarm_kws.search.decode_keyword import KeywordBank
+from KWS.net.ctc.model import CTCNet, StreamingCTC
+from KWS.task.alarm_kws.label import keyword_to_units, load_vocab, units_to_ids
 
 
 def _apply_frames_per_chunk(chunk_seconds, hop_seconds):

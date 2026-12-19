@@ -1,7 +1,12 @@
-"""全局配置：路径、声学特征、模型与训练超参。"""
+"""全局配置：路径、声学特征、模型与训练超参。
+
+包结构为 KWS/task/alarm_kws/config.py，因此工程根目录 = 本文件上溯三层。
+"""
 import os
 
-PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PROJECT_ROOT = os.path.dirname(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+)
 DATA_ROOT = os.path.join(PROJECT_ROOT, "data")
 RAW_DIR = os.path.join(DATA_ROOT, "raw")
 EXTRACT_DIR = os.path.join(DATA_ROOT, "extracted")

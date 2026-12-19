@@ -1,4 +1,4 @@
-"""二阶段判别器：对关键词-填充候选点做 19 类(18 词 + 非关键词)窗口分类。
+﻿"""二阶段判别器：对关键词-填充候选点做 19 类(18 词 + 非关键词)窗口分类。
 
 动机: CTC 后验上的关键词-填充打分只能说明"这段音素像关键词"，无法区分近音词
 与真正的关键词；一线实践是用一个短窗分类器做校验。此前的贪心解码校验会误拒
@@ -18,8 +18,8 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-from config import AUDIO, CMVN_PATH, KEYWORDS, RUN_DIR
-from dataset import augment_mel, load_cmvn, load_index, load_noise_bank, normalize, read_item_mel
+from KWS.task.alarm_kws.config import AUDIO, CMVN_PATH, KEYWORDS, RUN_DIR
+from KWS.task.alarm_kws.dataset.data import augment_mel, load_cmvn, load_index, load_noise_bank, normalize, read_item_mel
 
 WINDOW_FRAMES = 150
 STAGE2_PATH = os.path.join(RUN_DIR, "stage2_best.pt")

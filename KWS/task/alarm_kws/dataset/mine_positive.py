@@ -1,4 +1,4 @@
-"""用 ASR 从抓取的真实音频里切出含关键词的片段，作为真实正样本。
+﻿"""用 ASR 从抓取的真实音频里切出含关键词的片段，作为真实正样本。
 
 数据来源: fetch_web_audio.py 抓取的短剧/影视音轨(16k 单声道 wav)。
 流程: faster-whisper 转写(带时间戳) -> 文本归一化 -> 子串匹配 18 个关键词 ->
@@ -18,7 +18,7 @@ import numpy as np
 import soundfile as sf
 from faster_whisper import WhisperModel
 
-from config import KEYWORDS, PROJECT_ROOT
+from KWS.task.alarm_kws.config import KEYWORDS, PROJECT_ROOT
 
 WEB_DIR = os.path.join(PROJECT_ROOT, "data", "web")
 DEFAULT_META = os.path.join(WEB_DIR, "raw_meta.jsonl")

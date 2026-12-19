@@ -1,4 +1,4 @@
-"""用 edge-tts 多音色/多韵律合成 18 个报警盒关键词的正样本。
+﻿"""用 edge-tts 多音色/多韵律合成 18 个报警盒关键词的正样本。
 
 说话人划分: 训练音色与验收音色互斥，避免评估乐观偏差。
 正样本模板包含独立词与带上下文(前缀/语气词)的句子，提升真实连续语音下的召回。
@@ -14,8 +14,8 @@ import soundfile as sf
 import torch
 import torchaudio
 
-from config import AUDIO, KEYWORDS, TTS_DIR, WORK_DIR
-from pinyin_units import text_to_units
+from KWS.task.alarm_kws.config import AUDIO, KEYWORDS, TTS_DIR, WORK_DIR
+from KWS.task.alarm_kws.label import text_to_units
 
 TRAIN_VOICES = [
     "zh-CN-XiaoxiaoNeural",

@@ -39,24 +39,23 @@
 
 ## 目录结构
 
+代码按 AudioEnhancer 风格分层：入口 / 网络 / 任务 / 引擎。
+
 ```
-src/                 训练与推理全部脚本
-  download_data.py       数据集下载（ModelScope）
-  prepare_corpus.py      标注解析 -> 拼音单元词表 -> manifest
-  synth_keyword.py       edge-tts 多音色正样本合成
-  synth_qwen_tts.py      Qwen3-TTS 正样本合成
-  fetch_web_audio.py     影视/短剧音轨抓取（yt-dlp）
-  mine_web_positive.py   faster-whisper 挖真实关键词片段
-  build_extra_positives.py 补充正样本合并
-  build_features.py      离线 Log-Mel f16 特征包 + CMVN + 噪声库
-  train_ctc.py           流式 CTC 训练
-  decode_keyword.py      关键词-填充 Viterbi 解码
-  stage2.py              19 类窗口校验网络（可选）
-  eval_far.py            召回 + 整机 FA/24h 评估
-  export_onnx.py         ONNX + int8 权重包导出
-  stream_demo.py         流式推理演示
-docs/kws_tutorial.md   完整教程
-run/                   训练日志、checkpoint、导出产物
+KWS/                              主包，命令统一 python -m KWS.xxx
+  train.py                        训练入口
+  infer.py                        流式推理演示
+  export.py                       ONNX + int8 导出
+  net/ctc/model.py                CTCNet（含 CDC 辅助头）/ StreamingCTC
+  task/alarm_kws/
+    config.py                     路径与超参
+    label.py                      声韵母单元表
+    dataset/                      download / corpus / synth_* / fetch_web / mine_* / features / data / augment
+    search/                       decode_keyword / kws_stream_search / stage2
+    engine/                       runner_ctc / eval_far / eval_kws_cmp / eval_cdc
+docs/kws_tutorial.md              完整教程
+docs/tts_usage.md                 Qwen3-TTS 获取与使用
+run/                              训练日志、checkpoint、导出产物
 ```
 
 `data/` 与 `models/` 因体积过大不入库；按教程第 9 节命令可完整复现。
@@ -68,12 +67,13 @@ TTS 权重（Qwen3-TTS 0.6B / 1.7B）及合成用法见 [docs/tts_usage.md](docs
 ## 快速开始
 
 ```powershell
-$env:PYTHONPATH='<repo>/src'
-python src\build_features.py --split all --noise
-python src\train_ctc.py --arch small --epochs 20
-python src\eval_far.py --ckpt run\ctc_small_base425.pt --neg-limit 20000 --pos-limit 360 --targets 5
-python src\export_onnx.py --ckpt run\ctc_small_base425.pt --outdir run\export_best
-python src\stream_demo.py --wav test.wav --keyword all --chunk 2.0 --threshold -0.30
+cd <repo>
+$env:PYTHONPATH='<repo>'
+python -m KWS.task.alarm_kws.dataset.features --split all --noise
+python -m KWS.train --arch small --epochs 20
+python -m KWS.task.alarm_kws.engine.eval_far --ckpt run\ctc_small_base425.pt --neg-limit 20000 --pos-limit 360 --targets 5
+python -m KWS.export --ckpt run\ctc_small_base425.pt --outdir run\export_best
+python -m KWS.infer --wav test.wav --keyword all --chunk 2.0 --threshold -0.30
 ```
 
 ## 关键词

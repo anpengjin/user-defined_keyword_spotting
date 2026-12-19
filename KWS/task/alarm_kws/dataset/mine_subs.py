@@ -1,4 +1,4 @@
-"""用 YouTube 自动字幕(VTT)挖 18 个报警关键词的真实正样本。
+﻿"""用 YouTube 自动字幕(VTT)挖 18 个报警关键词的真实正样本。
 
 比 faster-whisper CPU 转写快 60x+（下载+解析≈1s/条 vs ASR≈60s/条），
 字幕准确率高：YouTube 自动字幕 zh-HK（粤语）可直接匹配普通话关键词
@@ -17,7 +17,7 @@ import tempfile
 import imageio_ffmpeg
 import yt_dlp
 
-from config import KEYWORDS, PROJECT_ROOT
+from KWS.task.alarm_kws.config import KEYWORDS, PROJECT_ROOT
 
 WEB_DIR = os.path.join(PROJECT_ROOT, "data", "web")
 RAW_DIR = os.path.join(WEB_DIR, "raw")

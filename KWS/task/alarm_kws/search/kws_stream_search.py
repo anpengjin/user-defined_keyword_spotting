@@ -1,4 +1,4 @@
-"""KWStreamingSearch 的 CTC 帧同步搜索(CTCFsdStreamingSearch)的可批量复现。
+﻿"""KWStreamingSearch 的 CTC 帧同步搜索(CTCFsdStreamingSearch)的可批量复现。
 
 来源: https://github.com/x-lance/kwstreamingsearch
       KWStreamingSearch/CTC/ctc_streaming_search.py (Apache-2.0)
@@ -17,7 +17,7 @@ try:
 except Exception:  # pragma: no cover
     HAS_NUMBA = False
 
-from decode_keyword import build_keyword_tokens, _skip_mask  # noqa: F401  (保持 token 构建一致)
+from KWS.task.alarm_kws.search.decode_keyword import build_keyword_tokens, _skip_mask  # noqa: F401  (保持 token 构建一致)
 
 BONUS = 3.5
 
