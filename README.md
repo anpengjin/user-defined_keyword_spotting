@@ -34,6 +34,9 @@
 > 说明：整机 FA 结论目前基于 9.1h 负样本子集，95% 置信上界约 7.9 次/24h，
 > 尚不能承诺 FA≤1；4M 以上模型在本机 4GB 显存下无法收敛（详见教程第 4 节）。
 
+与开源方案 [KWStreamingSearch](https://github.com/x-lance/kwstreamingsearch)（X-LANCE）的
+解码器对比见教程第 14 节：同模型换解码器整体打平（0.935 vs 0.937），各有擅长词。
+
 ## 目录结构
 
 ```

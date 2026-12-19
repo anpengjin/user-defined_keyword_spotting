@@ -866,10 +866,134 @@ mid 比 small 只高了 1.2 个召回点（0.935→0.947），说明**当前主�
 评估: 每词 FA 预算反推阈值, 整机 1s 桶去重
 结果: small 0.935 / mid 0.947 (FA24=5 目标, 9.1h 负样本 FA=0)
       small v3(+1524 补充正样本) 0.868 —— 回退，勿部署（见 7.3.1）
+      对比: 同模型换 KWStreamingSearch 的 CTC-FSD 得 0.937（打平）；CDC 融合无增益（见 14 节）
 导出: ONNX 动态轴 + int8 权重包(321KB)
 流式: 2s 块, 跨块 GRU 状态, 端侧延迟 ≈ 2s
 ```
 
 ---
 
+## 14. 与开源方案 KWStreamingSearch 的对比实验
+
+[X-LANCE/KWStreamingSearch](https://github.com/x-lance/kwstreamingsearch)（Apache-2.0）是
+SJTU X-LANCE 三篇 KWS 论文的官方解码实现仓库。本节记录把它接到本项目上做的对比实验。
+
+### 14.1 这个仓库到底提供了什么
+
+| 内容 | 是否提供 |
+|---|---|
+| CTC 帧同步流式搜索（CTCFsdStreamingSearch） | ✅ 纯解码，输入 logits |
+| CDC 跨层一致性融合（cdc_streaming_search.py） | ✅ 解码侧融合，需模型有中间层 logits |
+| MFA 多头帧异步 / MFS 帧同步 | ✅ 解码，需多头模型 |
+| Transducer / TDT 搜索 | ✅ 解码，需 Transducer 模型 |
+| **训练代码、预训练权重、数据** | ❌ 都没有 |
+| 推理依赖 | 仅 torch/numpy，无额外框架 |
+
+所以"训一下"只能有两种正确解读：用它的**解码算法**配我们已训练的模型（实验 A），
+或者按它的论文思路改结构重训（实验 B，CDC 需要额外的中间层 CTC 头）。两者都做了。
+
+### 14.2 两套解码算法的实质差异
+
+| | 本项目 keyword-filler | KWStreamingSearch CTC-FSD |
+|---|---|---|
+| DP 类型 | Viterbi(max) | Viterbi(max) |
+| 起始约束 | 序列从首帧起算，起点由 DP 自己选 | **每帧强制重启**（状态 0/1 归零），天然支持流式从头到尾扫描 |
+| 归一化 | 减去逐帧最大后验基线（`log_probs.max`），再除以路径帧数 | 加 `HIT_BONUS=3.5` 后除以路径步数，再取 `exp` |
+| 输出 | 置信度 ≈ 0 附近（负值为主） | 归一到 (0, 1.2] 之间 |
+| 静音剪枝 | 无 | PSD（`exp(p_blank) > 1.0` 才剪枝，默认关闭） |
+| 批量能力 | numba 一次算 18 词 | 原实现 B=1、单关键词、纯 Python 循环 |
+| 盒端实现 | 状态数 2L+1，逐帧常数 | 相同状态数，但需额外存 `start/total` 两个跟踪数组 |
+
+结论：**两者是同一类算法**（CTC 前缀 Viterbi + 长度归一），差别在"是否逐帧重启"和"是否扣基线"。
+
+### 14.3 实验 A：同模型换解码器（受控对比）
+
+设置：`ctc_small_base425.pt`（703K，dev 0.4254），负样本 20000 条 = 9.1 小时，
+正样本 360 条，远场仿真与阈值标定流程完全一致。为提速把 CTC-FSD 用 numba 批量重写
+（[src/kws_stream_search.py](../src/kws_stream_search.py)，语义逐行对齐原实现，仅省略永不触发的 PSD）。
+
+| 解码器 | 平均召回（FA24≤1） | 平均召回（FA24≤5） | 平均召回（FA24≤10） | 整机 FA24 |
+|---|---:|---:|---:|---:|
+| keyword-filler（本项目） | 0.935 | 0.935 | 0.935 | 0 |
+| CTC-FSD（X-LANCE） | **0.937** | **0.937** | **0.937** | 0 |
+
+逐词差异（FA24≤5）：
+
+| 关键词 | filler | CTC-FSD | 说明 |
+|---|---:|---:|---|
+| 救命 | 0.690 | **0.966** | FSD 逐帧重启，长词/远场起始边界更宽容 |
+| 往死里打 | 0.692 | **1.000** | 同上 |
+| 求求你 | 0.833 | **1.000** | 叠词重复发音，FSD 的 token 自环更稳 |
+| 我要报警 | 1.000 | 0.900 | FSD 略差 |
+| 别打了 | 1.000 | 0.571 | FSD 明显差（短词边界敏感） |
+| 叫保安 | 1.000 | 0.829 | FSD 略差 |
+| 弄死你 / 打架了 / 打不死你 等 11 词 | 0.853~1.000 | 0.853~1.000 | 基本一致 |
+
+**结论：整体打平（+0.2 个百分点），不是"谁明显更好"，而是各有擅长的词。**
+差异来源是归一化方式：扣基线的 filler 对短词更稳，逐帧重启的 FSD 对长词/重复音节更稳。
+
+### 14.4 实验 B：按 CDC 论文思路加中间层 CTC 头再训练
+
+CDC（Cross-layer Discrimination Consistency）的完整流程是"中间层 CTC + 最终层 CTC 双流打分 + 余弦一致性融合"。
+仓库只给了融合（且 `fusion_strategy.py` 的 `cdc_vanilla` 有个明显 bug：`return scores` 写在 for 循环里，
+只会返回第 1 帧；`KWSBaseSearch.postprocessing` 还引用了未定义的 `self.device`），
+训练侧要自己补中间层，所以做了如下近似复现：
+
+| 项 | 设置 |
+|---|---|
+| 结构 | `small`(703.5K) + 卷积后辅助 CTC 头，共 **777.6K** |
+| 损失 | `CTC_final + 0.3 × CTC_aux`（后续用 `--aux-weight` 暴露） |
+| 初始化 | 从 `ctc_small_base425.pt` 热启动（`--init`，允许结构差异） |
+| 数据 | **不含** `extra_pos` 补充正样本（`--no-extra`），避免与 v3 的数据回退混淆 |
+| 计划 | 4 epoch；实际 1 个完整 epoch 后单 epoch 耗时从 10.3 分钟恶化到 35.6 分钟，截断 |
+
+dev CTC：0.4254（基线）→ **0.4718**（ep0）→ 0.4792（ep1，未改善）。同模型三种解码器、9.1 小时负样本：
+
+| 解码器 | 平均召回（FA24≤5） |
+|---|---:|
+| keyword-filler（本项目） | **0.868** |
+| CTC-FSD（X-LANCE） | 0.624 |
+| CDC 融合（X-LANCE） | 0.624（与 CTC-FSD 逐词完全一致） |
+
+两个关键观察：
+
+1. **融合项退化**：实测两流激活的余弦一致性 `cos = 0.070 ± 0.022`（几乎恒定），
+   而两流逐帧分数的 Pearson 相关系数 `r = 1.0000`。代入 `fused = (ctc + cos)/2`，
+   等价于给最终流加一个常数再除以 2，**排序完全不变**，所以 CDC 结果与纯 FSD 一模一样
+   （阈值整体从 0.97 平移到 0.48 即是证据）。
+   原因是辅助头挂在**共享的卷积特征**上，与最终流高度同源；论文里中间层是独立的编码层，
+   异质性更强。换言之：**没有异质性的双流，融合不可能带来增益**。
+2. **FSD 对后验锐度更敏感**：同一个模型上 filler 0.868、FSD 只有 0.624。
+   FSD 用 `exp(平均对数概率)`，不扣逐帧基线；一旦最终头变"尖锐"（本实验 dev 变差、
+   后验分布更集中），大量帧的路径分数被 blank 主导，阈值标定区间被压缩，召回断崖式下降。
+   filler 扣掉 `log_probs.max` 后对锐度不敏感，这也解释了实验 A 里两者为何接近、本实验为何分化。
+
+### 14.5 对本项目的结论
+
+- **不迁移解码器**：同模型下两者打平（0.935 vs 0.937），迁移成本（盒端 C 实现、批量评测、
+  两套阈值口径）换不到收益。
+- **不迁移 CDC**：融合退化为常数平移，且辅助头训练让最终头变差，dev 与召回双降。
+- **值得借鉴的两点**：
+  1. 逐帧重启对长词/叠词更友好（救命 0.690→0.966、往死里打 0.692→1.000、求求你 0.833→1.000），
+     可以在现有 filler 上加一个"滑动窗口重启"变体，针对性补这三个词的短板；
+  2. 他们不扣基线的归一化在模型锐度变化时会塌，反过来证明本项目"逐帧最大后验基线"这一步是必要的，
+     换模型/换量化方案时必须保留。
+- **复现命令**：
+
+```powershell
+$env:PYTHONPATH='d:\learning\audio_sed_detection\train\kws\src'
+
+# 实验 A：同模型换解码器
+python src\eval_kws_cmp.py --ckpt run\ctc_small_base425.pt --neg-limit 20000 --pos-limit 360 --targets 1,5,10
+
+# 实验 B：加辅助头热启动训练 + CDC 融合评估
+python src\train_ctc.py --arch small_cdc --aux-weight 0.3 --init run\ctc_small_base425.pt --epochs 4 --no-extra
+python src\eval_cdc.py --ckpt run\ctc_small_cdc.pt --neg-limit 20000 --pos-limit 360 --targets 1,5,10
+```
+
+产物：`run\decoder_cmp_ctc_small_base425.json`、`run\cdc_cmp_ctc_small_cdc.json`、`run\ctc_small_cdc.pt`。
+
+---
+
 *文档基于仓库当前实现与实测日志整理（`run/*.log`）。数字会随训练推进变化，引用前请以最新日志为准。*
+

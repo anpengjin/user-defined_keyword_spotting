@@ -35,6 +35,7 @@ from pinyin_units import load_vocab
 # 大模型显存占用更高，按架构调整批大小与单批帧数上限
 ARCH_TRAIN = {
     "small": {"batch_size": 96, "max_frames": 36000},
+    "small_cdc": {"batch_size": 96, "max_frames": 36000},
     "mid": {"batch_size": 96, "max_frames": 36000},
     "big": {"batch_size": 40, "max_frames": 16000},
     "large": {"batch_size": 96, "max_frames": 36000},
@@ -52,19 +53,22 @@ def _apply_assets():
     return vocab, cmvn, noise_bank
 
 
-def _apply_loader(split, cmvn, noise_bank, train=True, limit=0):
+def _apply_loader(split, cmvn, noise_bank, train=True, limit=0, extra=True):
     """构造 dataset + 桶采样 + dataloader；训练时并入补充正样本 split。"""
     dataset = FeatureDataset(split, cmvn=cmvn, train=train, noise_bank=noise_bank)
     if limit:
         dataset.records = dataset.records[:limit]
     durations = read_durations(split, dataset.records)
     datasets = [dataset]
-    extra_ready = train and os.path.exists(os.path.join(FEATURE_DIR, "extra_pos", "index.jsonl"))
+    extra_ready = (
+        extra and train
+        and os.path.exists(os.path.join(FEATURE_DIR, "extra_pos", "index.jsonl"))
+    )
     if extra_ready:
-        extra = FeatureDataset("extra_pos", cmvn=cmvn, train=train, noise_bank=noise_bank)
-        datasets.append(extra)
-        durations += read_durations("extra_pos", extra.records)
-        print("[data] 并入补充正样本 %d 条" % len(extra), flush=True)
+        extra_set = FeatureDataset("extra_pos", cmvn=cmvn, train=train, noise_bank=noise_bank)
+        datasets.append(extra_set)
+        durations += read_durations("extra_pos", extra_set.records)
+        print("[data] 并入补充正样本 %d 条" % len(extra_set), flush=True)
     combined = datasets[0] if len(datasets) == 1 else torch.utils.data.ConcatDataset(datasets)
     sampler = BucketSampler(durations, TRAIN["batch_size"], shuffle=train,
                             max_frames=TRAIN["max_frames"])
@@ -129,7 +133,11 @@ def _apply_resume(model, optimizer, ckpt_path):
         print("[resume] 未找到 %s，从头训练" % ckpt_path)
         return 0, 0, float("inf")
     state = torch.load(ckpt_path, map_location="cpu")
-    model.load_state_dict(state["model"])
+    try:
+        model.load_state_dict(state["model"])
+    except RuntimeError:
+        # 结构差异(如新增辅助头)时退化为宽松加载
+        model.load_state_dict(state["model"], strict=False)
     if "optimizer" in state:
         optimizer.load_state_dict(state["optimizer"])
     start_epoch = int(state.get("epoch", 0)) + 1
@@ -140,7 +148,18 @@ def _apply_resume(model, optimizer, ckpt_path):
     return start_epoch, global_step, best_loss
 
 
-def _apply_step(model, optimizer, scheduler, scaler, criterion, device, batch):
+def _apply_init(model, ckpt_path):
+    """用已有 ckpt 热启动；结构不一致的键(例如新增辅助头)跳过。"""
+    if not os.path.exists(ckpt_path):
+        print("[init] 未找到 %s，跳过" % ckpt_path, flush=True)
+        return
+    state = torch.load(ckpt_path, map_location="cpu")
+    missing, unexpected = model.load_state_dict(state["model"], strict=False)
+    print("[init] 热启动 %s (缺失 %d 键, 多余 %d 键)"
+          % (os.path.basename(ckpt_path), len(missing), len(unexpected)), flush=True)
+
+
+def _apply_step(model, optimizer, scheduler, scaler, criterion, device, batch, aux_weight=0.0):
     """单批前向/反向/更新，返回 (loss, 帧数)；显存不足时返回 None 跳过该批。"""
     mel, lengths, labels, target_lengths = batch
     use_amp = device.type == "cuda" and TRAIN["amp"]
@@ -149,10 +168,13 @@ def _apply_step(model, optimizer, scheduler, scaler, criterion, device, batch):
         labels = labels.to(device, non_blocking=True)
         target_lengths = target_lengths.to(device, non_blocking=True)
         with torch.cuda.amp.autocast(enabled=use_amp):
-            logits = model(mel)
+            logits, aux_logits = model(mel, with_aux=True)
         log_probs = logits.log_softmax(dim=-1).float().transpose(0, 1)
         out_lengths = model.logits_lengths(lengths)
         loss = criterion(log_probs, labels, out_lengths, target_lengths)
+        if aux_logits is not None and aux_weight > 0:
+            aux_probs = aux_logits.log_softmax(dim=-1).float().transpose(0, 1)
+            loss = loss + aux_weight * criterion(aux_probs, labels, out_lengths, target_lengths)
         optimizer.zero_grad(set_to_none=True)
         scaler.scale(loss).backward()
         scaler.unscale_(optimizer)
@@ -178,7 +200,8 @@ def _apply_train(args):
     ckpt_path = CKPT_BY_ARCH[args.arch]
 
     vocab, cmvn, noise_bank = _apply_assets()
-    train_loader = _apply_loader("train", cmvn, noise_bank, train=True, limit=args.limit_utts)
+    train_loader = _apply_loader("train", cmvn, noise_bank, train=True,
+                                 limit=args.limit_utts, extra=not args.no_extra)
     dev_ready = os.path.exists(os.path.join(FEATURE_DIR, "dev", "index.jsonl"))
     dev_limit = max(1, args.limit_utts // 10) if args.limit_utts else 0
     dev_loader = (
@@ -188,6 +211,8 @@ def _apply_train(args):
     model = CTCNet(AUDIO["n_mels"], len(vocab), MODEL_VARIANTS[args.arch]).to(device)
     param_count = sum(parameter.numel() for parameter in model.parameters())
     print("[model] arch=%s 参数量 %.1f K" % (args.arch, param_count / 1000.0), flush=True)
+    if args.init:
+        _apply_init(model, args.init)
 
     optimizer = _apply_optimizer(model)
     start_epoch, global_step, best_loss = (
@@ -202,15 +227,17 @@ def _apply_train(args):
     )
     criterion = torch.nn.CTCLoss(blank=0, zero_infinity=True)
     scaler = torch.cuda.amp.GradScaler(enabled=device.type == "cuda" and TRAIN["amp"])
-    print("[train] arch=%s amp=%s batch=%d max_frames=%d"
-          % (args.arch, TRAIN["amp"], TRAIN["batch_size"], TRAIN["max_frames"]), flush=True)
+    print("[train] arch=%s amp=%s batch=%d max_frames=%d aux_weight=%.2f"
+          % (args.arch, TRAIN["amp"], TRAIN["batch_size"], TRAIN["max_frames"],
+             args.aux_weight), flush=True)
 
     for epoch in range(start_epoch, args.epochs):
         started = time.time()
         model.train()
         running_loss, running_frames = 0.0, 0.0
         for batch in train_loader:
-            stepped = _apply_step(model, optimizer, scheduler, scaler, criterion, device, batch)
+            stepped = _apply_step(model, optimizer, scheduler, scaler, criterion, device, batch,
+                                  aux_weight=args.aux_weight)
             if stepped is None:
                 continue
             loss, frames = stepped
@@ -253,6 +280,11 @@ def main():
     parser.add_argument("--no-amp", action="store_true", help="关闭混合精度(fp32 训练)")
     parser.add_argument("--lr", type=float, default=0.0, help="覆盖学习率")
     parser.add_argument("--clip", type=float, default=0.0, help="覆盖梯度裁剪阈值")
+    parser.add_argument("--init", default="", help="从已有 ckpt 热启动(允许结构差异)")
+    parser.add_argument("--aux-weight", type=float, default=0.0,
+                        help="辅助 CTC 头损失权重(CDC 对照实验，需 arch=small_cdc)")
+    parser.add_argument("--no-extra", action="store_true",
+                        help="不并入 extra_pos 补充正样本(对照实验用)")
     args = parser.parse_args()
     if args.no_amp:
         TRAIN["amp"] = False

@@ -71,12 +71,16 @@ MODEL_BIG = {
 }
 
 MODEL_VARIANTS = {"small": MODEL, "mid": MODEL_MID, "big": MODEL_BIG, "large": MODEL_LARGE}
+# CDC-KWS 对照实验：在 small 基础上加一个卷积层后的辅助 CTC 头(ICTC)
+MODEL_VARIANTS["small_cdc"] = dict(MODEL, aux=True)
 CKPT_SMALL = os.path.join(RUN_DIR, "ctc_small.pt")
 CKPT_MID = os.path.join(RUN_DIR, "ctc_mid.pt")
 CKPT_BIG = os.path.join(RUN_DIR, "ctc_big.pt")
 CKPT_LARGE = os.path.join(RUN_DIR, "ctc_large.pt")
+CKPT_SMALL_CDC = os.path.join(RUN_DIR, "ctc_small_cdc.pt")
 CKPT_BY_ARCH = {
     "small": CKPT_SMALL, "mid": CKPT_MID, "big": CKPT_BIG, "large": CKPT_LARGE,
+    "small_cdc": CKPT_SMALL_CDC,
 }
 # 默认评估/导出用小模型 ckpt，兼容既有脚本
 CKPT_PATH = CKPT_SMALL

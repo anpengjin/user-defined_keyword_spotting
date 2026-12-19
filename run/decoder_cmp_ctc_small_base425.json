@@ -1,0 +1,18 @@
+{
+  "ckpt": "d:\\learning\\audio_sed_detection\\train\\kws\\run\\ctc_small_base425.pt",
+  "neg_limit": 20000,
+  "pos_limit": 360,
+  "hours": 9.119,
+  "summary": {
+    "keyword-filler(ours)": {
+      "FA24<=1": 0.9347,
+      "FA24<=5": 0.9347,
+      "FA24<=10": 0.9347
+    },
+    "kws-fsd(X-LANCE)": {
+      "FA24<=1": 0.9372,
+      "FA24<=5": 0.9372,
+      "FA24<=10": 0.9372
+    }
+  }
+}

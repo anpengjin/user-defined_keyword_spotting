@@ -48,17 +48,28 @@ class CTCNet(nn.Module):
         )
         self.dropout = nn.Dropout(settings["dropout"])
         self.fc = nn.Linear(settings["gru_hidden"], n_units)
+        # CDC 对照实验：卷积层后的辅助 CTC 头(ICTC)，仅 arch=small_cdc 时存在
+        self.aux_fc = nn.Linear(gru_input, n_units) if settings.get("aux") else None
 
-    def forward(self, mel, mel_lengths=None):
-        """mel: [B, T, F] -> logits: [B, T/stride, U]"""
+    def _conv(self, mel):
+        """Log-Mel -> 卷积特征 [B, T/stride, C*F']。"""
         hidden = mel.unsqueeze(1)
         hidden = self.conv1(hidden)
         hidden = self.conv2(hidden)
         hidden = self.conv3(hidden)
         hidden = self.conv4(hidden)
-        hidden = hidden.permute(0, 2, 1, 3).flatten(2)
-        hidden, _ = _apply_gru(self.gru, hidden)
+        return hidden.permute(0, 2, 1, 3).flatten(2)
+
+    def forward(self, mel, mel_lengths=None, with_aux=False):
+        """mel: [B, T, F] -> logits: [B, T/stride, U]；with_aux 时额外返回辅助头。"""
+        features = self._conv(mel)
+        aux_logits = None
+        if with_aux and self.aux_fc is not None:
+            aux_logits = self.aux_fc(self.dropout(features))
+        hidden, _ = _apply_gru(self.gru, features)
         logits = self.fc(self.dropout(hidden))
+        if with_aux:
+            return logits, aux_logits
         return logits
 
     def logits_lengths(self, mel_lengths):
