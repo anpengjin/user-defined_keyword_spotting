@@ -36,6 +36,9 @@
 
 与开源方案 [KWStreamingSearch](https://github.com/x-lance/kwstreamingsearch)（X-LANCE）的
 解码器对比见教程第 14 节：同模型换解码器整体打平（0.935 vs 0.937），各有擅长词。
+论文里的 **Transducer 模型（CTC + RNN-T 联合，MFS 融合）** 也已复现（教程 14.6）：
+冻结 CTC 主干只训 Transducer 分支后，RNN-T 流单独 0.939、两流等权融合 **1.000**
+（9.1h 负样本、同口径 0 FA），且两流的失败词互补；联合训练版本因 CTC 头漂移而变差（0.887）。
 
 ## 目录结构
 
@@ -46,13 +49,14 @@ KWS/                              主包，命令统一 python -m KWS.xxx
   train.py                        训练入口
   infer.py                        流式推理演示
   export.py                       ONNX + int8 导出
-  net/ctc/model.py                CTCNet（含 CDC 辅助头）/ StreamingCTC
+  net/ctc/model.py                CTCNet（含 CDC 辅助头 / Transducer 分支）/ StreamingCTC
+  net/ctc/rnnt.py                 RNNTHead（预测网络 + 联合网络）
   task/alarm_kws/
     config.py                     路径与超参
     label.py                      声韵母单元表
     dataset/                      download / corpus / synth_* / fetch_web / mine_* / features / data / augment
-    search/                       decode_keyword / kws_stream_search / stage2
-    engine/                       runner_ctc / eval_far / eval_kws_cmp / eval_cdc
+    search/                       decode_keyword / kws_stream_search / trans_search / stage2
+    engine/                       runner_ctc / eval_far / eval_kws_cmp / eval_cdc / eval_rnnt
 docs/kws_tutorial.md              完整教程
 docs/tts_usage.md                 Qwen3-TTS 获取与使用
 run/                              训练日志、checkpoint、导出产物

@@ -5,6 +5,7 @@
 import torch
 import torch.nn as nn
 
+from KWS.net.ctc.rnnt import RNNTHead
 from KWS.task.alarm_kws.config import MODEL
 
 
@@ -50,6 +51,8 @@ class CTCNet(nn.Module):
         self.fc = nn.Linear(settings["gru_hidden"], n_units)
         # CDC 对照实验：卷积层后的辅助 CTC 头(ICTC)，仅 arch=small_cdc 时存在
         self.aux_fc = nn.Linear(gru_input, n_units) if settings.get("aux") else None
+        # MFS 对照实验：Transducer 分支(预测网络+联合网络)，仅 arch=small_rnnt 时存在
+        self.rnnt = RNNTHead(n_units, settings["gru_hidden"]) if settings.get("rnnt") else None
 
     def _conv(self, mel):
         """Log-Mel -> 卷积特征 [B, T/stride, C*F']。"""
@@ -60,17 +63,23 @@ class CTCNet(nn.Module):
         hidden = self.conv4(hidden)
         return hidden.permute(0, 2, 1, 3).flatten(2)
 
-    def forward(self, mel, mel_lengths=None, with_aux=False):
-        """mel: [B, T, F] -> logits: [B, T/stride, U]；with_aux 时额外返回辅助头。"""
+    def forward(self, mel, mel_lengths=None, with_aux=False, with_hidden=False):
+        """mel: [B, T, F] -> logits: [B, T/stride, U]。
+
+        with_aux 额外返回辅助头(CDC)；with_hidden 额外返回 GRU 输出(Transducer 分支输入)。
+        """
         features = self._conv(mel)
         aux_logits = None
         if with_aux and self.aux_fc is not None:
             aux_logits = self.aux_fc(self.dropout(features))
         hidden, _ = _apply_gru(self.gru, features)
         logits = self.fc(self.dropout(hidden))
+        outputs = [logits]
         if with_aux:
-            return logits, aux_logits
-        return logits
+            outputs.append(aux_logits)
+        if with_hidden:
+            outputs.append(hidden)
+        return outputs[0] if len(outputs) == 1 else tuple(outputs)
 
     def logits_lengths(self, mel_lengths):
         """输入帧数 -> 输出帧数(time_stride 下采样，padding=1)。"""

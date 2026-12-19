@@ -10,6 +10,7 @@ import time
 
 import numpy as np
 import torch
+import torchaudio
 
 from KWS.task.alarm_kws.config import (
     AUDIO,
@@ -36,6 +37,9 @@ from KWS.task.alarm_kws.label import load_vocab
 ARCH_TRAIN = {
     "small": {"batch_size": 96, "max_frames": 36000},
     "small_cdc": {"batch_size": 96, "max_frames": 36000},
+    # Transducer 的联合后验是 [B, T, U+1, V] 的 4 维张量，需压低批内帧数防显存溢出
+    "small_rnnt": {"batch_size": 24, "max_frames": 10000},
+    "small_rnnt_frozen": {"batch_size": 24, "max_frames": 10000},
     "mid": {"batch_size": 96, "max_frames": 36000},
     "big": {"batch_size": 40, "max_frames": 16000},
     "large": {"batch_size": 96, "max_frames": 36000},
@@ -53,11 +57,18 @@ def _apply_assets():
     return vocab, cmvn, noise_bank
 
 
+def _apply_limit(records, limit):
+    """等间隔抽样取 limit 条(直接取开头会引入 split 内的分布偏差)。"""
+    if not limit or limit >= len(records):
+        return records
+    stride = len(records) / float(limit)
+    return [records[int(index * stride)] for index in range(limit)]
+
+
 def _apply_loader(split, cmvn, noise_bank, train=True, limit=0, extra=True):
     """构造 dataset + 桶采样 + dataloader；训练时并入补充正样本 split。"""
     dataset = FeatureDataset(split, cmvn=cmvn, train=train, noise_bank=noise_bank)
-    if limit:
-        dataset.records = dataset.records[:limit]
+    dataset.records = _apply_limit(dataset.records, limit)
     durations = read_durations(split, dataset.records)
     datasets = [dataset]
     extra_ready = (
@@ -159,22 +170,59 @@ def _apply_init(model, ckpt_path):
           % (os.path.basename(ckpt_path), len(missing), len(unexpected)), flush=True)
 
 
-def _apply_step(model, optimizer, scheduler, scaler, criterion, device, batch, aux_weight=0.0):
+def _pad_targets(labels, target_lengths):
+    """扁平标签 [sum(U)] -> 右补 blank(0) 的 [B, U_max]，供 rnnt_loss 使用。"""
+    rows = int(target_lengths.numel())
+    width = max(1, int(target_lengths.max().item()) if rows else 1)
+    padded = labels.new_zeros((rows, width))
+    offset = 0
+    for row, length in enumerate(target_lengths.tolist()):
+        padded[row, :length] = labels[offset : offset + length]
+        offset += length
+    return padded
+
+
+def _apply_freeze(model):
+    """冻结 CTC 主干，只训练 Transducer 分支(隔离 CTC 头漂移的对照实验)。"""
+    for name, parameter in model.named_parameters():
+        parameter.requires_grad = name.startswith("rnnt.")
+    trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
+    print("[freeze] 只训练 Transducer 分支 (可训参数 %.1f K)" % (trainable / 1000.0), flush=True)
+
+
+def _apply_freeze_bn(model):
+    """冻结主干时 BN 保持推理模式，避免 running stats 被训练数据改写。"""
+    for module in model.modules():
+        if isinstance(module, torch.nn.modules.batchnorm._BatchNorm):
+            module.eval()
+
+
+def _apply_step(model, optimizer, scheduler, scaler, criterion, device, batch, aux_weight=0.0,
+                rnnt_weight=0.0):
     """单批前向/反向/更新，返回 (loss, 帧数)；显存不足时返回 None 跳过该批。"""
     mel, lengths, labels, target_lengths = batch
     use_amp = device.type == "cuda" and TRAIN["amp"]
+    use_rnnt = rnnt_weight > 0 and getattr(model, "rnnt", None) is not None
+    targets = _pad_targets(labels, target_lengths) if use_rnnt else None
     try:
         mel = mel.to(device, non_blocking=True)
         labels = labels.to(device, non_blocking=True)
         target_lengths = target_lengths.to(device, non_blocking=True)
         with torch.cuda.amp.autocast(enabled=use_amp):
-            logits, aux_logits = model(mel, with_aux=True)
+            logits, aux_logits, hidden = model(mel, with_aux=True, with_hidden=True)
         log_probs = logits.log_softmax(dim=-1).float().transpose(0, 1)
         out_lengths = model.logits_lengths(lengths)
         loss = criterion(log_probs, labels, out_lengths, target_lengths)
         if aux_logits is not None and aux_weight > 0:
             aux_probs = aux_logits.log_softmax(dim=-1).float().transpose(0, 1)
             loss = loss + aux_weight * criterion(aux_probs, labels, out_lengths, target_lengths)
+        if use_rnnt:
+            targets = targets.to(device, non_blocking=True)
+            joint = model.rnnt.joint_logits(hidden, targets)
+            loss = loss + rnnt_weight * torchaudio.functional.rnnt_loss(
+                joint, targets.to(torch.int32), out_lengths.to(device).int(), target_lengths.int(),
+                blank=0, reduction="mean", fused_log_softmax=True,
+            )
         optimizer.zero_grad(set_to_none=True)
         scaler.scale(loss).backward()
         scaler.unscale_(optimizer)
@@ -213,6 +261,8 @@ def _apply_train(args):
     print("[model] arch=%s 参数量 %.1f K" % (args.arch, param_count / 1000.0), flush=True)
     if args.init:
         _apply_init(model, args.init)
+    if args.freeze_encoder:
+        _apply_freeze(model)
 
     optimizer = _apply_optimizer(model)
     start_epoch, global_step, best_loss = (
@@ -227,17 +277,19 @@ def _apply_train(args):
     )
     criterion = torch.nn.CTCLoss(blank=0, zero_infinity=True)
     scaler = torch.cuda.amp.GradScaler(enabled=device.type == "cuda" and TRAIN["amp"])
-    print("[train] arch=%s amp=%s batch=%d max_frames=%d aux_weight=%.2f"
+    print("[train] arch=%s amp=%s batch=%d max_frames=%d aux_weight=%.2f rnnt_weight=%.2f"
           % (args.arch, TRAIN["amp"], TRAIN["batch_size"], TRAIN["max_frames"],
-             args.aux_weight), flush=True)
+             args.aux_weight, args.rnnt_weight), flush=True)
 
     for epoch in range(start_epoch, args.epochs):
         started = time.time()
         model.train()
+        if args.freeze_encoder:
+            _apply_freeze_bn(model)
         running_loss, running_frames = 0.0, 0.0
         for batch in train_loader:
             stepped = _apply_step(model, optimizer, scheduler, scaler, criterion, device, batch,
-                                  aux_weight=args.aux_weight)
+                                  aux_weight=args.aux_weight, rnnt_weight=args.rnnt_weight)
             if stepped is None:
                 continue
             loss, frames = stepped
@@ -254,7 +306,8 @@ def _apply_train(args):
         print("[epoch] %d dev_loss=%.4f 用时 %.1f 分钟" % (epoch, dev_loss, elapsed), flush=True)
         if np.isnan(dev_loss):
             dev_loss = 0.0 if best_loss == float("inf") else best_loss + 1.0
-        if dev_loss < best_loss:
+        if dev_loss < best_loss or args.freeze_encoder:
+            # 冻结主干时 CTC dev 不变，按最后一个 epoch 保存
             best_loss = dev_loss
             torch.save(
                 {
@@ -283,6 +336,10 @@ def main():
     parser.add_argument("--init", default="", help="从已有 ckpt 热启动(允许结构差异)")
     parser.add_argument("--aux-weight", type=float, default=0.0,
                         help="辅助 CTC 头损失权重(CDC 对照实验，需 arch=small_cdc)")
+    parser.add_argument("--rnnt-weight", type=float, default=0.0,
+                        help="Transducer(RNN-T) 损失权重(MFS 对照实验，需 arch=small_rnnt)")
+    parser.add_argument("--freeze-encoder", action="store_true",
+                        help="冻结 CTC 主干，只训 Transducer 分支")
     parser.add_argument("--no-extra", action="store_true",
                         help="不并入 extra_pos 补充正样本(对照实验用)")
     args = parser.parse_args()

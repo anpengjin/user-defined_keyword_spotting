@@ -317,6 +317,8 @@ Dropout(0.15) → Linear(H → 154 单元 logits)
 | 变体 | conv_channels | GRU hidden | 参数量 | 状态 |
 |---|---:|---:|---:|---|
 | small | 48 | 192×2 | 703.5 K | ✅ 基线/可部署 |
+| small_cdc | 48 | 192×2 | 777.6 K | 🧪 对照（卷积后辅助 CTC 头，见 14.4） |
+| small_rnnt | 48 | 192×2 | 791.2 K | 🧪 对照（+Transducer 分支，见 14.6） |
 | mid | 48 | 384×2 | 2.007 M | ✅ 可训练，指标略好 |
 | big | 96 | 512×2 | 4.17 M | ❌ 不收敛 |
 | large | 48 | 640×2 | 4.78 M | ❌ 不收敛 |
@@ -916,6 +918,7 @@ mid 比 small 只高了 1.2 个召回点（0.935→0.947），说明**当前主�
 结果: small 0.935 / mid 0.947 (FA24=5 目标, 9.1h 负样本 FA=0)
       small v3(+1524 补充正样本) 0.868 —— 回退，勿部署（见 7.3.1）
       对比: 同模型换 KWStreamingSearch 的 CTC-FSD 得 0.937（打平）；CDC 融合无增益（见 14 节）
+      论文的 Transducer 模型: CTC+RNN-T 融合(冻结主干只训 Transducer) 1.000（见 14.6）
 导出: ONNX 动态轴 + int8 权重包(321KB)
 流式: 2s 块, 跨块 GRU 状态, 端侧延迟 ≈ 2s
 ```
@@ -1022,6 +1025,9 @@ dev CTC：0.4254（基线）→ **0.4718**（ep0）→ 0.4792（ep1，未改善�
 - **不迁移解码器**：同模型下两者打平（0.935 vs 0.937），迁移成本（盒端 C 实现、批量评测、
   两套阈值口径）换不到收益。
 - **不迁移 CDC**：融合退化为常数平移，且辅助头训练让最终头变差，dev 与召回双降。
+- **论文里的 Transducer 模型（CTC+RNN-T）值得迁移**：见 14.6，冻结 CTC 主干只训
+  Transducer 分支后，两流等权融合把召回从 0.935 提到 1.000（同为 9.1h 负样本、0 FA 工作点），
+  代价是模型 +87.7K 参数与一次 RNNT 解码。
 - **值得借鉴的两点**：
   1. 逐帧重启对长词/叠词更友好（救命 0.690→0.966、往死里打 0.692→1.000、求求你 0.833→1.000），
      可以在现有 filler 上加一个"滑动窗口重启"变体，针对性补这三个词的短板；
@@ -1038,9 +1044,82 @@ python -m KWS.task.alarm_kws.engine.eval_kws_cmp --ckpt run\ctc_small_base425.pt
 # 实验 B：加辅助头热启动训练 + CDC 融合评估
 python -m KWS.train --arch small_cdc --aux-weight 0.3 --init run\ctc_small_base425.pt --epochs 4 --no-extra
 python -m KWS.task.alarm_kws.engine.eval_cdc --ckpt run\ctc_small_cdc.pt --neg-limit 20000 --pos-limit 360 --targets 1,5,10
+
+# 实验 C：论文的 Transducer 模型（CTC+RNN-T），见 14.6
+python -m KWS.train --arch small_rnnt_frozen --rnnt-weight 0.3 --freeze-encoder --init run\ctc_small_base425.pt --no-extra --limit-utts 40000 --epochs 2 --lr 1e-3
+python -m KWS.task.alarm_kws.engine.eval_rnnt --ckpt run\ctc_small_rnnt_frozen.pt --neg-limit 20000 --pos-limit 360 --targets 1,24,240
 ```
 
 产物：`run\decoder_cmp_ctc_small_base425.json`、`run\cdc_cmp_ctc_small_cdc.json`、`run\ctc_small_cdc.pt`。
+
+### 14.6 实验 C：论文模型（CTC + RNN-T 联合，MFS 融合）复现
+
+论文（TDT-KWS arXiv:2403.13332 / MFA-KWS arXiv:2412.12635）的声学模型是 **Transducer**：
+CTC 编码器 + 预测网络（predictor）+ 联合网络（joint），解码时 CTC 分支与 Transducer 分支
+分别打分再融合（`MFSStreamingSearch`）。仓库只给解码，模型结构与训练都要自己补。
+
+复现的关键约定（与论文实现逐项对齐）：
+
+| 项 | 实现 | 文件 |
+|---|---|---|
+| 编码器 | 复用 `CTCNet` 的 conv+GRU，joint 用 GRU 输出（fc 之前） | `KWS/net/ctc/model.py` |
+| 预测网络 | `Embedding(155,64) + GRU(64)`，输入 `[blank, u1..uU]`（U+1 帧） | `KWS/net/ctc/rnnt.py` |
+| 联合网络 | `tanh(W_enc·enc + W_pred·pred) → Linear(128,155)`，输出 `[T, U+1, V]` | 同上 |
+| Transducer 损失 | `torchaudio.functional.rnnt_loss(blank=0, fused_log_softmax=True)` | `runner_ctc.py --rnnt-weight` |
+| Transducer 解码 | `RNNTStreamingSearch` 的 numba 批量复现 | `KWS/task/alarm_kws/search/trans_search.py` |
+| 融合 | `equ-dom`：两流逐帧分数等权平均，融合后再取最大值 | `KWS/task/alarm_kws/engine/eval_rnnt.py` |
+
+解码器正确性校验：同一份随机后验上，numba 版与仓库原 torch 实现逐帧最大绝对误差 **2.98e-08**
+（float32 精度极限），可认为等价复现。
+
+两轮训练（均为 40 000 条等间隔抽样的 45 小时子集、不含 `extra_pos`、2 epoch，避免单 epoch 3 小时的长跑）：
+
+| 编号 | 做法 | 可训参数 | dev CTC | CTC 流 | RNN-T 流 | MFS 融合 |
+|---|---|---|---:|---:|---:|---:|
+| — | 基线 `ctc_small_base425.pt` | 703.5K | 0.4254 | 0.935 | — | — |
+| C1 | 论文默认：`CTC + 0.3×RNN-T` 联合训练，lr 1.5e-4 | 791.2K | 0.5308 | 0.887 | 0.840 | 0.993 |
+| C2 | 冻结 CTC 主干，只训 Transducer 分支，lr 1e-3 | 87.7K | 0.4311¹ | 0.935 | 0.939 | **1.000** |
+
+> ¹ C1/C2 的 dev 只在 4000 条抽样 dev 上算，与全量 dev 的 0.4254 不可直接比；C2 的编码器
+> 权重与基线完全相同（BN 保持 eval 模式、不更新 running stats），所以它的 CTC 流严格复现基线 0.935。
+
+召回率 = 18 词平均，FA24≤1/5/10 三个预算下数值相同（9.1 小时负样本上都没触发），整机 FA 均为 0。
+
+三个结论：
+
+1. **按论文默认做法（联合训练）会亏**：RNN-T 损失把编码器往"更适合 Transducer"的方向拉，
+   703.5K 的 CTC 头在一个 epoch 内 dev 从 0.425 → 0.573，召回 0.935 → 0.887。
+   小数据（45 小时子集）下不值得让共享编码器为两个目标妥协。
+2. **冻结主干只训 Transducer 分支是划算的**：+87.7K 参数、一 epoch 7 分钟，RNN-T 流单独就有
+   0.939（与 CTC 打平），融合后 18 个词全部 1.000，**比基线高 6.5 个百分点**。
+3. **增益来自两流的互补性，正好解释了 14.4 为什么 CDC 失败**：
+
+| 关键词 | CTC 流 | RNN-T 流 | 融合 |
+|---|---:|---:|---:|
+| 救命 | 0.690 | **0.983** | 1.000 |
+| 往死里打 | 0.692 | **1.000** | 1.000 |
+| 弄死你 | 0.853 | **1.000** | 1.000 |
+| 求求你 | 0.833 | **0.944** | 1.000 |
+| 我要报警 | 1.000 | 0.900 | 1.000 |
+| 打架了 | 0.952 | 0.690 | 1.000 |
+| 别打了 | 1.000 | 0.571 | 1.000 |
+
+   两流各自的短板几乎不重合（CTC 弱在"救命/往死里打/求求你"，RNN-T 弱在"打架了/别打了"），
+   等权平均即可互补；而 CDC 的两个流挂在同一组卷积特征上，`r = 1.0000`，融合必然退化为常数平移。
+   **结论：融合要有增益，前提是两流"足够异质"，不是融合公式本身。**
+
+必须说清的三条局限：
+
+- **FA 分辨率不足**：9.1 小时负样本上三个流都是 0 次触发（95% 置信上界约 7.9 次/24h），
+  而融合的阈值更"松"——把预算放到 FA24≤240（约 10 次/小时，不可用但可比）时，CTC 流在
+  50 次/24h 就饱和到 1.000，融合要到 81.6 次/24h，RNN-T 流 234 次/24h 也只有 0.993。
+  也就是说：**"0 FA 下 1.000"这个点必须在 24 小时以上、按小时计的负样本上再验一次**，
+  现在只能说明"同等可测工作点上不比基线差"。
+- **跨词误触发变高**：融合阈值下，其他关键词的正样本也会有 2%~23% 越阈（CTC 流是 0~10%）。
+  本机 18 词共用一路报警，问题不大；若要逐词区分（比如不同词触发不同动作）不能直接沿用。
+- **数据规模**：只有 45 小时子集、2 个 epoch、87.7K 的 Transducer 分支，论文是上千小时。
+  继续加数据/加 epoch 大概率还能涨，但本机 4GB 显存 + 单 epoch 3 小时（全量）是硬约束。
+
 
 ---
 

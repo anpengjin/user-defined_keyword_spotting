@@ -78,14 +78,21 @@ MODEL_BIG = {
 MODEL_VARIANTS = {"small": MODEL, "mid": MODEL_MID, "big": MODEL_BIG, "large": MODEL_LARGE}
 # CDC-KWS 对照实验：在 small 基础上加一个卷积层后的辅助 CTC 头(ICTC)
 MODEL_VARIANTS["small_cdc"] = dict(MODEL, aux=True)
+# MFS 对照实验：在 small 基础上加 Transducer 分支(预测网络+联合网络，CTC+RNN-T 联合训练)
+MODEL_VARIANTS["small_rnnt"] = dict(MODEL, rnnt=True)
+# 同上但评估时冻结 CTC 主干(只训 Transducer 分支)，用于隔离 CTC 头漂移
+MODEL_VARIANTS["small_rnnt_frozen"] = dict(MODEL, rnnt=True)
 CKPT_SMALL = os.path.join(RUN_DIR, "ctc_small.pt")
 CKPT_MID = os.path.join(RUN_DIR, "ctc_mid.pt")
 CKPT_BIG = os.path.join(RUN_DIR, "ctc_big.pt")
 CKPT_LARGE = os.path.join(RUN_DIR, "ctc_large.pt")
 CKPT_SMALL_CDC = os.path.join(RUN_DIR, "ctc_small_cdc.pt")
+CKPT_SMALL_RNNT = os.path.join(RUN_DIR, "ctc_small_rnnt.pt")
+CKPT_SMALL_RNNT_FROZEN = os.path.join(RUN_DIR, "ctc_small_rnnt_frozen.pt")
 CKPT_BY_ARCH = {
     "small": CKPT_SMALL, "mid": CKPT_MID, "big": CKPT_BIG, "large": CKPT_LARGE,
-    "small_cdc": CKPT_SMALL_CDC,
+    "small_cdc": CKPT_SMALL_CDC, "small_rnnt": CKPT_SMALL_RNNT,
+    "small_rnnt_frozen": CKPT_SMALL_RNNT_FROZEN,
 }
 # 默认评估/导出用小模型 ckpt，兼容既有脚本
 CKPT_PATH = CKPT_SMALL
