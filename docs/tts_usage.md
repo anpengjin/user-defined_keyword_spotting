@@ -202,7 +202,7 @@ manifest 行缓冲，中断也保留已合成条目。
 & "D:\LenovoSoftstore\Install\anaconda3\python.exe" -m KWS.task.alarm_kws.dataset.features --split extra_pos
 
 # 3) 训练时自动并入（日志会打印 [data] 并入补充正样本 N 条）
-& "D:\LenovoSoftstore\Install\anaconda3\python.exe" -m KWS.train   # arch/epochs 见 config/train.yaml
+& "D:\LenovoSoftstore\Install\anaconda3\python.exe" -m KWS.train   # arch/epochs 见 config/kws_ctc_baseline.yaml 的 train 段
 ```
 
 `build_features.py` 会把 TTS 输出统一重采样到 16k、单声道、计算 Log-Mel；

@@ -1,0 +1,24 @@
+# Transducer（CTC+RNN-T，MFS 融合）：训练与三流推理共用一份参数，train 段供 train()，infer 段供 infer()。
+# 路径类键相对仓库根（kws/），用正斜杠；运行方式见 runner_rnnt_mfs.main()（train|infer）。
+train:
+  arch: small_rnnt_frozen  # 模型架构：small_rnnt / small_rnnt_frozen（含 Transducer 分支）
+  epochs: 2                # 训练轮数
+  lr: 1.0e-3               # 覆盖 config.TRAIN["lr"]；留空则回落到 TRAIN["lr"]
+  clip: ""                 # 覆盖 config.TRAIN["grad_clip"]；留空则用默认值
+  init: run/ctc_small_base425.pt  # 热启动 CTC 主干 ckpt（允许结构差异）
+  resume: false            # 从 ckpt_out 指向的 best ckpt 续训
+  limit_utts: 40000        # 仅用 N 条样本训练，0 表示全量
+  no_amp: false            # true 关闭混合精度（fp32 训练）
+  aux_weight: 0.0          # 辅助 CTC 头损失权重（需 arch: small_cdc）
+  rnnt_weight: 0.3         # Transducer(RNN-T) 损失权重
+  freeze_encoder: true     # 冻结 CTC 主干，只训 Transducer 分支
+  ckpt_out: ""             # 另存 ckpt 路径，留空则用 config.CKPT_BY_ARCH[arch]
+  no_extra: true           # true 表示不并入 extra_pos 补充正样本（对照实验用）
+
+infer:
+  ckpt: run/ctc_small_rnnt_frozen.pt  # 需含 Transducer 分支的 ckpt
+  neg_limit: 20000                    # 负样本条数（20000 条约 9.1 小时；0 表示全量）
+  pos_limit: 360                      # 正样本条数（18 词 × 20 条；0 表示全量）
+  targets: [1, 5, 10]                 # 整机 FA24 目标(次/24h)，逐词预算 = target/18
+  streams: [ctc, rnnt, fusion]        # 要输出的打分流（可只保留部分）
+  seed: 2026                          # 远场仿真与阈值标定随机种子

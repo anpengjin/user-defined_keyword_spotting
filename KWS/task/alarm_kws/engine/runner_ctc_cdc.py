@@ -1,16 +1,20 @@
-"""CDC-KWS 复现评估：辅助头(ICTC) + 最终层(CTC) 双流打分与余弦一致性融合。
+"""CDC-KWS（arch=small_cdc）：训练（CTC + 辅助头 ICTC）+ 推理（双流余弦一致性融合）合在一个 Runner 里。
 
 论文: Streaming Keyword Spotting Boosted by Cross-layer Discrimination Consistency
       https://arxiv.org/abs/2412.12635  (KWStreamingSearch/fusion_strategy.py cdc_vanilla)
 
-融合公式: fused_t = (ctc_t + cos(window))/2，window = [t-l_his, t+l_fut] 帧，
-cos 为两流在该窗口内激活序列的余弦相似度。
+train 段沿用原 train.yaml 的参数，跑 RunnerCtcBaseline 的训练循环（aux_weight 默认 0.3）；
+infer 段做辅助头(ICTC) + 最终层(CTC) 双流打分，融合公式:
+    fused_t = (ctc_t + cos(window))/2，window = [t-l_his, t+l_fut] 帧，
+    cos 为两流在该窗口内激活序列的余弦相似度。
 
-参数全部来自 config/eval_cdc.yaml（load_config 读取），打分/标定逻辑与原 eval_cdc.py 一致。
+参数统一来自 config/kws_ctc_cdc.yaml（load_config 读取）：
+    python -m KWS.task.alarm_kws.engine.runner_ctc_cdc train|infer
 """
 import json
 import os
 import random
+import sys
 
 import numpy as np
 import torch
@@ -23,34 +27,44 @@ from KWS.task.alarm_kws.dataset.data import (
     normalize,
     read_item_mel,
 )
-from KWS.task.alarm_kws.engine.runner_eval_far import (
+from KWS.task.alarm_kws.engine.runner_ctc_baseline import (
     MIN_GAP_FRAMES,
     PEAK_THRESHOLD,
+    RunnerCtcBaseline,
     _apply_model,
     _apply_report,
     _iter_negative_blocks,
     _simulate_mel,
     _threshold_for_budget,
 )
+from KWS.task.alarm_kws.label import keyword_to_units, units_to_ids
 from KWS.task.alarm_kws.search.decode_keyword import KeywordBank, pick_peaks
 from KWS.task.alarm_kws.search.kws_stream_search import StreamSearchBank
-from KWS.task.alarm_kws.label import keyword_to_units, units_to_ids
 
 
-class RunnerEvalCdc:
-    """辅助头与最终层双流打分，按 CDC 余弦一致性融合后标定 FA24 工作点。"""
+class RunnerCtcCdc(RunnerCtcBaseline):
+    """CDC-KWS（arch=small_cdc）：训练（CTC + 辅助头 ICTC）与双流融合推理合在一个类里。"""
 
     def __init__(self, config):
-        self.config = config
-        # 把 YAML 键取成属性，默认值与原 argparse 一致
-        self.ckpt = config.get("ckpt", "run/ctc_small_cdc.pt")
-        self.neg_limit = int(config.get("neg_limit", 0))
-        self.pos_limit = int(config.get("pos_limit", 0))
-        self.targets = [float(value) for value in config.get("targets", [5])]
-        self.seed = int(config.get("seed", 2026))
-        self.l_his = int(config.get("l_his", 0))
-        self.l_fut = int(config.get("l_fut", 30))
+        super().__init__(config)
         self.names = ["keyword-filler(ours)", "kws-fsd(X-LANCE)", "cdc-fusion(X-LANCE)"]
+
+    def _apply_train_defaults(self):
+        """补齐 CDC 训练默认值：arch=small_cdc、aux_weight=0.3（YAML 显式值优先）。"""
+        self.train_cfg.setdefault("arch", "small_cdc")
+        self.train_cfg.setdefault("aux_weight", 0.3)
+
+    def train(self):
+        """按 train 段参数训练 CDC 模型：直接走父类的训练循环（含辅助头损失）。"""
+        super().train()
+
+    # --- 以下为推理侧（原 runner_eval_cdc.py 的双流打分 + 余弦融合 + FA24 标定）---
+
+    def _apply_infer_args(self):
+        """把 infer 段的键取成属性：父类字段 + CDC 一致性滑窗的 l_his / l_fut。"""
+        super()._apply_infer_args()
+        self.l_his = int(self.infer_cfg.get("l_his", 0))
+        self.l_fut = int(self.infer_cfg.get("l_fut", 30))
 
     def _forward_aux(self, model, device, mels, batch_size=64):
         """批量前向，返回 (最终层 log_probs 列表, 辅助头 log_probs 列表)。"""
@@ -193,8 +207,9 @@ class RunnerEvalCdc:
                       ensure_ascii=False, indent=2)
         print("[out] %s" % out, flush=True)
 
-    def run(self):
-        """跑完整评估：负样本峰值收集 -> 正样本打分 -> 逐流标定与汇总。"""
+    def infer(self):
+        """按 infer 段参数跑完整评估：负样本峰值收集 -> 正样本打分 -> 逐流标定与汇总。"""
+        self._apply_infer_args()
         random.seed(self.seed)
         np.random.seed(self.seed)
         if not os.path.exists(os.path.join(FEATURE_DIR, "eval_neg", "index.jsonl")):
@@ -227,7 +242,14 @@ class RunnerEvalCdc:
 
 
 def main():
-    RunnerEvalCdc(load_config("eval_cdc")).run()
+    if len(sys.argv) < 2 or sys.argv[1] not in ("train", "infer"):
+        print("用法: python -m KWS.task.alarm_kws.engine.runner_ctc_cdc {train|infer}")
+        raise SystemExit(2)
+    runner = RunnerCtcCdc(load_config("kws_ctc_cdc"))
+    if sys.argv[1] == "train":
+        runner.train()
+    else:
+        runner.infer()
 
 
 if __name__ == "__main__":

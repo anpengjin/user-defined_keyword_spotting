@@ -1,17 +1,25 @@
-"""MFS(CTC+RNN-T 融合)评估：与 CTC 基线做召回 / 误唤醒对比。
+"""Transducer（CTC+RNN-T，MFS 融合）：训练与三流推理合在一个 Runner 里。
 
-论文: TDT-KWS (arXiv:2403.13332) / MFA-KWS (arXiv:2412.12635)
-解码取自 https://github.com/x-lance/kwstreamingsearch 的 MFSStreamingSearch:
-  ctc    - CTC 帧同步关键词搜索(与基线 runner_eval_far.py 完全一致)
+train 段沿用原 train.yaml 的参数，跑父类 RunnerCtcBaseline 的训练循环（CTC + RNN-T 联合损失，
+默认冻结 CTC 主干只训 Transducer 分支）。
+
+infer 段在同一 ckpt 上按 streams 列表输出三条打分流（解码取自
+https://github.com/x-lance/kwstreamingsearch 的 MFSStreamingSearch）：
+  ctc    - CTC 帧同步关键词搜索(与 CTC 基线完全一致)
   rnnt   - Transducer 分支 RNNTStreamingSearch 的 numba 复现
   fusion - equ-dom 融合((ctc + rnnt) / 2)
 
-正/负样本与 runner_eval_far.py 相同(mel 域远场仿真)，阈值按整机 FA24 预算逐词标定，
+论文: TDT-KWS (arXiv:2403.13332) / MFA-KWS (arXiv:2412.12635)
+正/负样本与 CTC 基线相同(mel 域远场仿真)，阈值按整机 FA24 预算逐词标定，
 因此三者的召回率可直接与基线比较。
 
-参数全部来自 config/eval_mfs.yaml（load_config 读取），打分/标定逻辑与原 eval_rnnt.py 一致。
+参数统一来自 config/kws_rnnt_mfs.yaml（load_config 读取）：
+    python -m KWS.task.alarm_kws.engine.runner_rnnt_mfs train|infer
 """
+import json
+import os
 import random
+import sys
 
 import numpy as np
 import torch
@@ -19,8 +27,11 @@ import torch
 from KWS.task.alarm_kws.config import (
     AUDIO,
     CMVN_PATH,
+    FEATURE_DIR,
     KEYWORDS,
     MODEL_VARIANTS,
+    PROJECT_ROOT,
+    RUN_DIR,
     VOCAB_PATH,
     load_config,
 )
@@ -31,12 +42,10 @@ from KWS.task.alarm_kws.dataset.data import (
     normalize,
     read_item_mel,
 )
-from KWS.task.alarm_kws.engine.runner_eval_far import (
+from KWS.task.alarm_kws.engine.runner_ctc_baseline import (
     MIN_GAP_FRAMES,
     PEAK_THRESHOLD,
-    _apply_report,
-    _iter_negative_blocks,
-    _simulate_mel,
+    RunnerCtcBaseline,
 )
 from KWS.task.alarm_kws.label import keyword_to_units, load_vocab, units_to_ids
 from KWS.task.alarm_kws.search.decode_keyword import KeywordBank, pick_peaks
@@ -44,23 +53,32 @@ from KWS.task.alarm_kws.search.trans_search import score_keywords
 from KWS.net.ctc.model import CTCNet
 
 
-class RunnerEvalMfs:
-    """CTC / RNN-T / 融合三流打分，按整机 FA24 预算标定后对比召回与误唤醒。"""
+class RunnerRnntMfs(RunnerCtcBaseline):
+    """Transducer（CTC+RNN-T，MFS 融合）：训练与三流推理合在一个类里。"""
 
     STREAMS = ("ctc", "rnnt", "fusion")
     FORWARD_BATCH = 64
     JOINT_CHUNK = 256
     JOINT_BUDGET = 16000000  # 单次联合后验的元素上限(约 64 MB float32)
 
-    def __init__(self, config):
-        self.config = config
-        # 把 YAML 键取成属性，默认值与原 argparse 一致
-        self.ckpt = config.get("ckpt", "run/ctc_small_rnnt.pt")
-        self.neg_limit = int(config.get("neg_limit", 0))
-        self.pos_limit = int(config.get("pos_limit", 0))
-        self.targets = [float(value) for value in config.get("targets", [1, 5, 10])]
-        self.streams = list(config.get("streams", ["ctc", "rnnt", "fusion"]))
-        self.seed = int(config.get("seed", 2026))
+    def _apply_train_defaults(self):
+        """补齐 Transducer 训练默认值：arch=small_rnnt_frozen、rnnt_weight=0.3、freeze_encoder=True（YAML 显式值优先）。"""
+        config = self.train_cfg
+        if not config.get("arch"):
+            config["arch"] = "small_rnnt_frozen"
+        if not config.get("rnnt_weight"):
+            config["rnnt_weight"] = 0.3
+        if "freeze_encoder" not in config:
+            config["freeze_encoder"] = True
+
+    def train(self):
+        """按 train 段参数训练 Transducer：走父类主循环（CTC + RNN-T 联合损失，冻结主干只训联合网络）。"""
+        super().train()
+
+    def _apply_infer_args(self):
+        """父类 infer 段参数之外，再取出本 Runner 独有的打分流列表。"""
+        super()._apply_infer_args()
+        self.streams = list(self.infer_cfg.get("streams") or list(self.STREAMS))
 
     def _apply_model(self, ckpt_path):
         """载入含 Transducer 分支的模型。"""
@@ -144,11 +162,11 @@ class RunnerEvalMfs:
         values = {name: [[] for _ in range(count)] for name in self.STREAMS}
         frames = {name: [[] for _ in range(count)] for name in self.STREAMS}
         offset = 0
-        for block_index, block in enumerate(_iter_negative_blocks(records, limit)):
+        for block_index, block in enumerate(self._iter_negative_blocks(records, limit)):
             mels = []
             for record in block:
                 mel = read_item_mel("eval_neg", record)
-                mel = normalize(torch.from_numpy(_simulate_mel(mel, rng, noise_bank)), cmvn).numpy()
+                mel = normalize(torch.from_numpy(self._simulate_mel(mel, rng, noise_bank)), cmvn).numpy()
                 mels.append(mel)
             logps, hiddens = self._forward_pair(model, device, mels)
             ctc = bank.score(np.concatenate(logps, axis=0))
@@ -180,7 +198,7 @@ class RunnerEvalMfs:
         mels = []
         for record in records:
             mel = read_item_mel("eval_pos", record)
-            mel = normalize(torch.from_numpy(_simulate_mel(mel, rng, noise_bank)), cmvn).numpy()
+            mel = normalize(torch.from_numpy(self._simulate_mel(mel, rng, noise_bank)), cmvn).numpy()
             mels.append(mel)
         logps, hiddens = self._forward_pair(model, device, mels)
         scores = {name: np.zeros((len(records), len(KEYWORDS)), dtype=np.float32)
@@ -197,11 +215,19 @@ class RunnerEvalMfs:
         )
         return scores, labels
 
-    def run(self):
-        """跑完整评估：负样本峰值收集 -> 正样本打分 -> 逐流打印召回/误唤醒表。"""
+    def infer(self):
+        """按 infer 段的 streams 逐流跑收集 + 标定 + 报告，并写 *_infer.json。"""
+        self._apply_infer_args()
         random.seed(self.seed)
         np.random.seed(self.seed)
-        model, vocab, device = self._apply_model(self.ckpt)
+        index_path = os.path.join(FEATURE_DIR, "eval_neg", "index.jsonl")
+        if not os.path.exists(index_path):
+            raise SystemExit("缺少负样本特征包，请先运行 build_features.py --split eval_neg")
+
+        ckpt_path = self.ckpt
+        if not os.path.isabs(ckpt_path):
+            ckpt_path = os.path.join(PROJECT_ROOT, ckpt_path)
+        model, vocab, device = self._apply_model(ckpt_path)
         cmvn = load_cmvn(CMVN_PATH)
         noise_bank = load_noise_bank()
         keyword_ids = [units_to_ids(keyword_to_units(word), vocab) for word in KEYWORDS]
@@ -218,15 +244,53 @@ class RunnerEvalMfs:
         pos_scores, pos_labels = self._collect_positive(
             model, bank, device, cmvn, self.pos_limit, noise_bank, targets, lengths, len(vocab)
         )
-        print("[eval] 正样本 %d 条, 负样本时长 %.1f h" % (len(pos_labels), hours))
+        print("[eval] 正样本 %d 条, 负样本时长 %.1f h" % (len(pos_labels), hours), flush=True)
+
+        summary = {}
         for name in self.streams:
             print("\n########## 打分流: %s ##########" % name)
-            _apply_report(neg_values[name], neg_frames[name], hours, pos_scores[name],
-                          pos_labels, self.targets)
+            report = self._apply_report(neg_values[name], neg_frames[name], hours,
+                                        pos_scores[name], pos_labels, self.targets)
+            summary[name] = {
+                "targets": self.targets,
+                "mean_recall": {key: value["mean_recall"] for key, value in report.items()},
+                "words": {
+                    keyword: {key: report[key]["words"][keyword] for key in report}
+                    for keyword in KEYWORDS
+                },
+            }
+
+        out = os.path.join(
+            RUN_DIR, "%s_infer.json" % os.path.splitext(os.path.basename(ckpt_path))[0]
+        )
+        with open(out, "w", encoding="utf-8") as handle:
+            json.dump({"ckpt": self.ckpt, "hours": round(hours, 3), "streams": summary},
+                      handle, ensure_ascii=False, indent=2)
+        print("[out] %s" % out, flush=True)
 
 
 def main():
-    RunnerEvalMfs(load_config("eval_mfs")).run()
+    if len(sys.argv) < 2 or sys.argv[1] not in ("train", "infer"):
+        print("用法: python -m KWS.task.alarm_kws.engine.runner_rnnt_mfs {train|infer}")
+        raise SystemExit(2)
+    runner = RunnerRnntMfs(load_config("kws_rnnt_mfs"))
+    if sys.argv[1] == "train":
+        runner.train()
+    else:
+        runner.infer()
+
+
+# --- 为兼容其它模块保留的模块级别名（沿用原 runner_eval_mfs.py 的顶层函数名）---
+_apply_model = RunnerRnntMfs._apply_model
+_forward_pair = RunnerRnntMfs._forward_pair
+_apply_keywords = RunnerRnntMfs._apply_keywords
+_apply_rnnt = RunnerRnntMfs._apply_rnnt
+_score_record = RunnerRnntMfs._score_record
+_collect_negative = RunnerRnntMfs._collect_negative
+_collect_positive = RunnerRnntMfs._collect_positive
+_iter_negative_blocks = RunnerCtcBaseline._iter_negative_blocks
+_simulate_mel = RunnerCtcBaseline._simulate_mel
+_apply_report = RunnerCtcBaseline._apply_report
 
 
 if __name__ == "__main__":

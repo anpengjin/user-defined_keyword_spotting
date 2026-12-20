@@ -1,8 +1,0 @@
-# 供 engine/runner_eval_mfs.py（RunnerEvalMfs）使用：CTC / RNN-T / MFS 三流打分对比。
-# 路径类键相对仓库根（kws/），用正斜杠。
-ckpt: run/ctc_small_rnnt_frozen.pt  # 需含 Transducer 分支的 ckpt（14.6 的 C2，融合 1.000）
-neg_limit: 20000                    # 负样本条数（20000 条约 9.1 小时；0 表示全量）
-pos_limit: 360                      # 正样本条数（18 词 × 20 条；0 表示全量）
-targets: [1, 5, 10]                 # 整机 FA24 目标(次/24h)
-streams: [ctc, rnnt, fusion]        # 要输出的打分流（可只保留部分）
-seed: 2026

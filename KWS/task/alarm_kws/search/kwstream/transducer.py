@@ -4,7 +4,7 @@
 `[blank, u1, ..., uU]`，状态 u 表示"已发出 u 个单元"。状态 0 每帧重启。
 
 TDT 版本额外需要 `t2skip`（由 TDT 贪心搜索给出，原仓库未提供该部分代码），
-这里保留接口以便后续接入；本项目当前只训练 RNN-T 版本（见 runner_train_ctc 的 rnnt_weight）。
+这里保留接口以便后续接入；本项目当前只训练 RNN-T 版本（见 RunnerCtcBaseline 的 rnnt_weight）。
 """
 import torch
 

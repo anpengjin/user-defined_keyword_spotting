@@ -2,8 +2,9 @@
 
 包结构为 KWS/task/alarm_kws/config/__init__.py，因此工程根目录 = 本目录上溯四层。
 运行参数（ckpt、样本数、FA 目标等）不再走命令行，统一放在本目录的
-`train.yaml` / `eval_far.yaml` / `eval_decoder.yaml` / `eval_cdc.yaml` /
-`eval_mfs.yaml` / `check_kwstream.yaml`，由 `load_config("eval_far")` 读取。
+`kws_ctc_baseline.yaml` / `kws_ctc_cdc.yaml` / `kws_rnnt_mfs.yaml` /
+`kws_kwstream_check.yaml`：每个模型一个 YAML，训练段与推理段写在同一个文件里，
+由 `load_config("kws_ctc_baseline")` 读取。
 """
 import os
 

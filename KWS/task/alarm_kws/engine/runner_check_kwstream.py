@@ -1,6 +1,6 @@
 """移植校验：kwstream 移植版解码器 vs 本项目 numba 版（逐帧对齐）。
 
-参数全部来自 config/check_kwstream.yaml（load_config 读取），校验逻辑与原
+参数全部来自 config/kws_kwstream_check.yaml（load_config 读取），校验逻辑与原
 check_kwstream.py 一致：在少量真实样本上比对三条分支的逐帧激活分数。
 """
 import numpy as np
@@ -142,7 +142,7 @@ class RunnerCheckKwstream:
 
 
 def main():
-    RunnerCheckKwstream(load_config("check_kwstream")).run()
+    RunnerCheckKwstream(load_config("kws_kwstream_check")).run()
 
 
 if __name__ == "__main__":

@@ -1,32 +1,29 @@
-"""engine 包：训练与评估入口。
+"""engine 包：训练与推理入口。
 
-每个文件实现一个 Runner 类，参数全部来自 KWS/task/alarm_kws/config/*.yaml：
+每个模型一个文件，训练与推理合在同一个 Runner 类里；参数全部来自
+KWS/task/alarm_kws/config/*.yaml（同一模型的训练段与推理段写在同一个 YAML）：
 
-    runner_train_ctc.py      RunnerTrainCtc       config/train.yaml
-    runner_eval_far.py       RunnerEvalFar        config/eval_far.yaml
-    runner_eval_decoder.py   RunnerEvalDecoder    config/eval_decoder.yaml
-    runner_eval_cdc.py       RunnerEvalCdc        config/eval_cdc.yaml
-    runner_eval_mfs.py       RunnerEvalMfs        config/eval_mfs.yaml
-    runner_check_kwstream.py RunnerCheckKwstream  config/check_kwstream.yaml
+    runner_ctc_baseline.py   RunnerCtcBaseline   config/kws_ctc_baseline.yaml
+    runner_ctc_cdc.py        RunnerCtcCdc        config/kws_ctc_cdc.yaml
+    runner_rnnt_mfs.py       RunnerRnntMfs       config/kws_rnnt_mfs.yaml
+    runner_check_kwstream.py RunnerCheckKwstream config/kws_kwstream_check.yaml
 
-统一用法：
-    python -m KWS.task.alarm_kws.engine.<runner_xxx>
+统一用法（train / infer 两个子命令）：
+    python -m KWS.task.alarm_kws.engine.<runner_xxx> train
+    python -m KWS.task.alarm_kws.engine.<runner_xxx> infer
 或
     python -c "from KWS.task.alarm_kws.config import load_config; \
-from KWS.task.alarm_kws.engine import RunnerEvalFar; RunnerEvalFar(load_config('eval_far')).run()"
+from KWS.task.alarm_kws.engine import RunnerCtcBaseline; \
+RunnerCtcBaseline(load_config('kws_ctc_baseline')).train()"
 """
 from KWS.task.alarm_kws.engine.runner_check_kwstream import RunnerCheckKwstream
-from KWS.task.alarm_kws.engine.runner_eval_cdc import RunnerEvalCdc
-from KWS.task.alarm_kws.engine.runner_eval_decoder import RunnerEvalDecoder
-from KWS.task.alarm_kws.engine.runner_eval_far import RunnerEvalFar
-from KWS.task.alarm_kws.engine.runner_eval_mfs import RunnerEvalMfs
-from KWS.task.alarm_kws.engine.runner_train_ctc import RunnerTrainCtc
+from KWS.task.alarm_kws.engine.runner_ctc_baseline import RunnerCtcBaseline
+from KWS.task.alarm_kws.engine.runner_ctc_cdc import RunnerCtcCdc
+from KWS.task.alarm_kws.engine.runner_rnnt_mfs import RunnerRnntMfs
 
 __all__ = [
     "RunnerCheckKwstream",
-    "RunnerEvalCdc",
-    "RunnerEvalDecoder",
-    "RunnerEvalFar",
-    "RunnerEvalMfs",
-    "RunnerTrainCtc",
+    "RunnerCtcBaseline",
+    "RunnerCtcCdc",
+    "RunnerRnntMfs",
 ]

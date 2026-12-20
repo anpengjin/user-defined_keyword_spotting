@@ -1,0 +1,25 @@
+# CDC-KWS（arch=small_cdc）：训练与推理共用一份参数，train 段供 RunnerCtcCdc.train()，infer 段供双流融合推理。
+# 路径类键相对仓库根（kws/），用正斜杠；运行方式见 runner_ctc_cdc.main()。
+train:
+  arch: small_cdc       # 模型架构：固定为 small_cdc（CTC 主干 + 辅助头 ICTC）
+  epochs: 20             # 训练轮数（默认取 config.TRAIN["epochs"]）
+  lr: ""                 # 覆盖 config.TRAIN["lr"]；留空则回落到 TRAIN["lr"]
+  clip: ""               # 覆盖 config.TRAIN["grad_clip"]；留空则用默认值
+  init: ""               # 热启动 ckpt 路径（允许结构差异），留空表示不热启动
+  resume: false          # 从 ckpt_out 指向的 best ckpt 续训
+  limit_utts: 0          # 仅用前 N 条样本做冒烟测试，0 表示全量
+  no_amp: false          # true 关闭混合精度（fp32 训练）
+  aux_weight: 0.3        # 辅助 CTC 头损失权重（CDC 的 ICTC 分支）
+  rnnt_weight: 0.0       # Transducer 损失权重（CDC 不使用）
+  freeze_encoder: false  # 冻结 CTC 主干，只训辅助分支
+  ckpt_out: ""           # 另存 ckpt 路径，留空则用 config.CKPT_BY_ARCH["small_cdc"]
+  no_extra: false        # true 表示不并入 extra_pos 补充正样本（对照实验用）
+
+infer:
+  ckpt: run/ctc_small_cdc.pt       # 需含 aux_fc 的 ckpt（arch: small_cdc）
+  neg_limit: 20000                 # 负样本条数（20000 条约 9.1 小时；0 表示全量）
+  pos_limit: 360                   # 正样本条数（18 词 × 20 条；0 表示全量）
+  targets: [1, 5, 10]              # 整机 FA24 目标(次/24h)
+  seed: 2026
+  l_his: 0                         # CDC 一致性滑窗的历史帧数（仅写入 JSON）
+  l_fut: 30                        # CDC 一致性滑窗的未来帧数（仅写入 JSON）

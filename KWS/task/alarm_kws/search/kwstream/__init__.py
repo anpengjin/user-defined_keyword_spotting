@@ -14,7 +14,7 @@
 配套的模型与训练在本仓库：
     KWS/net/ctc/model.py     CTCNet（small_cdc 有卷积后辅助头 ICTC）
     KWS/net/ctc/rnnt.py      RNNTHead（预测网络 + 联合网络）
-    KWS/task/alarm_kws/engine/runner_train_ctc.py   --aux-weight（CDC）/ --rnnt-weight（RNN-T）
+    KWS/task/alarm_kws/engine/runner_ctc_baseline.py   train 段 aux_weight（CDC）/ rnnt_weight（RNN-T）
 
 注意：这里保留逐帧 Python 循环以对齐原实现，只适合小样本冒烟与校验；
 全量评测请用 numba 版（search/kws_stream_search.py、search/trans_search.py）。
