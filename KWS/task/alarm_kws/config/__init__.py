@@ -1,11 +1,15 @@
-"""全局配置：路径、声学特征、模型与训练超参。
+"""全局配置：路径、声学特征、模型与训练超参，以及 engine 各 runner 的 YAML 参数。
 
-包结构为 KWS/task/alarm_kws/config.py，因此工程根目录 = 本文件上溯三层。
+包结构为 KWS/task/alarm_kws/config/__init__.py，因此工程根目录 = 本目录上溯四层。
+运行参数（ckpt、样本数、FA 目标等）不再走命令行，统一放在本目录的
+`train.yaml` / `eval_far.yaml` / `eval_decoder.yaml` / `eval_cdc.yaml` /
+`eval_mfs.yaml` / `check_kwstream.yaml`，由 `load_config("eval_far")` 读取。
 """
 import os
 
+CONFIG_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(
-    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    os.path.dirname(os.path.dirname(os.path.dirname(CONFIG_DIR)))
 )
 DATA_ROOT = os.path.join(PROJECT_ROOT, "data")
 RAW_DIR = os.path.join(DATA_ROOT, "raw")
@@ -13,6 +17,17 @@ EXTRACT_DIR = os.path.join(DATA_ROOT, "extracted")
 WORK_DIR = os.path.join(DATA_ROOT, "work")
 TTS_DIR = os.path.join(DATA_ROOT, "tts")
 RUN_DIR = os.path.join(PROJECT_ROOT, "run")
+
+
+def load_config(name):
+    """读取 config/ 下的 YAML 参数（不带后缀自动补 .yaml），返回 dict。"""
+    import yaml  # 延迟导入：只用路径常量时无需依赖 pyyaml
+
+    filename = name if name.endswith((".yaml", ".yml")) else name + ".yaml"
+    path = filename if os.path.isabs(filename) else os.path.join(CONFIG_DIR, filename)
+    with open(path, encoding="utf-8") as handle:
+        return yaml.safe_load(handle) or {}
+
 
 MANIFEST_TRAIN = os.path.join(WORK_DIR, "manifest_train.jsonl")
 MANIFEST_DEV = os.path.join(WORK_DIR, "manifest_dev.jsonl")

@@ -85,11 +85,11 @@ run/ctc_*.pt                              关键词-填充 Viterbi(18 路)
 | 训练 | [train.py](../KWS/train.py) | 流式 CTC 训练（AMP/桶采样/验证/保存） |
 | 解码 | [decode_keyword.py](../KWS/task/alarm_kws/search/decode_keyword.py) | 关键词-填充 Viterbi（numba 批量） |
 | 二阶段 | [stage2.py](../KWS/task/alarm_kws/search/stage2.py) | 19 类窗口校验网络（可选） |
-| 评估 | [eval_far.py](../KWS/task/alarm_kws/engine/eval_far.py) | 召回 + 整机 FA/24h + 阈值标定 |
+| 评估 | [runner_eval_far.py](../KWS/task/alarm_kws/engine/runner_eval_far.py) | 召回 + 整机 FA/24h + 阈值标定 |
 | 导出 | [export.py](../KWS/export.py) | ONNX(fp32) + int8 权重包 |
 | 演示 | [infer.py](../KWS/infer.py) | 模拟盒端 2s 分块流式推理 |
-| 解码对比 | [eval_kws_cmp.py](../KWS/task/alarm_kws/engine/eval_kws_cmp.py) | 本项目 filler vs KWStreamingSearch CTC-FSD |
-| CDC 复现 | [eval_cdc.py](../KWS/task/alarm_kws/engine/eval_cdc.py) | 辅助头 + 余弦一致性融合评估 |
+| 解码对比 | [runner_eval_decoder.py](../KWS/task/alarm_kws/engine/runner_eval_decoder.py) | 本项目 filler vs KWStreamingSearch CTC-FSD |
+| CDC 复现 | [runner_eval_cdc.py](../KWS/task/alarm_kws/engine/runner_eval_cdc.py) | 辅助头 + 余弦一致性融合评估 |
 
 ### 1.5 目录结构（对齐 AudioEnhancer 的工程布局）
 
@@ -99,7 +99,7 @@ run/ctc_*.pt                              关键词-填充 Viterbi(18 路)
 ```
 kws/
 ├── KWS/                                  # 主包，所有命令以 python -m KWS.xxx 运行
-│   ├── train.py                          # 训练入口  -> engine/runner_ctc.py
+│   ├── train.py                          # 训练入口  -> engine/runner_train_ctc.py
 │   ├── infer.py                          # 流式推理演示
 │   ├── export.py                         # ONNX + int8 导出
 │   ├── net/
@@ -128,13 +128,13 @@ kws/
 │   │       │   ├── trans_search.py       # RNNTStreamingSearch 批量复现（numba）
 │   │       │   ├── kwstream/             # KWStreamingSearch 解码器移植版（对齐校验用）
 │   │       │   └── stage2.py             # 二阶段窗口校验
-│   │       └── engine/
-│   │           ├── runner_ctc.py         # 训练/验证/保存主循环（--aux-weight / --rnnt-weight）
-│   │           ├── eval_far.py           # 召回 + 整机 FA/24h
-│   │           ├── eval_kws_cmp.py       # 解码器对比
-│   │           ├── eval_cdc.py           # CDC 融合评估
-│   │           ├── eval_rnnt.py          # CTC / RNN-T / MFS 三路对比
-│   │           └── check_kwstream.py     # 移植版解码器 vs numba 版逐帧对齐校验
+│   │       └── engine/                   # 每个文件一个 Runner 类，参数走 config/*.yaml
+│   │           ├── runner_train_ctc.py   # RunnerTrainCtc（--aux-weight / --rnnt-weight）
+│   │           ├── runner_eval_far.py    # RunnerEvalFar：召回 + 整机 FA/24h
+│   │           ├── runner_eval_decoder.py# RunnerEvalDecoder：解码器对比
+│   │           ├── runner_eval_cdc.py    # RunnerEvalCdc：CDC 融合评估
+│   │           ├── runner_eval_mfs.py    # RunnerEvalMfs：CTC / RNN-T / MFS 三路对比
+│   │           └── runner_check_kwstream.py # RunnerCheckKwstream：移植版 vs numba 对齐校验
 ├── docs/                                 # 教程与 TTS 用法
 ├── run/                                  # ckpt / ONNX / 日志
 ├── data/                                 # 数据集、特征包（不入库）
@@ -177,7 +177,7 @@ kws/
 | extra_pos | 1,524 | 1.57 h | 16 | 训练期并入的补充正样本 |
 
 注意：`eval_neg` 的 522.74h 是 manifest 全量；受评估速度限制，当前所有评估实验都只跑了前
-`--neg-limit 20000` 条（约 9.1h），500h 全量流尚未跑完（见 8.4 的统计局限）。
+`neg_limit 20000` 条（约 9.1h），500h 全量流尚未跑完（见 8.4 的统计局限）。
 
 ### 2.3 manifest 与特征包格式
 
@@ -411,7 +411,7 @@ CMVN 用 train 全局统计，验证/评估同一套。
 > v3（dev 0.4173，召回 0.868）。**做基线对比/部署请用 `run/ctc_small_base425.pt`**。
 
 v3 的 dev loss 虽然更好（0.4254 → 0.4173），但阈值化后的跨音色召回从 0.935 掉到 0.868，
-说明"CTC loss 更低"不等于"关键词更可检出"，评估必须以 `eval_far.py` 的召回/FA 为准。
+说明"CTC loss 更低"不等于"关键词更可检出"，评估必须以 `runner_eval_far.py` 的召回/FA 为准。
 
 ---
 
@@ -452,7 +452,7 @@ confidence[t] = ( 到达终止状态的最佳路径得分 - Σ_{i=t-used+1..t} b
 
 - 输入 1.5s（150 帧）窗口，4 层卷积（stride 2×4）+ 全局平均池化 + 线性；
 - 正样本 = TTS 关键词整句窗口，负样本 = 真实语音随机窗口（1:4）；
-- 评估脚本 `eval_far.py --stage2` 会对 Viterbi 候选点做窗口打分，只保留分类一致的点。
+- 评估脚本 `runner_eval_far.py` 在 `config/eval_far.yaml` 里设 `stage2: true` 后，会对 Viterbi 候选点做窗口打分，只保留分类一致的点。
 
 当前仓库里**没有 `run/stage2_best.pt`**，加 `--stage2` 会自动跳过。注意历史经验：
 早期用"贪心解码 + 编辑距离 ≤1"做校验时，真实样本召回被压到 5.8%，所以校验器必须可训练。
@@ -461,7 +461,7 @@ confidence[t] = ( 到达终止状态的最佳路径得分 - Σ_{i=t-used+1..t} b
 
 ## 7. 评估口径
 
-代码：[eval_far.py](../KWS/task/alarm_kws/engine/eval_far.py)
+代码：[runner_eval_far.py](../KWS/task/alarm_kws/engine/runner_eval_far.py)
 
 ### 7.1 远场仿真
 
@@ -489,7 +489,7 @@ confidence[t] = ( 到达终止状态的最佳路径得分 - Σ_{i=t-used+1..t} b
 - 跨词误触发率 = **其他词**的正样本越过该词阈值的比例（衡量词间混淆，如"打死你/打死他"）；
 - 整机 FA24 = 18 个词所有超阈峰值按 **1 秒桶去重**后的个数 × 24 / 时长（同一声响只算一次误唤醒）。
 
-### 7.3 当前结果（`--neg-limit 20000 --pos-limit 360 --targets 5`，负样本 9.1h）
+### 7.3 当前结果（`neg_limit 20000 / pos_limit 360 / targets 5`，负样本 9.1h）
 
 | 模型 | 平均召回 | 整机 FA24 | 逐词亮点/短板 |
 |---|---:|---:|---|
@@ -534,7 +534,7 @@ v3 相对基线的变化（同口径、同负样本）：
 ### 7.4 评估口径的局限（必须知道）
 
 1. **负样本只有 9.1h**：整机 FA24=0 的 95% 置信上界约为 `3/9.1×24 ≈ 7.9 次/24h`（泊松"三次法则"），
-   还不能对外宣称"已满足 FA≤1"。要出正式结论必须把 `--neg-limit 0`（522h）跑完。
+   还不能对外宣称"已满足 FA≤1"。要出正式结论必须把 `neg_limit: 0`（522h）跑完。
 2. **`--pos-limit 360` 与特征包排序耦合**：`build_features` 的 index 按时长排序，取前 360 条会让
    部分关键词完全进不了评估。当前 3 个长词（谁来救救我/什么素质/有没有道德）召回显示为 `nan`
    就是这个原因，不是模型不会。
@@ -602,7 +602,7 @@ $env:PYTHONPATH='d:\learning\audio_sed_detection\train\kws'
 | GRU 状态 | 跨块保存 `h`（2 层 × hidden），块长 2s |
 | 卷积边界 | 缓存上一块尾部 2 帧可精确对齐 padding |
 | 解码 | 关键词-填充 Viterbi，状态 2L+1，逐帧常数开销 |
-| 阈值 | 每词独立，来自 `eval_far.py` 的标定表（small 基线约 -0.20 ~ -0.35） |
+| 阈值 | 每词独立，来自 `runner_eval_far.py` 的标定表（small 基线约 -0.20 ~ -0.35） |
 | 去重 | 同一关键词 0.5s 内只报一次；整机 1s 桶去重 |
 
 延迟预算（2s 块）：音频延迟 2s + 前向 + Viterbi，实际可通过 1s 块或重叠块降低，代价是误唤醒略升。
@@ -674,14 +674,15 @@ cd d:\learning\audio_sed_detection\train\kws
 ### 9.7 训练
 
 ```powershell
-# small 基线
-& python -m KWS.train --arch small --epochs 20
+# 训练参数全部在 KWS\task\alarm_kws\config\train.yaml
+# small 基线：arch: small / epochs: 20
+& python -m KWS.train
 
-# 中等模型（可选）
-& python -m KWS.train --arch mid --epochs 20
+# 中等模型：把 train.yaml 改成 arch: mid / epochs: 20 后再跑
+& python -m KWS.train
 
-# 续训
-& python -m KWS.train --arch small --epochs 20 --resume
+# 续训：train.yaml 里设 resume: true
+& python -m KWS.train
 ```
 
 日志实时写入 `run\train_<arch>.log` 更方便排查（建议启动时重定向）。
@@ -689,11 +690,11 @@ cd d:\learning\audio_sed_detection\train\kws
 ### 9.8 评估
 
 ```powershell
-& python -m KWS.task.alarm_kws.engine.eval_far --ckpt run\ctc_small.pt `
-    --neg-limit 20000 --pos-limit 360 --targets 5
+# 参数在 KWS\task\alarm_kws\config\eval_far.yaml（ckpt / neg_limit / pos_limit / targets / seed）
+& python -m KWS.task.alarm_kws.engine.runner_eval_far
 
-# 全量 500h（很慢，建议放后台）
-& python -m KWS.task.alarm_kws.engine.eval_far --ckpt run\ctc_small.pt --neg-limit 0 --pos-limit 0 --targets 1,5
+# 换量程/换 ckpt：复制一份 YAML 改完再指定（示例用 eval_far_quick.yaml）
+& python -c "from KWS.task.alarm_kws.config import load_config; from KWS.task.alarm_kws.engine import RunnerEvalFar; RunnerEvalFar(load_config('eval_far_quick')).run()"
 ```
 
 ### 9.9 导出与流式验证
@@ -898,7 +899,7 @@ Broadcasted Residual Learning 是 Google Speech Commands 上小参数 SOTA 的�
 ### 12.5 验收口径（不许只看 dev loss）
 
 1. **收敛性冒烟**：3 epoch 内 dev CTC 必须降到 2.0 以下（big/large 当年是 4.2+）；
-2. **同口径对比**：`eval_far.py --neg-limit 20000 --pos-limit 360 --targets 5`，与 small 0.935 / mid 0.947 对齐；
+2. **同口径对比**：`config/eval_far.yaml` 用 `neg_limit: 20000 / pos_limit: 360 / targets: [5]`，与 small 0.935 / mid 0.947 对齐；
 3. **误唤醒不能变差**：整机 FA24 在 9.1h 上仍为 0，且 500h 全量流上界不劣于 small；
 4. **端侧可落地**：导出 ONNX + int8 后，2s 块流式延迟不超过 2.2s，CPU 占用可接受；
 5. **保持解码不变**：输出 154 类、50 帧/秒、GRU/卷积状态可跨块传递。
@@ -1000,7 +1001,7 @@ CDC（Cross-layer Discrimination Consistency）的完整流程是"中间层 CTC 
 | 项 | 设置 |
 |---|---|
 | 结构 | `small`(703.5K) + 卷积后辅助 CTC 头，共 **777.6K** |
-| 损失 | `CTC_final + 0.3 × CTC_aux`（后续用 `--aux-weight` 暴露） |
+| 损失 | `CTC_final + 0.3 × CTC_aux`（后续用 `train.yaml` 的 `aux_weight` 暴露） |
 | 初始化 | 从 `ctc_small_base425.pt` 热启动（`--init`，允许结构差异） |
 | 数据 | **不含** `extra_pos` 补充正样本（`--no-extra`），避免与 v3 的数据回退混淆 |
 | 计划 | 4 epoch；实际 1 个完整 epoch 后单 epoch 耗时从 10.3 分钟恶化到 35.6 分钟，截断 |
@@ -1043,17 +1044,21 @@ dev CTC：0.4254（基线）→ **0.4718**（ep0）→ 0.4792（ep1，未改善�
 
 ```powershell
 $env:PYTHONPATH='d:\learning\audio_sed_detection\train\kws'
+# 所有参数都在 KWS\task\alarm_kws\config\*.yaml，改完 YAML 直接跑对应 runner
 
-# 实验 A：同模型换解码器
-python -m KWS.task.alarm_kws.engine.eval_kws_cmp --ckpt run\ctc_small_base425.pt --neg-limit 20000 --pos-limit 360 --targets 1,5,10
+# 实验 A：同模型换解码器（config\eval_decoder.yaml）
+python -m KWS.task.alarm_kws.engine.runner_eval_decoder
 
-# 实验 B：加辅助头热启动训练 + CDC 融合评估
-python -m KWS.train --arch small_cdc --aux-weight 0.3 --init run\ctc_small_base425.pt --epochs 4 --no-extra
-python -m KWS.task.alarm_kws.engine.eval_cdc --ckpt run\ctc_small_cdc.pt --neg-limit 20000 --pos-limit 360 --targets 1,5,10
+# 实验 B：CDC —— train.yaml 设 arch: small_cdc / aux_weight: 0.3 /
+#                init: run/ctc_small_base425.pt / epochs: 4 / no_extra: true
+python -m KWS.train
+python -m KWS.task.alarm_kws.engine.runner_eval_cdc
 
 # 实验 C：论文的 Transducer 模型（CTC+RNN-T），见 14.6
-python -m KWS.train --arch small_rnnt_frozen --rnnt-weight 0.3 --freeze-encoder --init run\ctc_small_base425.pt --no-extra --limit-utts 40000 --epochs 2 --lr 1e-3
-python -m KWS.task.alarm_kws.engine.eval_rnnt --ckpt run\ctc_small_rnnt_frozen.pt --neg-limit 20000 --pos-limit 360 --targets 1,24,240
+#         train.yaml 设 arch: small_rnnt_frozen / rnnt_weight: 0.3 / freeze_encoder: true /
+#         init: run/ctc_small_base425.pt / limit_utts: 40000 / epochs: 2 / lr: 1e-3
+python -m KWS.train
+python -m KWS.task.alarm_kws.engine.runner_eval_mfs
 ```
 
 产物：`run\decoder_cmp_ctc_small_base425.json`、`run\cdc_cmp_ctc_small_cdc.json`、`run\ctc_small_cdc.pt`。
@@ -1071,9 +1076,9 @@ CTC 编码器 + 预测网络（predictor）+ 联合网络（joint），解码时
 | 编码器 | 复用 `CTCNet` 的 conv+GRU，joint 用 GRU 输出（fc 之前） | `KWS/net/ctc/model.py` |
 | 预测网络 | `Embedding(155,64) + GRU(64)`，输入 `[blank, u1..uU]`（U+1 帧） | `KWS/net/ctc/rnnt.py` |
 | 联合网络 | `tanh(W_enc·enc + W_pred·pred) → Linear(128,155)`，输出 `[T, U+1, V]` | 同上 |
-| Transducer 损失 | `torchaudio.functional.rnnt_loss(blank=0, fused_log_softmax=True)` | `runner_ctc.py --rnnt-weight` |
+| Transducer 损失 | `torchaudio.functional.rnnt_loss(blank=0, fused_log_softmax=True)` | `runner_train_ctc.py` 的 `rnnt_weight` |
 | Transducer 解码 | `RNNTStreamingSearch` 的 numba 批量复现 | `KWS/task/alarm_kws/search/trans_search.py` |
-| 融合 | `equ-dom`：两流逐帧分数等权平均，融合后再取最大值 | `KWS/task/alarm_kws/engine/eval_rnnt.py` |
+| 融合 | `equ-dom`：两流逐帧分数等权平均，融合后再取最大值 | `KWS/task/alarm_kws/engine/runner_eval_mfs.py` |
 
 解码器正确性校验：同一份随机后验上，numba 版与仓库原 torch 实现逐帧最大绝对误差 **2.98e-08**
 （float32 精度极限），可认为等价复现。
@@ -1131,7 +1136,7 @@ CTC 编码器 + 预测网络（predictor）+ 联合网络（joint），解码时
 
 原仓库只有解码、且是逐帧 Python 循环（B=1、单关键词），既不便复用也不便对比。
 现已按本仓库风格整包移植到 [search/kwstream/](../KWS/task/alarm_kws/search/kwstream/)，
-训练侧由 14.6 的 `RNNTHead` + `runner_ctc` 的损失开关补齐，形成"能训练 → 能解码"的闭环。
+训练侧由 14.6 的 `RNNTHead` + `runner_train_ctc` 的损失开关补齐，形成"能训练 → 能解码"的闭环。
 
 | 文件 | 内容 | 对应原文件 |
 |---|---|---|
@@ -1154,11 +1159,11 @@ CTC 编码器 + 预测网络（predictor）+ 联合网络（joint），解码时
 
 另外 TDT 需要的逐帧跳帧数 `t2skip`（由 TDT 贪心搜索给出）原仓库未提供，接口保留但本项目未训练 TDT。
 
-对齐校验（[check_kwstream.py](../KWS/task/alarm_kws/engine/check_kwstream.py)）在真实样本上逐帧比对
-移植版与 numba 批量版：
+对齐校验（[runner_check_kwstream.py](../KWS/task/alarm_kws/engine/runner_check_kwstream.py)）在真实样本上逐帧比对
+移植版与 numba 批量版（参数见 `config\check_kwstream.yaml`：ckpt / limit）：
 
 ```powershell
-python -m KWS.task.alarm_kws.engine.check_kwstream --ckpt run\ctc_small_rnnt_frozen.pt --limit 4
+python -m KWS.task.alarm_kws.engine.runner_check_kwstream
 # [救命] frames=62 states=5
 #   ctc   max|diff|=5.883e-08  OK
 #   rnnt  max|diff|=6.067e-08  OK
@@ -1168,12 +1173,13 @@ python -m KWS.task.alarm_kws.engine.check_kwstream --ckpt run\ctc_small_rnnt_fro
 CDC 分支用 `run\ctc_small_cdc.pt`（或冒烟 ckpt）验证：`ctc max|diff|=6.5e-08`，
 `cdc` 无 numba 参照，只确认能逐帧输出（峰值 1.11 / 均值 0.73）。
 
-训练侧验证（2000 条、1 epoch，仅确认流程通；`--ckpt-out` 避免覆盖已有结果）：
+训练侧验证（2000 条、1 epoch，仅确认流程通；`ckpt_out` 避免覆盖已有结果；
+在 `config\train.yaml` 里改 `arch / aux_weight / rnnt_weight / init / limit_utts / epochs / ckpt_out` 即可）：
 
 ```powershell
-python -m KWS.train --arch small_cdc --aux-weight 0.3 --init run\ctc_small_base425.pt --limit-utts 2000 --epochs 1 --no-extra --ckpt-out run\smoke_cdc.pt
-python -m KWS.train --arch small_rnnt --rnnt-weight 0.3 --init run\ctc_small_base425.pt --limit-utts 2000 --epochs 1 --no-extra --ckpt-out run\smoke_rnnt.pt
-# [epoch] 0 dev_loss=0.5288 用时 0.6 分钟 / [epoch] 0 dev_loss=0.6813 用时 0.8 分钟
+python -m KWS.train
+# [epoch] 0 dev_loss=0.5288 用时 0.6 分钟（small_cdc + aux_weight 0.3）
+# [epoch] 0 dev_loss=0.6813 用时 0.8 分钟（small_rnnt + rnnt_weight 0.3）
 ```
 
 注意：`kwstream/` 里的实现保留逐帧 Python 循环（便于对齐），只适合小样本冒烟；

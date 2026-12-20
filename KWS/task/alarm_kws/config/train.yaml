@@ -1,0 +1,14 @@
+# 训练参数（对应原 runner_ctc.py 的 argparse 选项，默认值沿用原代码）
+arch: small            # 模型架构：small / small_cdc / small_rnnt / small_rnnt_frozen / mid / big / large
+epochs: 20             # 训练轮数（默认取 config.TRAIN["epochs"]）
+lr: ""                 # 覆盖 config.TRAIN["lr"]；留空则回落到 TRAIN["lr"]
+clip: ""               # 覆盖 config.TRAIN["grad_clip"]；留空则用默认值
+init: ""               # 热启动 ckpt 路径（允许结构差异），留空表示不热启动
+resume: false          # 从 ckpt_out 指向的 best ckpt 续训
+limit_utts: 0          # 仅用前 N 条样本做冒烟测试，0 表示全量
+no_amp: false          # true 关闭混合精度（fp32 训练）
+aux_weight: 0.0        # 辅助 CTC 头损失权重（需 arch: small_cdc）
+rnnt_weight: 0.0       # Transducer(RNN-T) 损失权重（需 arch: small_rnnt）
+freeze_encoder: false  # 冻结 CTC 主干，只训 Transducer 分支
+ckpt_out: ""           # 另存 ckpt 路径，留空则用 config.CKPT_BY_ARCH[arch]
+no_extra: false        # true 表示不并入 extra_pos 补充正样本（对照实验用）

@@ -1,0 +1,9 @@
+# 供 engine/runner_eval_cdc.py（RunnerEvalCdc）使用：辅助头(ICTC) + 最终层(CTC) 双流打分与 CDC 融合。
+# 路径类键相对仓库根（kws/），用正斜杠。
+ckpt: run/ctc_small_cdc.pt       # 需含 aux_fc 的 ckpt（arch: small_cdc）
+neg_limit: 20000                 # 负样本条数（20000 条约 9.1 小时；0 表示全量）
+pos_limit: 360                   # 正样本条数（18 词 × 20 条；0 表示全量）
+targets: [1, 5, 10]              # 整机 FA24 目标(次/24h)
+seed: 2026
+l_his: 0                         # CDC 一致性滑窗的历史帧数
+l_fut: 30                        # CDC 一致性滑窗的未来帧数

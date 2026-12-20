@@ -1,0 +1,3 @@
+# kwstream 移植校验参数（对应原 check_kwstream.py 的 argparse 选项，默认值沿用原代码）
+ckpt: run/ctc_small_rnnt_frozen.pt  # 待校验的声学模型 ckpt（相对 kws/ 目录）
+limit: 4                            # 用几条正样本做校验

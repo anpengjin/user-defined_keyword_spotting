@@ -40,8 +40,8 @@
 冻结 CTC 主干只训 Transducer 分支后，RNN-T 流单独 0.939、两流等权融合 **1.000**
 （9.1h 负样本、同口径 0 FA），且两流的失败词互补；联合训练版本因 CTC 头漂移而变差（0.887）。
 它的解码器已整包移植到 `search/kwstream/`（修掉 4 处原始 bug），训练侧靠
-`runner_ctc` 的 `--aux-weight`（CDC）/ `--rnnt-weight`（RNN-T）补齐；
-`engine/check_kwstream.py` 在真实样本上逐帧对齐移植版与 numba 版（max|diff| ≈ 6e-08）。
+`runner_train_ctc` 的 `--aux-weight`（CDC）/ `--rnnt-weight`（RNN-T）补齐；
+`engine/runner_check_kwstream.py` 在真实样本上逐帧对齐移植版与 numba 版（max|diff| ≈ 6e-08）。
 
 ## 目录结构
 
@@ -55,11 +55,12 @@ KWS/                              主包，命令统一 python -m KWS.xxx
   net/ctc/model.py                CTCNet（含 CDC 辅助头 / Transducer 分支）/ StreamingCTC
   net/ctc/rnnt.py                 RNNTHead（预测网络 + 联合网络）
   task/alarm_kws/
-    config.py                     路径与超参
+    config/                       __init__.py（路径与超参）+ *.yaml（各 runner 的运行参数）
     label.py                      声韵母单元表
     dataset/                      download / corpus / synth_* / fetch_web / mine_* / features / data / augment
     search/                       decode_keyword / kws_stream_search / trans_search / kwstream / stage2
-    engine/                       runner_ctc / eval_far / eval_kws_cmp / eval_cdc / eval_rnnt / check_kwstream
+    engine/                       runner_train_ctc / runner_eval_far / runner_eval_decoder /
+                                  runner_eval_cdc / runner_eval_mfs / runner_check_kwstream
 docs/kws_tutorial.md              完整教程
 docs/tts_usage.md                 Qwen3-TTS 获取与使用
 run/                              训练日志、checkpoint、导出产物
@@ -77,8 +78,8 @@ TTS 权重（Qwen3-TTS 0.6B / 1.7B）及合成用法见 [docs/tts_usage.md](docs
 cd <repo>
 $env:PYTHONPATH='<repo>'
 python -m KWS.task.alarm_kws.dataset.features --split all --noise
-python -m KWS.train --arch small --epochs 20
-python -m KWS.task.alarm_kws.engine.eval_far --ckpt run\ctc_small_base425.pt --neg-limit 20000 --pos-limit 360 --targets 5
+python -m KWS.train                                  # 参数见 task/alarm_kws/config/train.yaml
+python -m KWS.task.alarm_kws.engine.runner_eval_far  # 参数见 config/eval_far.yaml
 python -m KWS.export --ckpt run\ctc_small_base425.pt --outdir run\export_best
 python -m KWS.infer --wav test.wav --keyword all --chunk 2.0 --threshold -0.30
 ```
