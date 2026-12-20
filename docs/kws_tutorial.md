@@ -672,15 +672,14 @@ cd d:\learning\audio_sed_detection\train\kws
 ### 9.7 训练
 
 ```powershell
-# 训练参数全部在 KWS\task\alarm_kws\config\kws_ctc_baseline.yaml 的 train 段
-# small 基线：arch: small / epochs: 20
-& python -m KWS.train
+# 统一入口：--task 任务包 / --config YAML / --engine 引擎模块 / --mode train|infer|run
+# 训练参数在 kws_ctc_baseline.yaml 的 train 段
 
-# 中等模型：把 kws_ctc_baseline.yaml 的 train 段改成 arch: mid / epochs: 20 后再跑
-& python -m KWS.train
+# small 基线（arch: small / epochs: 20）
+& python -m KWS.train --task=alarm_kws --config=kws_ctc_baseline.yaml --engine=engine.runner_ctc_baseline --mode=train
 
-# 续训：kws_ctc_baseline.yaml 的 train 段设 resume: true
-& python -m KWS.train
+# 中等模型：把 train 段改成 arch: mid / epochs: 20 后再跑同一条命令
+# 续训：train 段设 resume: true
 ```
 
 日志实时写入 `run\train_<arch>.log` 更方便排查（建议启动时重定向）。
@@ -688,9 +687,9 @@ cd d:\learning\audio_sed_detection\train\kws
 ### 9.8 评估
 
 ```powershell
-# 参数在 KWS\task\alarm_kws\config\kws_ctc_baseline.yaml 的 infer 段
+# 参数在 kws_ctc_baseline.yaml 的 infer 段
 # （ckpt / neg_limit / pos_limit / targets / seed / decoders: [filler, fsd]）
-& python -m KWS.task.alarm_kws.engine.runner_ctc_baseline infer
+& python -m KWS.train --task=alarm_kws --config=kws_ctc_baseline.yaml --engine=engine.runner_ctc_baseline --mode=infer
 
 # 换量程/换 ckpt：复制一份 YAML 改完再指定（示例用 eval_far_quick.yaml）
 & python -c "from KWS.task.alarm_kws.config import load_config; from KWS.task.alarm_kws.engine import RunnerEvalFar; RunnerEvalFar(load_config('eval_far_quick')).run()"
@@ -1043,21 +1042,21 @@ dev CTC：0.4254（基线）→ **0.4718**（ep0）→ 0.4792（ep1，未改善�
 
 ```powershell
 $env:PYTHONPATH='d:\learning\audio_sed_detection\train\kws'
-# 一个模型一个文件、一个 YAML：train 段与 infer 段写在同一个 YAML 里
+# 统一入口：--task / --config / --engine / --mode；一个模型一个 YAML，train 段与 infer 段同文件
 
-# 实验 A：CTC 基线，同模型换解码器（config\kws_ctc_baseline.yaml 的 infer.decoders: [filler, fsd]）
-python -m KWS.task.alarm_kws.engine.runner_ctc_baseline infer
+# 实验 A：CTC 基线，同模型换解码器（kws_ctc_baseline.yaml 的 infer.decoders: [filler, fsd]）
+python -m KWS.train --task=alarm_kws --config=kws_ctc_baseline.yaml --engine=engine.runner_ctc_baseline --mode=infer
 
-# 实验 B：CDC（config\kws_ctc_cdc.yaml 的 train 段：
+# 实验 B：CDC（kws_ctc_cdc.yaml 的 train 段：
 #         arch: small_cdc / aux_weight: 0.3 / init: run/ctc_small_base425.pt / epochs: 4 / no_extra: true）
-python -m KWS.task.alarm_kws.engine.runner_ctc_cdc train
-python -m KWS.task.alarm_kws.engine.runner_ctc_cdc infer
+python -m KWS.train --task=alarm_kws --config=kws_ctc_cdc.yaml --engine=engine.runner_ctc_cdc --mode=train
+python -m KWS.train --task=alarm_kws --config=kws_ctc_cdc.yaml --engine=engine.runner_ctc_cdc --mode=infer
 
-# 实验 C：论文的 Transducer 模型（CTC+RNN-T），见 14.6（config\kws_rnnt_mfs.yaml 的 train 段：
+# 实验 C：论文的 Transducer 模型（CTC+RNN-T），见 14.6（kws_rnnt_mfs.yaml 的 train 段：
 #         arch: small_rnnt_frozen / rnnt_weight: 0.3 / freeze_encoder: true /
 #         init: run/ctc_small_base425.pt / limit_utts: 40000 / epochs: 2 / lr: 1e-3）
-python -m KWS.task.alarm_kws.engine.runner_rnnt_mfs train
-python -m KWS.task.alarm_kws.engine.runner_rnnt_mfs infer
+python -m KWS.train --task=alarm_kws --config=kws_rnnt_mfs.yaml --engine=engine.runner_rnnt_mfs --mode=train
+python -m KWS.train --task=alarm_kws --config=kws_rnnt_mfs.yaml --engine=engine.runner_rnnt_mfs --mode=infer
 ```
 
 产物：`run\ctc_small_base425_infer.json`（两解码器召回）、`run\cdc_cmp_ctc_small_cdc.json`、
@@ -1163,7 +1162,7 @@ CTC 编码器 + 预测网络（predictor）+ 联合网络（joint），解码时
 移植版与 numba 批量版（参数见 `config\kws_kwstream_check.yaml`：ckpt / limit）：
 
 ```powershell
-python -m KWS.task.alarm_kws.engine.runner_check_kwstream
+python -m KWS.train --task=alarm_kws --config=kws_kwstream_check.yaml --engine=engine.runner_check_kwstream --mode=run
 # [救命] frames=62 states=5
 #   ctc   max|diff|=5.883e-08  OK
 #   rnnt  max|diff|=6.067e-08  OK
@@ -1177,7 +1176,7 @@ CDC 分支用 `run\ctc_small_cdc.pt`（或冒烟 ckpt）验证：`ctc max|diff|=
 在 `config\kws_ctc_baseline.yaml` 的 train 段改 `arch / aux_weight / rnnt_weight / init / limit_utts / epochs / ckpt_out` 即可）：
 
 ```powershell
-python -m KWS.train
+python -m KWS.train --task=alarm_kws --config=kws_ctc_baseline.yaml --engine=engine.runner_ctc_baseline --mode=train
 # [epoch] 0 dev_loss=0.5288 用时 0.6 分钟（small_cdc + aux_weight 0.3）
 # [epoch] 0 dev_loss=0.6813 用时 0.8 分钟（small_rnnt + rnnt_weight 0.3）
 ```

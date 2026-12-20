@@ -141,6 +141,9 @@ class RunnerCheckKwstream:
         raise SystemExit(0 if passed else 1)
 
 
+RUNNER = RunnerCheckKwstream  # 供 KWS/train.py 统一入口按 --engine 分发
+
+
 def main():
     RunnerCheckKwstream(load_config("kws_kwstream_check")).run()
 

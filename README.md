@@ -77,8 +77,9 @@ TTS 权重（Qwen3-TTS 0.6B / 1.7B）及合成用法见 [docs/tts_usage.md](docs
 cd <repo>
 $env:PYTHONPATH='<repo>'
 python -m KWS.task.alarm_kws.dataset.features --split all --noise
-python -m KWS.train                                                  # config/kws_ctc_baseline.yaml 的 train 段
-python -m KWS.task.alarm_kws.engine.runner_ctc_baseline infer         # 同一 YAML 的 infer 段
+# 训练 / 推理都走统一入口，参数在 config/kws_*.yaml（train 段 / infer 段）
+python -m KWS.train --task=alarm_kws --config=kws_ctc_baseline.yaml --engine=engine.runner_ctc_baseline --mode=train
+python -m KWS.train --task=alarm_kws --config=kws_ctc_baseline.yaml --engine=engine.runner_ctc_baseline --mode=infer
 python -m KWS.export --ckpt run\ctc_small_base425.pt --outdir run\export_best
 python -m KWS.infer --wav test.wav --keyword all --chunk 2.0 --threshold -0.30
 ```

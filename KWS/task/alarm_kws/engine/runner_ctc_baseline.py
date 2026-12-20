@@ -712,6 +712,9 @@ class RunnerCtcBaseline:
         print("[out] %s" % out, flush=True)
 
 
+RUNNER = RunnerCtcBaseline  # 供 KWS/train.py 统一入口按 --engine 分发
+
+
 def main():
     if len(sys.argv) < 2 or sys.argv[1] not in ("train", "infer"):
         print("用法: python -m KWS.task.alarm_kws.engine.runner_ctc_baseline {train|infer}")

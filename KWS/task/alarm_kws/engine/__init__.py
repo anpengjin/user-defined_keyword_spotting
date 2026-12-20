@@ -8,10 +8,10 @@ KWS/task/alarm_kws/config/*.yaml（同一模型的训练段与推理段写在同
     runner_rnnt_mfs.py       RunnerRnntMfs       config/kws_rnnt_mfs.yaml
     runner_check_kwstream.py RunnerCheckKwstream config/kws_kwstream_check.yaml
 
-统一用法（train / infer 两个子命令）：
-    python -m KWS.task.alarm_kws.engine.<runner_xxx> train
-    python -m KWS.task.alarm_kws.engine.<runner_xxx> infer
-或
+统一用法（通过 KWS/train.py 分发，train / infer / run 三种模式）：
+    python -m KWS.train --task=alarm_kws --config=kws_ctc_baseline.yaml \
+        --engine=engine.runner_ctc_baseline --mode=train
+或直接用类：
     python -c "from KWS.task.alarm_kws.config import load_config; \
 from KWS.task.alarm_kws.engine import RunnerCtcBaseline; \
 RunnerCtcBaseline(load_config('kws_ctc_baseline')).train()"
