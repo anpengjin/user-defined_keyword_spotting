@@ -39,6 +39,9 @@
 论文里的 **Transducer 模型（CTC + RNN-T 联合，MFS 融合）** 也已复现（教程 14.6）：
 冻结 CTC 主干只训 Transducer 分支后，RNN-T 流单独 0.939、两流等权融合 **1.000**
 （9.1h 负样本、同口径 0 FA），且两流的失败词互补；联合训练版本因 CTC 头漂移而变差（0.887）。
+它的解码器已整包移植到 `search/kwstream/`（修掉 4 处原始 bug），训练侧靠
+`runner_ctc` 的 `--aux-weight`（CDC）/ `--rnnt-weight`（RNN-T）补齐；
+`engine/check_kwstream.py` 在真实样本上逐帧对齐移植版与 numba 版（max|diff| ≈ 6e-08）。
 
 ## 目录结构
 
@@ -55,8 +58,8 @@ KWS/                              主包，命令统一 python -m KWS.xxx
     config.py                     路径与超参
     label.py                      声韵母单元表
     dataset/                      download / corpus / synth_* / fetch_web / mine_* / features / data / augment
-    search/                       decode_keyword / kws_stream_search / trans_search / stage2
-    engine/                       runner_ctc / eval_far / eval_kws_cmp / eval_cdc / eval_rnnt
+    search/                       decode_keyword / kws_stream_search / trans_search / kwstream / stage2
+    engine/                       runner_ctc / eval_far / eval_kws_cmp / eval_cdc / eval_rnnt / check_kwstream
 docs/kws_tutorial.md              完整教程
 docs/tts_usage.md                 Qwen3-TTS 获取与使用
 run/                              训练日志、checkpoint、导出产物

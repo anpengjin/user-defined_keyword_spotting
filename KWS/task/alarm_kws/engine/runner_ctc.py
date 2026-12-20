@@ -245,7 +245,7 @@ def _apply_train(args):
     random.seed(TRAIN["seed"])
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     TRAIN.update(ARCH_TRAIN[args.arch])
-    ckpt_path = CKPT_BY_ARCH[args.arch]
+    ckpt_path = args.ckpt_out or CKPT_BY_ARCH[args.arch]
 
     vocab, cmvn, noise_bank = _apply_assets()
     train_loader = _apply_loader("train", cmvn, noise_bank, train=True,
@@ -340,6 +340,7 @@ def main():
                         help="Transducer(RNN-T) 损失权重(MFS 对照实验，需 arch=small_rnnt)")
     parser.add_argument("--freeze-encoder", action="store_true",
                         help="冻结 CTC 主干，只训 Transducer 分支")
+    parser.add_argument("--ckpt-out", default="", help="另存 ckpt 路径(避免覆盖已有结果)")
     parser.add_argument("--no-extra", action="store_true",
                         help="不并入 extra_pos 补充正样本(对照实验用)")
     args = parser.parse_args()

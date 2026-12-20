@@ -103,7 +103,9 @@ kws/
 │   ├── infer.py                          # 流式推理演示
 │   ├── export.py                         # ONNX + int8 导出
 │   ├── net/
-│   │   └── ctc/model.py                  # CTCNet（含 CDC 辅助头）/ StreamingCTC
+│   │   └── ctc/
+│   │       ├── model.py                  # CTCNet（含 CDC 辅助头 / Transducer 分支）/ StreamingCTC
+│   │       └── rnnt.py                   # RNNTHead（预测网络 + 联合网络）
 │   ├── task/
 │   │   └── alarm_kws/
 │   │       ├── config.py                 # 路径、AUDIO/MODEL/TRAIN/AUGMENT/KEYWORDS
@@ -122,13 +124,17 @@ kws/
 │   │       │   └── features.py           # 离线 f16 特征包
 │   │       ├── search/
 │   │       │   ├── decode_keyword.py     # 关键词-填充 Viterbi（本项目解码）
-│   │       │   ├── kws_stream_search.py  # KWStreamingSearch CTC-FSD 批量复现
+│   │       │   ├── kws_stream_search.py  # KWStreamingSearch CTC-FSD 批量复现（numba）
+│   │       │   ├── trans_search.py       # RNNTStreamingSearch 批量复现（numba）
+│   │       │   ├── kwstream/             # KWStreamingSearch 解码器移植版（对齐校验用）
 │   │       │   └── stage2.py             # 二阶段窗口校验
 │   │       └── engine/
-│   │           ├── runner_ctc.py         # 训练/验证/保存主循环
+│   │           ├── runner_ctc.py         # 训练/验证/保存主循环（--aux-weight / --rnnt-weight）
 │   │           ├── eval_far.py           # 召回 + 整机 FA/24h
 │   │           ├── eval_kws_cmp.py       # 解码器对比
-│   │           └── eval_cdc.py           # CDC 融合评估
+│   │           ├── eval_cdc.py           # CDC 融合评估
+│   │           ├── eval_rnnt.py          # CTC / RNN-T / MFS 三路对比
+│   │           └── check_kwstream.py     # 移植版解码器 vs numba 版逐帧对齐校验
 ├── docs/                                 # 教程与 TTS 用法
 ├── run/                                  # ckpt / ONNX / 日志
 ├── data/                                 # 数据集、特征包（不入库）
@@ -938,7 +944,7 @@ SJTU X-LANCE 三篇 KWS 论文的官方解码实现仓库。本节记录把它�
 | CDC 跨层一致性融合（cdc_streaming_search.py） | ✅ 解码侧融合，需模型有中间层 logits |
 | MFA 多头帧异步 / MFS 帧同步 | ✅ 解码，需多头模型 |
 | Transducer / TDT 搜索 | ✅ 解码，需 Transducer 模型 |
-| **训练代码、预训练权重、数据** | ❌ 都没有 |
+| **训练代码、预训练权重、数据** | ❌ 原仓库都没有（本仓库已补齐，见 14.6 / 14.7） |
 | 推理依赖 | 仅 torch/numpy，无额外框架 |
 
 所以"训一下"只能有两种正确解读：用它的**解码算法**配我们已训练的模型（实验 A），
@@ -1120,6 +1126,58 @@ CTC 编码器 + 预测网络（predictor）+ 联合网络（joint），解码时
   本机 18 词共用一路报警，问题不大；若要逐词区分（比如不同词触发不同动作）不能直接沿用。
 - **数据规模**：只有 45 小时子集、2 个 epoch、87.7K 的 Transducer 分支，论文是上千小时。
   继续加数据/加 epoch 大概率还能涨，但本机 4GB 显存 + 单 epoch 3 小时（全量）是硬约束。
+
+### 14.7 解码器移植入库（`search/kwstream/`）
+
+原仓库只有解码、且是逐帧 Python 循环（B=1、单关键词），既不便复用也不便对比。
+现已按本仓库风格整包移植到 [search/kwstream/](../KWS/task/alarm_kws/search/kwstream/)，
+训练侧由 14.6 的 `RNNTHead` + `runner_ctc` 的损失开关补齐，形成"能训练 → 能解码"的闭环。
+
+| 文件 | 内容 | 对应原文件 |
+|---|---|---|
+| `base.py` | `KWSBaseSearch`：+bonus → 超时置零 → 步数归一 → exp | `base_search.py` |
+| `ctc.py` | `CTCFsdStreamingSearch` / `CTCPsdStreamingSearch`（含 PSD） | `CTC/ctc_streaming_search.py` |
+| `transducer.py` | `RNNTStreamingSearch` / `TDTStreamingSearch` | `Transducer/trans_streaming_search.py` |
+| `fusion.py` | `FusionStrategy`：trans-dom / ctc-dom / equ-dom / cdc-* | `fusion_strategy.py` |
+| `cdc.py` | `CDCStreamingSearch`：ICTC + CTC 两层一致性 | `CTC/cdc_streaming_search.py` |
+| `mfa.py` | `MFSStreamingSearch`（CTC+RNN-T）/ `MFAStreamingSearch`（CTC+TDT） | `MFA/*.py` |
+
+移植时修掉的 4 处原始 bug（都已写进对应文件注释）：
+
+1. `postprocessing` 用了未定义的 `self.device`，且把分数包成 `torch.Tensor`，
+   下游融合再用 `!= PH` 比较张量会直接抛异常 → 统一返回 Python float。
+2. `CTCFsdStreamingSearch` 对 `CTCPsdStreamingSearch` 的输出又做了一次 `postprocessing`
+   （重复归一化）：首帧只有 1 步可达时分数被放大到 `exp(3.5)≈33`，而正常帧只有 1.2 左右。
+   本移植只归一一次，与本项目 numba 版一致。
+3. `cdc_vanilla` / `cdc_zero` 的 `return` 写在 for 循环体内，实际只输出第 0 帧 → 改为完整序列。
+4. `MFAStreamingSearch` 构造 TDT 搜索时漏传 `durations`、且没调用 `super().__init__` → 补齐。
+
+另外 TDT 需要的逐帧跳帧数 `t2skip`（由 TDT 贪心搜索给出）原仓库未提供，接口保留但本项目未训练 TDT。
+
+对齐校验（[check_kwstream.py](../KWS/task/alarm_kws/engine/check_kwstream.py)）在真实样本上逐帧比对
+移植版与 numba 批量版：
+
+```powershell
+python -m KWS.task.alarm_kws.engine.check_kwstream --ckpt run\ctc_small_rnnt_frozen.pt --limit 4
+# [救命] frames=62 states=5
+#   ctc   max|diff|=5.883e-08  OK
+#   rnnt  max|diff|=6.067e-08  OK
+#   mfs   max|diff|=5.840e-08  OK
+```
+
+CDC 分支用 `run\ctc_small_cdc.pt`（或冒烟 ckpt）验证：`ctc max|diff|=6.5e-08`，
+`cdc` 无 numba 参照，只确认能逐帧输出（峰值 1.11 / 均值 0.73）。
+
+训练侧验证（2000 条、1 epoch，仅确认流程通；`--ckpt-out` 避免覆盖已有结果）：
+
+```powershell
+python -m KWS.train --arch small_cdc --aux-weight 0.3 --init run\ctc_small_base425.pt --limit-utts 2000 --epochs 1 --no-extra --ckpt-out run\smoke_cdc.pt
+python -m KWS.train --arch small_rnnt --rnnt-weight 0.3 --init run\ctc_small_base425.pt --limit-utts 2000 --epochs 1 --no-extra --ckpt-out run\smoke_rnnt.pt
+# [epoch] 0 dev_loss=0.5288 用时 0.6 分钟 / [epoch] 0 dev_loss=0.6813 用时 0.8 分钟
+```
+
+注意：`kwstream/` 里的实现保留逐帧 Python 循环（便于对齐），只适合小样本冒烟；
+全量 9.1 小时评测请用 numba 版 `kws_stream_search.py` / `trans_search.py`（单次评测约 12 分钟）。
 
 
 ---
