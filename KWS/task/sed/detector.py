@@ -22,6 +22,21 @@
     https://zhuanli.tianyancha.com/21d3090d156d4a4362e82c839fc8b6a3
     US4837558《Glass break detector》—— 4~8 kHz 响应峰 + 固定时间窗内的峰值计数；
     https://patents.justia.com/patent/4837558
+    参考: US5450061 Glass break detection using temporal sequence of selected frequency
+    characteristics — https://patentimages.storage.googleapis.com/pdfs/US5450061.pdf
+    参考: US5742232 Glass breaking detection device — https://patentimages.storage.googleapis.com/pdfs/US5742232.pdf
+    参考: EP3665484B1 Acceleration-based window glass break detection —
+    https://data.epo.org/publication-server/rest/v1.0/publication-dates/20221005/patents/EP3665484NWB1/document.pdf
+    参考: CN205209626U 基于特征音频识别的传感器 — https://www.xjishu.com/zhuanli/52/CN205209626.html
+    参考: CN202111303058 一种基于频谱分析的车窗远程防盗报警系统及方法 —
+    https://www.xjishu.com/zhuanli/29/202111303058.html
+    参考: On application of Wavelet Packets Decomposition to glass breaks acoustic signal
+    features extraction — https://www.imeko.info/publications/tc4-2008/IMEKO-TC4-2008-085.pdf
+    参考: Reliable detection of audio events in highly noisy environments —
+    https://www.cs.rug.nl/~nick/wp-content/uploads/2016/10/PRL-audio-bag-of-words.pdf
+    参考: Sound Event Detection: A Tutorial — https://arxiv.org/abs/2107.05463
+    参考: ESC: Dataset for Environmental Sound Classification —
+    http://karol.piczak.com/papers/Piczak2015-ESC-Dataset.pdf
     dmunkvold/Glass-Break-Detection（开源实现调研，指向 MIVIA 玻璃破碎数据集）;
     https://github.com/dmunkvold/Glass-Break-Detection
     van598/glass-breaking-detection（开源实现：预加重 + mel 谱特征提取）;

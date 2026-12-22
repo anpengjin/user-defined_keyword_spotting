@@ -6,6 +6,14 @@
 完整方案（数据、模型、训练、解码、评估、部署、踩坑）见
 [docs/kws_tutorial.md](docs/kws_tutorial.md)。
 
+## 文档
+
+| 文档 | 内容 |
+|---|---|
+| [docs/kws_tutorial.md](docs/kws_tutorial.md) | 关键词唤醒全流程（数据 / 训练 / 解码 / 评估 / 部署） |
+| [docs/tts_usage.md](docs/tts_usage.md) | Qwen3-TTS 权重获取与合成用法 |
+| [docs/sed_glass_tutorial.md](docs/sed_glass_tutorial.md) | 玻璃破碎声检测（传统方法） |
+
 ## 方案要点
 
 - **标签**：154 个声韵母单元（21 声母 + 韵母×5 声调 + blank），由 pypinyin 自动生成
@@ -72,6 +80,9 @@ run/                              训练日志、checkpoint、导出产物
 ```
 
 `data/` 与 `models/` 因体积过大不入库；按教程第 9 节命令可完整复现。
+
+玻璃破碎声检测（sed）的判据、阈值、自检与调参轨迹见
+[docs/sed_glass_tutorial.md](docs/sed_glass_tutorial.md)。
 
 TTS 权重（Qwen3-TTS 0.6B / 1.7B）及合成用法见 [docs/tts_usage.md](docs/tts_usage.md)：
 两套权重合计约 5.6GB，超过 GitHub 单文件 100MB / Release 2GB / LFS 免费 1GB 的限制，
