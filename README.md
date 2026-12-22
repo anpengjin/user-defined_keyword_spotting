@@ -60,6 +60,12 @@ KWS/                              主包，命令统一 python -m KWS.xxx
     dataset/                      download / corpus / synth_* / fetch_web / mine_* / features / data / augment
     search/                       decode_keyword / kws_stream_search / trans_search / kwstream / stage2
     engine/                       runner_ctc_baseline / runner_ctc_cdc / runner_rnnt_mfs / runner_check_kwstream
+  task/sed/                       玻璃破碎声检测（传统信号处理 + 规则判决，不含任何模型）
+    config/                       __init__.py（路径与 YAML 读取）+ kws_glass_detect.yaml（阈值/权重/窗口）
+    feature.py                    帧化与逐帧声学特征（分带能量 / 平坦度 / 谱通量 / 质心 / ZCR）
+    detector.py                   规则打分 + 因果状态机判决（候选起点 / 窗口证据 / 否决 / 不应期）
+    synth.py                      合成玻璃破碎正样本与 6 类负样本（固定种子，可复现）
+    engine/runner_glass_detect.py RunnerGlassDetect（合成自检 / 单文件 / 目录批量检测）
 docs/kws_tutorial.md              完整教程
 docs/tts_usage.md                 Qwen3-TTS 获取与使用
 run/                              训练日志、checkpoint、导出产物
@@ -80,6 +86,8 @@ python -m KWS.task.alarm_kws.dataset.features --split all --noise
 # 训练 / 推理都走统一入口，参数在 config/kws_*.yaml（train 段 / infer 段）
 python -m KWS.train --task=alarm_kws --config=kws_ctc_baseline.yaml --engine=engine.runner_ctc_baseline --mode=train
 python -m KWS.train --task=alarm_kws --config=kws_ctc_baseline.yaml --engine=engine.runner_ctc_baseline --mode=infer
+# 玻璃破碎声检测（sed）：传统信号处理，无模型；eval.wav / eval.wav_dir 留空则跑合成集自检
+python -m KWS.train --task=sed --config=kws_glass_detect.yaml --engine=engine.runner_glass_detect --mode=run
 python -m KWS.export --ckpt run\ctc_small_base425.pt --outdir run\export_best
 python -m KWS.infer --wav test.wav --keyword all --chunk 2.0 --threshold -0.30
 ```
