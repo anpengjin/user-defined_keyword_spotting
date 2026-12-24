@@ -273,6 +273,40 @@ python -m KWS.train --task=sed --config=kws_glass_detect.yaml --engine=engine.ru
 
 各条的详细解读见第 10 节。
 
+**本地副本（`docs/sed_refs/`）**
+
+| 编号 | 本地文件 | 来源 | 说明 |
+|---|---|---|---|
+| P1 | [P01_TI_SLAA351A.pdf](sed_refs/P01_TI_SLAA351A.pdf) | ti.com | 厂商应用笔记，PDF 全文，可公开分发 |
+| P2 | [P02_US4837558.pdf](sed_refs/P02_US4837558.pdf) | patentimages（Google Patents） | 美国专利全文 PDF |
+| P3 | [P03_US5450061.pdf](sed_refs/P03_US5450061.pdf) | patentimages（Google Patents） | 美国专利全文 PDF |
+| P4 | [P04_US5742232.pdf](sed_refs/P04_US5742232.pdf) | patentimages（Google Patents） | 美国专利全文 PDF |
+| P5 | [P05_CN114429769B.pdf](sed_refs/P05_CN114429769B.pdf) | patentimages（Google Patents） | 中国专利全文 PDF |
+| P6 | [P06_CN205209626U.html](sed_refs/P06_CN205209626U.html) | xjishu.com | 说明书全文页面快照 |
+| P7 | [P07_CN202111303058.html](sed_refs/P07_CN202111303058.html) | xjishu.com | 说明书全文页面快照 |
+| P8 | [P08_EP3665484B1.pdf](sed_refs/P08_EP3665484B1.pdf) | data.epo.org | EPO 公开授权文本 PDF |
+| P9 | [P09_CN114245252B.html](sed_refs/P09_CN114245252B.html) | xjishu.com | 说明书全文页面快照 |
+| P10 | [P10_CN115728562A.html](sed_refs/P10_CN115728562A.html) | xjishu.com | 说明书全文页面快照 |
+| P11 | [P11_CN201910330576.html](sed_refs/P11_CN201910330576.html) | xjishu.com | 说明书全文页面快照 |
+| P12 | [P12_CN104978810A.html](sed_refs/P12_CN104978810A.html) | xjishu.com | 说明书全文页面快照 |
+| P13 | [P13_CN201810980607.html](sed_refs/P13_CN201810980607.html) | xjishu.com | 说明书全文页面快照 |
+| P14 | [P14_CN222928502U.html](sed_refs/P14_CN222928502U.html) | 163.com | 授权新闻页面快照（专利全文无公开下载） |
+| P15 | [P15_CN122906806A.html](sed_refs/P15_CN122906806A.html) | xjishu.com | 说明书全文页面快照 |
+| P16 | [P16_CN120954451A.html](sed_refs/P16_CN120954451A.html) | xjishu.com | 说明书全文页面快照 |
+| P17 | [P17_CN120056977B.html](sed_refs/P17_CN120056977B.html) | qcc.com | 专利详情页面快照（PDF 需登录） |
+| A1 | [A1_Bemke2008_IMEKO_WPD.pdf](sed_refs/A1_Bemke2008_IMEKO_WPD.pdf) | imeko.info | 会议论文 PDF（IMEKO TC4 2008） |
+| A2 | [A2_Foggia2015_PRL.pdf](sed_refs/A2_Foggia2015_PRL.pdf) | cs.rug.nl | 作者自存 PDF |
+| A3 | [A3_Foggia2016_TITS.pdf](sed_refs/A3_Foggia2016_TITS.pdf) | pure.rug.nl | 机构库 PDF（research.rug.nl 被反爬拦截，改用同一文件的 pure 镜像） |
+| A4 | [A4_Mesaros2021_SED_Tutorial.pdf](sed_refs/A4_Mesaros2021_SED_Tutorial.pdf) | arxiv.org | arXiv 预印本 PDF |
+| A5 | [A5_Piczak2015_ESC.pdf](sed_refs/A5_Piczak2015_ESC.pdf) | karol.piczak.com | 作者主页 PDF |
+| A6 | [A6_Naing2019_LSTM.pdf](sed_refs/A6_Naing2019_LSTM.pdf) | pdfs.semanticscholar.org | 会议论文 PDF（Semantic Scholar 镜像） |
+
+IEEE / ACM / Elsevier 正式版为付费版权，这里存的是作者或机构公开的版本/页面快照，仅供本地阅读，请勿再分发。
+
+- 未能获取：无（23 条均取得 PDF 全文或页面快照）
+- 仅有页面快照、无 PDF 的 11 条：P6、P7、P9、P10、P11、P12、P13、P15、P16（xjishu 只提供 HTML 全文，无 PDF 直链）、P14（网易新闻报道页，专利全文未公开下载）、P17（企查查详情页，PDF 需登录）
+- 开源实现（3 条）与数据集（3 条）只登记链接，未下载仓库与数据。
+
 ## 10. 文献精读：背景 / 思想 / 原理 / 优缺点
 
 本节按类别分组，逐条给出该文献的问题背景、核心思想、实现原理、优缺点，以及它与本实现（`KWS/task/sed/`）的关系。

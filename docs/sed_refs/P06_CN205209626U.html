@@ -1,0 +1,427 @@
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head id="head1"><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" /><title>
+	基于特征音频识别的传感器的制造方法
+</title><meta property="og:title" content="基于特征音频识别的传感器的制造方法" />
+<meta property="og:site_name" content="X技术" />
+<meta property="og:image" content="https://img.xjishu.com/img/zl/2000/4/21/201521091496.gif" />
+
+<link href="https://www.xjishu.com/css/css-2.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"></head>
+
+
+<body>
+    <div class="app-wrappers">
+        <!-- 遮罩层 (侧边栏) -->
+        <div class="sidebar-overlay" id="overlay"></div>
+
+        <!-- 侧边栏 -->
+        
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <a href="https://www.xjishu.com/"><img src="https://img.xjishu.com/images/logo.png" alt="X技术" class="logo"></a>
+        <span class="close-btn" onclick="toggleSidebar()">×</span>
+    </div>
+    <div class="sidebar-nav">
+        <a href="https://www.xjishu.com/" >
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-house"></i></span> <span class="nav-title">检索首页</span></div>
+            <div class="sub-text">检索浏览自己需要的技术</div>
+        </a>
+        <a href="https://www.xjishu.com/techlist.aspx" >
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-seedling"></i></span> <span class="nav-title">小本创业技术</span></div>
+            <div class="sub-text">指定会员赠送，无惧经济下行，摆摊也能创业</div>
+        </a>
+        <a href="https://www.xjishu.com/PatentClassSort.aspx" >
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-file-lines"></i></span> <span class="nav-title">技术分类</span></div>
+            <div class="sub-text">技术分类浏览</div>
+        </a>
+        
+        <div style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 15px;"></div>
+        
+        <a href="https://www.xjishu.com/huiyuan/BuyCoin.aspx" class="need-login">
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-crown"></i></span> <span class="nav-title">买技术币</span></div>
+            <div class="sub-text" id="coinsNum">当前技术币：0</div>
+            <div class="sub-text">永久有效，无过期时间</div>
+        </a>
+        <a href="https://www.xjishu.com/huiyuan/xmlist.aspx" class="need-login">
+    <div class="nav-main-row"><span class="icon"><i class="fas fa-dollar-sign"></i></span> <span class="nav-title">我有项目找资金</span></div>
+    <div class="sub-text">有技术项目需要融资，免费对接投资人与对口企业</div>
+</a>
+        <a href="https://www.xjishu.com/huiyuan/DownHistory.aspx" class="need-login">
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-download"></i></span> <span class="nav-title">下载记录</span></div>
+            <div class="sub-text">下载过的技术资料</div>
+        </a>
+        <a href="https://www.xjishu.com/huiyuan/ViewingHistory.aspx" class="need-login">
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-clock"></i></span> <span class="nav-title">浏览历史</span></div>
+            <div class="sub-text">浏览过的技术在这里</div>
+        </a>
+        <a href="https://www.xjishu.com/huiyuan/PassModify.aspx" class="need-login">
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-gear"></i></span> <span class="nav-title">密码修改</span></div>
+            <div class="sub-text">修改您的密码</div>
+        </a>
+        <a href="#" onclick="loginout()">
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-eject"></i></span> <span class="nav-title">退出登录</span></div>
+            <div class="sub-text" id="loginoutText">退出当前登录，如您想保持登录请勿退出</div>
+        </a>
+    </div>
+    <div class="sidebar-footer">
+        <div class="title">联系我们</div>
+        <div>工作时间：9:00 - 22:00</div>
+        <div class="links">值班电话：<a href="tel:18102071363">18102071363</a></div>
+        <div class="title" style="margin-top: 15px;">关于我们</div>
+        
+        <div class="links"><a href="https://www.xjishu.com/about_2.html">我们是谁</a></div>
+        <div class="title" style="margin-top: 15px;">友情链接</div>
+        <div class="links"><a href="https://www.xjishu.com/baidulist.aspx">国</a><a href="https://www.most.gov.cn" title="国家科技部" target="_blank">家科技部</a> <a href="https://www.cnipa.gov.cn" target="_blank" title="中国知识产权局">国家知识产权局</a></div>
+        <div style="margin-top: 10px; font-size: 10px; color: #999;">
+            <div class="links"><a href="https://beian.miit.gov.cn/">津ICP备16005673号-3</a> </div>
+            <div>🛡️ 津公网安备 12019202000363号</div>
+            <div class="links"><a href="https://www.xjishu.com/about_10.html">版权与免责声明</a></div>
+            <div style="margin-top: 5px;">©2007-2026 X技术</div>
+        </div>
+    </div>
+</div>
+
+
+        <!-- 主页面内容 -->
+        <div class="main-content">
+            
+<div class="top-bar">
+    <div class="top-bar-left">
+        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        <img src="https://img.xjishu.com/images/logo.png" alt="X技术" class="top-bar-logo">
+        <span class="top-bar-ts"><i class="fas fa-lightbulb" style="color: #f5a623; font-size: 16px;"></i> 在这里输入关键词检索技术 <i class="fas fa-arrow-down" style="color: #f5a623; font-size: 16px;"></i></span>
+    </div>
+    <div class="top-bar-right" id="loginTrigger">
+        👤 登录
+    </div>
+</div>
+
+<div class="search-container">
+    <input type="text" class="search-input" placeholder="点此输入关键词检索技术" id="patentText" onkeydown="if(event.keyCode==13){patentS(); return false;}">
+    <button class="search-btn" id="searchBtn" onclick="patentS();return false;">搜索</button>
+</div>
+
+
+            <div class="list-container">
+                <div class="art-header">
+                    <h2 class="title">
+                        基于特征音频识别的传感器的制造方法</h2>
+                    <div class="art-meta">
+                        <span class="doc-badge">📄 文档序号：10298197
+                            &nbsp;&nbsp;阅读：647</span>
+                        <span>📅研发日期：2015年
+                            &nbsp;&nbsp;来源：国知局</span>
+                    </div>
+                    <div class="art-meta">
+                        <span>导航：<a href="https://www.xjishu.com/" title="X技术首页"> X技术</a> &gt; <a href="https://www.xjishu.com/zhuanli/" title="最新专利">最新专利</a>&gt;<a href="https://www.xjishu.com/zhuanli/52/" title="测量装置的制造及其应用技术类专利技术">测量装置的制造及其应用技术</a></span>
+                    </div>
+                </div>
+                <!-- 独立的装饰分割线：位于导航文字与正文之间 -->
+                <hr class="divider-line" aria-hidden="true">
+                <div class="con-box">
+                    <div class="art-body">
+                        <div class="PboxDIV"><b>技术简介：</b><br/>本实用新型针对传统音频传感器无法识别特定特征声音（如玻璃破碎声）导致误报的问题，提出通过集成单片机实现特征音频识别的解决方案。传感器利用压电元件采集声音，经前置放大和运算放大后，由单片机内置ADC系统转换为数字信号，通过数字阈值滤波提取特征频率并与预设特征音频对比，最终输出开关信号，实现精准报警。  <br/><b>关键词：</b>特征音频识别,传感器,单片机</div><span id="imgshows"><img src="https://img.xjishu.com/img/zl/2000/4/21/201521091496.gif" alt="基于特征音频识别的传感器的制造方法图" /></span>基于特征音频识别的传感器的制造方法<br>【技术领域】<br>[0001]本实用新型涉及传感器领域，具体的说是一种基于特征音频识别的传感器。<br>【背景技术】<br>[0002]普通的音频传感器一般是将检测到的声音信号经线性放大系统放大后直接输出，传感器不具有特征识别的功能。这类传感器用于声音识别时，需要通过其外接的应用系统进行数字化处理后利用软件系统进行频谱识别。当该类音频传感器用于报警时，主要通过检测信号幅度，与设定的阈值进行比较实现报警功能。当噪声信号的幅度较大时，易产生误报、错报现象。<br>[0003]智能化的特征识别往往依赖于计算机技术，给音频传感器的小型化设计带来困扰。随着单片机技术的进步，单片机的指令速度越来越快，内建功能也越来越强大，例如STC15S205EA系列8位51内核的单片机，其内建有FLASH程序存储器、EEPROM数据存储器、上电复位、程序监控、时钟振荡、8通道ADC等系统，20引脚SOP封装，尺寸小巧，方便与传感器一起封装，且自身带着ADC转换，主频达33MHz，为音频传感器的小型化、智能化设计提供了方便。<br>【实用新型内容】<br>[0004]本实用新型要解决的技术问题是提供一种基于特征音频识别的传感器，该传感器通过内置单片机能直接判断出特征音频，从而输出开关信号，传感器整体结构简单、功能齐全、监测稳定可靠。<br>[0005]为解决上述技术问题，本实用新型的基于特征音频识别的传感器的结构特点是包括压电元件、放大电路、ADC系统、单片机和输出电路，其中:压电元件将声波振动转化为音频电信号;放大电路包括用于阻抗匹配的前置放大电路和用于对音频电信号进行幅度放大的运算放大电路;ADC系统内置于单片机中，其将放大后的模拟信号转化为数字信号；单片机对数字信号进行数字阈值滤波，提取特征声音频率，与其内置的特征音频比较，然后向其输出端口输出高电平或低电平信号;输出电路与单片机的输出端口连接，采用集电极开路的电路结构输出开关信号。<br>[0006]所述前置放大电路为由MOS管和多个电阻、电容组成的电压跟随器。<br>[0007]所述运算放大电路为由运算放大器和外围电阻元件构成的同相运算放大电路。<br>[0008]所述运算放大器上连接有用于调节灵敏度的电位器。<br>[0009]所述单片机采用MCS51内核的STC15S205EA芯片，其内建有FLASH程序存储器、EEPROM数据存储器、上电复位、程序监控、时钟振荡、8通道ADC系统。<br>[0010]所述压电元件为压电晶体或压电陶瓷。<br>[0011]本实用新型的工作原理是:压电元件用来检测声音信号，通过一级电压跟随器对压电传元件进行阻抗变换，然后进行音频信号的幅度放大，由单片机内置的ADC系统，将放大后的模拟信号转换为数字信号，再由单片机的软件系统进行数字滤波，将环境干扰信号过滤掉，筛选出玻璃破碎时发出的特征声音频率，跟内置的特征音频进行比较，最后经输出电路输出开关信息。<br>[0012]可见，本实用新型的传感器在集成了单片机的基础上，能直接识别特征音频，从而输出开关信号以供系统应用，其具有体积小巧，结构简单、功能齐全和监测稳定可靠的优点。<br>【附图说明】<br>[0013]下面结合附图和【具体实施方式】对本实用新型作进一步详细说明:<br>[0014]图1为本实用新型的结构原理示意框图；<br>[0015]图2为本实用新型的电路原理示意图。<br>【具体实施方式】<br>[0016]参照附图，该基于特征音频识别的传感器包括压电元件S1、放大电路、ADC系统、单片机Ul和输出电路I。下面对图2中的各元器件进行简单介绍:图2中SI代表系统的压电元件，它负责接收外界的信息;Tl为MOS管;Al代表运算放大器;RW是灵敏度调节电位器;T2是NPN型三极管;Jl代表连接口，其包括电源接口和信号输出接口 ；U1是单片机，单片机系统采用STC系列的15S205EA单片机;系统接5V电源，VSS接工作电源负极。<br>[0017]压电元件SI其将声波振动转化为音频电信号，可采用压电晶体或压电陶瓷，利用压电效应将机械波动转换为电信号。<br>[0018]放大电路包括用于阻抗匹配的前置放大电路2和用于对音频电信号进行幅度放大的运算放大电路3。前置放大电路2为由MOS管Tl和多个电阻、电容组成的电压跟随器。运算放大电路3为由运算放大器Al和外围电阻元件构成的同相运算放大电路。如图2所示，前置放大电路由皿^管11和外围元件(:1工2、03以及1?1、1?2、1?、1?4构成电压跟随器，电路的高输入阻抗特性与压电元件的高内阻特点便于实现阻抗匹配，利于提高传感系统的稳定性;而电路的低输出阻抗特性便于与运算放大电路接口，因此前置放大电路不仅具有电压跟随的作用，还具有阻抗匹配的作用;运算放大器Al和外围元件R5、R6、R7构成同相运算放大电路，用来对前置放大电路跟踪的声音信号进行幅度放大，以便于与单片机系统的ADC接口。运算放大器Al上连接有用于调节灵敏度的电位器RW，通过调整电位器的大小来调整运算放大器Al的灵敏度。<br>[0019]ADC系统内置于单片机Ul中，其将放大后的模拟信号转化为数字信号;单片机Ul对数字信号进行数字阈值滤波，提取特征声音频率，与其内置的特征音频比较，然后向其输出端口输出高电平或低电平信号。输出电路I与单片机Ul的输出端口连接，采用集电极开路的电路结构输出开关信号。<br>[0020]单片机Ul采用MCS51内核的STC15S205EA芯片，其内建有FLASH程序存储器、EEPROM数据存储器、上电复位、程序监控、时钟振荡、8通道ADC系统，采用20引脚的SOP封装，内部资源丰富，便于简化系统设计。单片机Ul除实现智能化控制功能外，还利用其内置的ADC系统完成模数转换，被检测的声音信号经放大电路放大后，送到Ul的I/O口Pl.0，由连接该口的内部ADC系统将模拟信号转换为数字信号，并存储在数据区。通过单片机软件系统完成数字阈值滤波，初步判断是否需要对数字信号的数据进行进一步分析，当信号幅度超过设定的阈值时，单片机软件系统将对数据区的数据块进行特征分析和特征音频的识别，并与设置的特征音频比较实现输出控制，最后经输出电路输出开关信息。<br>[0021]可见，本实用新型的传感器在集成了单片机的基础上，能直接识别特征音频，从而输出开关信号以供系统应用，其具有体积小巧，结构简单、功能齐全和监测稳定可靠的优点。本实用新型的传感器主要用于玻璃破碎报警，可将玻璃破碎音的特征谱作为预置参数，当传感器对被检测的声音完成特征频谱分析后，与预置参数进行比较，从而确定被检测声音是否满足报警条件，发出特征识别的结果。<br>[0022]综上所述，本实用新型不限于上述【具体实施方式】。本领域技术人员，在不脱离本实用新型的精神和范围的前提下，可做若干的更改和修饰。本实用新型的保护范围应以本实用新型的权利要求为准。<br>【主权项】<br>1.一种基于特征音频识别的传感器，其特征是包括压电元件(SI)、放大电路、ADC系统、单片机(Ul)和输出电路(I)，其中:压电元件(SI)，其将声波振动转化为音频电信号； 放大电路，其包括用于阻抗匹配的前置放大电路(2)和用于对音频电信号进行幅度放大的运算放大电路(3);ADC系统，内置于单片机(Ul)中，其将放大后的模拟信号转化为数字信号； 单片机，其对数字信号进行数字阈值滤波，提取特征声音频率，与其内置的特征音频比较，然后向其输出端口输出高电平或低电平信号；输出电路(I )，其与单片机(UI)的输出端口连接，采用集电极开路的电路结构输出开关信号。2.如权利要求1所述的基于特征音频识别的传感器，其特征是所述前置放大电路(2)为由MOS管(Tl)和多个电阻、电容组成的电压跟随器。3.如权利要求1所述的基于特征音频识别的传感器，其特征是所述运算放大电路(3)为由运算放大器(Al)和外围电阻元件构成的同相运算放大电路。4.如权利要求3所述的基于特征音频识别的传感器，其特征是所述运算放大器(Al)上连接有用于调节灵敏度的电位器(RW)。5.如权利要求1所述的基于特征音频识别的传感器，其特征是所述单片机(Ul)采用MCS51内核的STC15 S205EA芯片，其内建有FLASH程序存储器、EEPROM数据存储器、上电复位、程序监控、时钟振荡、8通道ADC系统。6.如权利要求1-5中任一项所述的基于特征音频识别的传感器，其特征是所述压电元件(SI)为压电晶体或压电陶瓷。<br>【专利摘要】本实用新型涉及一种基于特征音频识别的传感器，其包括压电元件、放大电路、ADC系统、单片机和输出电路，其中：压电元件将声波振动转化为音频电信号；放大电路包括用于阻抗匹配的前置放大电路和用于对音频电信号进行幅度放大的运算放大电路；ADC系统内置于单片机中，其将放大后的模拟信号转化为数字信号；单片机对数字信号进行数字阈值滤波，提取特征声音频率，与其内置特征音频比较，然后输出高电平或低电平信号；输出电路与单片机的输出端口连接，采用集电极开路输出开关信号。本实用新型在集成了单片机的基础上，能直接识别特征音频，从而输出开关信号以供系统应用，具有体积小巧，结构简单、功能齐全和监测稳定可靠的优点。<br>【IPC分类】G01H11/08<br>【公开号】CN205209626<br>【申请号】CN201521091496<br>【发明人】杜志宏, 夏文涛, 张馨丹, 邱召运 <br>【申请人】潍坊医学院<br>【公开日】2016年5月4日<br>【申请日】2015年12月25日
+                    </div>
+                    <div class="gradBox"></div>
+                </div>
+                
+                <!-- ========== 2. 下载按钮 ========== -->
+                <div class="download-wrapper">
+                    <a href="https://www.xjishu.com/zhuanli/down/10298197.html" class="btn-download" style="display: inline-flex; align-items: center; gap: 12px; background: linear-gradient(145deg, #107c07, #0d7005); color: #f6f6f6; font-weight: 700; font-size: 18px; padding: 14px 38px; border-radius: 60px; text-decoration: none; box-shadow: 0 8px 28px rgba(245, 138, 30, 0.45); transition: all 0.25s; border: 1px solid rgba(255,215,100,0.6); animation: glowPulse 2s infinite;">
+                        <span><i class="fas fa-file-pdf"></i> 完整全部详细技术资料下载</span>
+                    </a>
+                </div>
+
+                <!-- ========== 3. 信息列表 三行 (桌面/移动均为三行) ========== -->
+                <div class="info-grid">
+                    <div class="info-item"><span class="label">📌 声明</span><span class="value">该技术已申请专利。仅供学习研究，如用于商业用途，请联系技术所有人。</span></div>
+                    <div class="info-item"><span class="label">👨‍🔬 研发人员</span><span class="value">杜志宏;夏文涛;张馨丹;邱召运;</span></div><div class="info-item"><span class="label">🏢 技术所有人</span><span class="value highlight">潍坊医学院;</span></div>
+                </div>
+
+                <!-- ========== 4. 发明人链接 ========== -->
+                <div id="showFMR" class="inventor-link">
+                    <a href="https://www.xjishu.com/fmr_10298197.html">我是此专利的发明人</a>
+                </div>
+                <div class="inventor-link" >
+<a id="linkFindInvestor" href="javascript:void(0);">我有科技项目，找投资人</a>
+</div>
+
+                <div id="showPageW" class="art-meta">
+                    <span>上一篇：<a href="https://www.xjishu.com/zhuanli/52/CN205209627.html">一种电力变压器绕组轴向压紧状态在线监测系统的制作方法</a></span><span>下一篇：<a  href="https://www.xjishu.com/zhuanli/52/CN205209625.html">数字化低频振动传感器的制造方法</a></span>
+                </div>
+                <!-- ========== 5. 同类技术 ========== -->
+
+                
+                        <div class="col-box">
+                            <div class="col-box-header">同类技术</div>
+                            <div class="col-box-list">
+                                <ul>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/21/202411852979.html">一种音频识别概要生成方法及装置与流程</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/21/202211027484.html">一种数据处理方法、装置、设备、存储介质及程序产品与流程</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/21/202311168166.html">一种音频识别方法与流程</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/21/202211718321.html">音频识别方法和音频识别模型的训练方法与流程</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/62/202221191082.html">一种音频识别处理装备的制作方法</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/21/202110593500.html">音频识别模型的训练方法、装置和存储介质及电子设备与流程</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/55/202011556574.html">音频识别的方法及音频识别模型的训练方法与流程</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/21/202010065691.html">音频识别方法、系统、移动终端及存储介质与流程</a></li>
+                    
+                        </ul>
+                </div>
+                 </div>
+                    
+
+                <!-- ========== 6. 留言板 ========== -->
+                <div class="comment-box-wrapper">
+                    <div class="comment-header">
+                        <span class="tit">网友评论留言</span>
+                        <span class="raty-tit">评论:
+                            0
+                            条</span>
+                    </div>
+
+
+                    <div class="comment-list">
+                        <ul>
+
+                            
+                            <li>还没有人留言。</li>
+                        </ul>
+                    </div>
+
+                    <div class="col-comment">
+                        <div class="comment-box">
+                            <textarea id="beizhu" cols="30" rows="3" class="form-control" placeholder="写下您的评论留言…" onkeydown="if(event.keyCode==13){add_fb('10298197'); return false;}"></textarea>
+                        </div>
+                        <div class="comment-footer">
+                            <div class="comment-text">文明评论，给您点赞！</div>
+                            <button class="btn btn-submit" onclick="add_fb('10298197')" id="tijiaohuifu">发布评论</button>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+        <!-- ========== 登录注册弹窗 ========== -->
+        
+<div class="login-overlay" id="loginOverlay">
+    <div class="login-panel">
+        <button class="login-close" onclick="closeLoginModal()">×</button>
+
+        <div class="login-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            手机用户登录 & 注册
+        </div>
+
+        <div class="login-subtitle" id="loginSubtitle">输入您的手机号，系统将自动引导您登录或注册</div>
+
+        <div class="login-form-group">
+            <input type="tel" id="mobileInput" class="login-input" placeholder="请输入你的手机号" maxlength="11" inputmode="numeric" pattern="[0-9]*">
+        </div>
+
+        <div class="toast-message" id="toastMessage"></div>
+
+        <div class="login-form-group password-group" id="passwordGroup">
+            <input type="password" id="passwordInput" class="login-input" placeholder="请输入密码">
+        </div>
+
+        <div class="login-form-group code-group" id="codeGroup">
+            <div class="code-input-row">
+                <input type="text" id="codeInput" class="login-input" placeholder="请输入验证码" maxlength="4" inputmode="numeric" pattern="[0-9]*">
+                <button type="button" class="resend-btn" id="resendBtn" disabled>重新发送</button>
+            </div>
+        </div>
+
+        <button class="login-action-btn" id="nextBtn">下一步</button>
+
+        <div class="action-buttons-group" id="actionButtons">
+            <button class="login-action-btn" id="actionBtn">登录</button>
+        </div>
+
+        <button class="login-action-btn" id="codeBtn" style="display: none;">验证</button>
+
+        <div class="login-agreement">
+            <span class="icon">✔</span> 我已同意 <span class="links"><a href="https://www.xjishu.com/about_10.html" target="_blank">《用户协议》</a></span>
+        </div>
+    </div>
+</div>
+    </div>
+    <script>
+        var xjishuUrl = "https://www.xjishu.com/";
+    </script>
+    <script src="https://www.xjishu.com/js/LeftMenu.js"></script>
+
+</body>
+</html>
+
+<script>
+    // 页面加载完成后执行，本页面独有的 JS 逻辑
+    // 1. 获取元素
+    var artBody = document.querySelector('.art-body');
+    var conBox = document.querySelector('.con-box');
+    var gradBox = document.querySelector('.gradBox');
+    var imgshows = document.getElementById('imgshows');
+    var patentText = document.getElementById('patentText');
+    var artHeight = artBody ? artBody.offsetHeight : 0;
+    var lenthgH = 1300;
+    
+    if (artHeight < lenthgH) {
+        lenthgH = artHeight / 2;
+    } else {
+        lenthgH = artHeight / 4;
+        if (lenthgH > 1300) {
+            lenthgH = 1300;
+        }
+    }
+   
+    // 检查 PboxDIV 是否存在
+    var hasPbox = document.querySelectorAll('div.PboxDIV').length > 0;
+    if (hasPbox) {
+        lenthgH = lenthgH + 250;
+    }
+
+    var tu = "1";
+
+    // 2. 图片加载逻辑（用原生 JS 替代 jQuery 的 $.ajax / img load）
+    var tu = "1";
+
+    if (tu != "") {
+        window.addEventListener('DOMContentLoaded', function () {
+            var img = document.querySelector('#imgshows img');
+
+            function adjustHeight(success) {
+                if (gradBox) gradBox.style.display = 'block';
+                if (conBox) {
+                    var h = success ? lenthgH + img.height : lenthgH;
+                    conBox.style.height = h + 'px';
+                    conBox.style.overflow = 'hidden';
+                }
+            }
+
+            if (!img) {
+                adjustHeight(false);
+                return;
+            }
+
+            // 图片已就绪（缓存命中 / 加载很快）
+            if (img.complete) {
+                // naturalWidth > 0 表示加载成功，0 表示失败
+                adjustHeight(img.naturalWidth > 0);
+            } else {
+                // 图片还没加载完，等事件
+                img.addEventListener('load', function () { adjustHeight(true); });
+                img.addEventListener('error', function () { adjustHeight(false); });
+            }
+        });
+    } else {
+        if (gradBox) gradBox.style.display = 'block';
+        if (conBox) {
+            conBox.style.height = lenthgH + 'px';
+            conBox.style.overflow = 'hidden';
+        }
+    }
+
+    // 3. 提取 title 文字赋值给 patentText
+    var titleTag = document.getElementsByTagName('title')[0];
+    if (titleTag) {
+        var titleText = titleTag.innerText;
+        var cleanText = titleText
+            .replace('的制作方法', '')
+            .replace('与流程', '')
+            .replace('一种', '')
+            .replace('的制造方法', '')
+            .replace('及其制造方法', '')
+            .replace('的方法', '')
+            .replace('及其制备方法', '')
+            .replace('及其工艺', '')
+            .replace('的装置', '')
+            .replace('装置', '')
+            .replace('_2', '')
+            .replace('_3', '')
+            .replace('\t', '');
+        if (patentText) {
+            patentText.value = cleanText;
+        }
+    }
+    //留言处理
+    function add_fb(pid) {
+        var tijiaoBtn = document.getElementById('tijiaohuifu');
+        var beizhu = document.getElementById('beizhu');
+
+        tijiaoBtn.innerHTML = "提交中...";
+        var con = beizhu.value;
+
+        if (con.length === 0) {
+            alert("请输入留言内容");
+            tijiaoBtn.innerHTML = "提交";
+            return;
+        }
+        fetch('https://www.xjishu.com/ashx/AddHuifu.ashx', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
+            },
+            body: 'pid=' + encodeURIComponent(pid) + '&c=' + encodeURIComponent(con) + '&tb=C&ty=1'
+        })
+            .then(function (response) { return response.json(); })
+            .then(function (json) {
+                if (json.data >= 1) {
+                    alert("留言成功！审核后可以看到。");
+                    beizhu.value = "";
+                    tijiaoBtn.innerHTML = "评论成功,等待审核";
+                } else if (json.data < 0) {
+                    alert("短时间禁止重复留言！");
+                } else {
+                    alert("留言失败，请联系管理员！");
+                }
+            })
+            .catch(function (err) {
+                alert("留言失败，请联系管理员！");
+                tijiaoBtn.innerHTML = "提交";
+            });
+    }
+
+</script>
+
+<script>
+    document.getElementById('linkFindInvestor').addEventListener('click', function () {
+        // 1. 请求你的 ashx 接口检查登录状态
+        fetch('https://www.xjishu.com/ashx/logins.ashx')
+            .then(response => response.text())
+            .then(data => {
+                // 2. 判断返回的数据
+                if (data.trim() === "0") {
+                    // 未登录：弹出登录框
+                    if (typeof openLoginModal === 'function') {
+                        openLoginModal();
+                    } else {
+                        alert("请先登录！");
+                    }
+                } else {
+                    // 已登录：直接跳转
+                    // 注意：这里使用你原本的跳转地址
+                    window.location.href = 'https://www.xjishu.com/huiyuan/addxm.aspx';
+                }
+            })
+            .catch(error => {
+                console.error('检查登录状态失败:', error);
+                alert("系统繁忙，请稍后再试");
+            });
+    });
+</script>

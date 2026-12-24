@@ -1,0 +1,433 @@
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head id="head1"><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" /><title>
+	一种基于多麦克风阵列协同的声音采集处理系统
+</title><meta property="og:title" content="一种基于多麦克风阵列协同的声音采集处理系统" />
+<meta property="og:site_name" content="X技术" />
+<meta property="og:image" content="https://img.xjishu.com/img/zl/2025/11/14/jyb9tegib.jpg" />
+
+<link href="https://www.xjishu.com/css/css-2.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"></head>
+
+
+<body>
+    <div class="app-wrappers">
+        <!-- 遮罩层 (侧边栏) -->
+        <div class="sidebar-overlay" id="overlay"></div>
+
+        <!-- 侧边栏 -->
+        
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <a href="https://www.xjishu.com/"><img src="https://img.xjishu.com/images/logo.png" alt="X技术" class="logo"></a>
+        <span class="close-btn" onclick="toggleSidebar()">×</span>
+    </div>
+    <div class="sidebar-nav">
+        <a href="https://www.xjishu.com/" >
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-house"></i></span> <span class="nav-title">检索首页</span></div>
+            <div class="sub-text">检索浏览自己需要的技术</div>
+        </a>
+        <a href="https://www.xjishu.com/techlist.aspx" >
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-seedling"></i></span> <span class="nav-title">小本创业技术</span></div>
+            <div class="sub-text">指定会员赠送，无惧经济下行，摆摊也能创业</div>
+        </a>
+        <a href="https://www.xjishu.com/PatentClassSort.aspx" >
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-file-lines"></i></span> <span class="nav-title">技术分类</span></div>
+            <div class="sub-text">技术分类浏览</div>
+        </a>
+        
+        <div style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 15px;"></div>
+        
+        <a href="https://www.xjishu.com/huiyuan/BuyCoin.aspx" class="need-login">
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-crown"></i></span> <span class="nav-title">买技术币</span></div>
+            <div class="sub-text" id="coinsNum">当前技术币：0</div>
+            <div class="sub-text">永久有效，无过期时间</div>
+        </a>
+        <a href="https://www.xjishu.com/huiyuan/xmlist.aspx" class="need-login">
+    <div class="nav-main-row"><span class="icon"><i class="fas fa-dollar-sign"></i></span> <span class="nav-title">我有项目找资金</span></div>
+    <div class="sub-text">有技术项目需要融资，免费对接投资人与对口企业</div>
+</a>
+        <a href="https://www.xjishu.com/huiyuan/DownHistory.aspx" class="need-login">
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-download"></i></span> <span class="nav-title">下载记录</span></div>
+            <div class="sub-text">下载过的技术资料</div>
+        </a>
+        <a href="https://www.xjishu.com/huiyuan/ViewingHistory.aspx" class="need-login">
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-clock"></i></span> <span class="nav-title">浏览历史</span></div>
+            <div class="sub-text">浏览过的技术在这里</div>
+        </a>
+        <a href="https://www.xjishu.com/huiyuan/PassModify.aspx" class="need-login">
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-gear"></i></span> <span class="nav-title">密码修改</span></div>
+            <div class="sub-text">修改您的密码</div>
+        </a>
+        <a href="#" onclick="loginout()">
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-eject"></i></span> <span class="nav-title">退出登录</span></div>
+            <div class="sub-text" id="loginoutText">退出当前登录，如您想保持登录请勿退出</div>
+        </a>
+    </div>
+    <div class="sidebar-footer">
+        <div class="title">联系我们</div>
+        <div>工作时间：9:00 - 22:00</div>
+        <div class="links">值班电话：<a href="tel:18102071363">18102071363</a></div>
+        <div class="title" style="margin-top: 15px;">关于我们</div>
+        
+        <div class="links"><a href="https://www.xjishu.com/about_2.html">我们是谁</a></div>
+        <div class="title" style="margin-top: 15px;">友情链接</div>
+        <div class="links"><a href="https://www.xjishu.com/baidulist.aspx">国</a><a href="https://www.most.gov.cn" title="国家科技部" target="_blank">家科技部</a> <a href="https://www.cnipa.gov.cn" target="_blank" title="中国知识产权局">国家知识产权局</a></div>
+        <div style="margin-top: 10px; font-size: 10px; color: #999;">
+            <div class="links"><a href="https://beian.miit.gov.cn/">津ICP备16005673号-3</a> </div>
+            <div>🛡️ 津公网安备 12019202000363号</div>
+            <div class="links"><a href="https://www.xjishu.com/about_10.html">版权与免责声明</a></div>
+            <div style="margin-top: 5px;">©2007-2026 X技术</div>
+        </div>
+    </div>
+</div>
+
+
+        <!-- 主页面内容 -->
+        <div class="main-content">
+            
+<div class="top-bar">
+    <div class="top-bar-left">
+        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        <img src="https://img.xjishu.com/images/logo.png" alt="X技术" class="top-bar-logo">
+        <span class="top-bar-ts"><i class="fas fa-lightbulb" style="color: #f5a623; font-size: 16px;"></i> 在这里输入关键词检索技术 <i class="fas fa-arrow-down" style="color: #f5a623; font-size: 16px;"></i></span>
+    </div>
+    <div class="top-bar-right" id="loginTrigger">
+        👤 登录
+    </div>
+</div>
+
+<div class="search-container">
+    <input type="text" class="search-input" placeholder="点此输入关键词检索技术" id="patentText" onkeydown="if(event.keyCode==13){patentS(); return false;}">
+    <button class="search-btn" id="searchBtn" onclick="patentS();return false;">搜索</button>
+</div>
+
+
+            <div class="list-container">
+                <div class="art-header">
+                    <h2 class="title">
+                        一种基于多麦克风阵列协同的声音采集处理系统</h2>
+                    <div class="art-meta">
+                        <span class="doc-badge">📄 文档序号：43734619
+                            &nbsp;&nbsp;阅读：110</span>
+                        <span>📅发布日期：2025-11-14
+                            &nbsp;&nbsp;来源：国知局</span>
+                    </div>
+                    <div class="art-meta">
+                        <span>导航：<a href="https://www.xjishu.com/" title="X技术首页"> X技术</a> &gt; <a href="https://www.xjishu.com/zhuanli/" title="最新专利">最新专利</a>&gt;<a href="https://www.xjishu.com/zhuanli/21/" title="乐器;声学设备的制造及制作,分析技术类专利技术">乐器;声学设备的制造及制作,分析技术</a></span>
+                    </div>
+                </div>
+                <!-- 独立的装饰分割线：位于导航文字与正文之间 -->
+                <hr class="divider-line" aria-hidden="true">
+                <div class="con-box">
+                    <div class="art-body">
+                        <div class="PboxDIV"><b>技术简介：</b><br/>本发明针对现有异常声音监测系统抗干扰能力弱、多声源处理差、定位精度低的问题，提出采用圆形多麦克风阵列结合波束域降噪、多声源分离及BiLSTM-注意力模型识别异常声音，并通过GCC-PHAT与MDS-MUSIC算法实现高精度三维定位，显著提升复杂环境下的监测效能。  <br/><b>关键词：</b>多麦克风阵列，异常声音识别，声源定位</div><span id="imgshows"><img src="https://img.xjishu.com/img/zl/2025/11/14/jyb9tegib.jpg" alt="基于多麦克风阵列协同的声音采集处理系统图" /></span><p>本发明涉及声音采集处理，具体涉及一种基于多麦克风阵列协同的声音采集处理系统。</p><p><br/><b>背景技术：</b><br/></p><p>1、随着公共安全、智能安防和应急管理领域的需求不断升级，对异常声音的实时监测、精准识别与快速定位成为保障人员安全和财产安全的关键技术。声音信号作为环境状态的重要载体，其采集与处理技术一直是声学监测领域的研究热点。</p><p>2、现有技术中，异常声音监测系统多采用单麦克风或简单线性阵列，存在明显局限：抗干扰能力弱，易受噪声、回声及多声源叠加影响，信噪比低；多声源处理能力不足，难区分同时或不同时的多个异常声音，易混淆漏检；识别准确率低，依赖单一特征或传统模型，相似声音区分鲁棒性差；定位精度有限，难实现三维定位；阵列布局与算法适配性差，空间采样不均，限制多声源定位的实时性与精度。因此，针对复杂环境下多异常声音的高信噪比采集、精准识别、实时定位和多目标处理需求，亟需一种集成高效抗干扰处理、先进特征提取、智能识别模型和高精度定位算法的协同处理系统，以提升异常声音监测的可靠性与实用性。</p><br/><p><b>技术实现思路</b></p><p>1、本发明目的在于提供一种基于多麦克风阵列协同的声音采集处理系统，以解决上述背景技术中提出的问题。</p><p>2、为解决上述技术问题，本发明提供如下技术方案：</p><p>3、一种基于多麦克风阵列协同的声音采集处理系统，包括声音采集模块、多通道信号预处理模块、声音信号特征提取模块、异常声音识别模块、声源定位模块和报警模块；</p><p>4、所述声音采集模块，用于通过多麦克风阵列获取多通道混合数据信号；</p><p>5、所述多通道信号预处理模块，用于对多通道混合数据信号进行回声消除和波束域降噪，得到多通道纯净数据信号，并将多通道纯净数据信号进行多声源分离，得到若干个单声源信号流；</p><p>6、所述声音信号特征提取模块，用于对单声源信号流通过特征提取得到对应的单声源特征向量，据此得到所有单声源信号流对应的单声源特征向量；</p><p>7、所述异常声音识别模块，用于构建异常声音识别模型，并将所有单声源信号流对应的单声源特征向量依次输入异常声音识别模型处理，得到异常声音识别结果；</p><p>8、所述声源定位模块，用于基于异常声音识别结果，对多通道纯净数据信号进行多阶段定位处理，得到异常声音发声定位；</p><p>9、所述报警模块，用于根据异常声音识别结果和异常声音发声定位进行报警。</p><p>10、优选地，声音采集模块中，通过多麦克风阵列获取多通道混合数据信号的过程：</p><p>11、外周麦克风组由n个麦克风构成，n大于10，所有麦克风的声学中心均位于同一水平面内，且以阵列物理中心为圆心的圆周上均匀分布，同时圆心麦克风部署于圆周几何中心处，其声学中心与外周麦克风的水平面高度一致，构成圆形布局的多麦克风阵列；</p><p>12、采用同步时钟模块生成基准时钟信号，作为主控单元和麦克风的时间基准，据此同步采样技术通过同步串行总线spi实现主控单元对所有麦克风的触发控制，采样数据经多通道模数转换adc并行转换后，得到多通道混合数据信号。</p><p>13、优选地，多通道信号预处理模块中，对多通道混合数据信号进行回声消除和波束域降噪的过程：</p><p>14、对多通道混合数据信号中包含的环境噪声，采用基于空间相关性的波束域降噪算法进行波束域降噪，基于空间相关性的波束域降噪算法利用圆形布局的多麦克风阵列中不同麦克风采集信号的空间相关性特征，通过构建空域协方差矩阵并进行特征值分解，将信号子空间与噪声子空间分离，对于圆周上均匀分布的n个外周麦克风及圆心处1个麦克风所采集的多通道信号，基于空间相关性的波束域降噪算法保留来自目标声源方向的信号分量，同时抑制非目标方向的噪声分量，实现对多通道混合数据信号的定向增强与噪声抑制，最终得到波束域降噪后的多通道混合数据信号；</p><p>15、对波束域降噪后的多通道混合数据信号采用基于自适应滤波算法nlms的多通道自适应回声消除器进行处理，基于nlms算法的多通道自适应回声消除器以圆心麦克风采集的信号作为参考信号，通过自适应滤波实时估计回声路径的传递函数，生成与回声信号幅度相近和相位相反的抵消信号，将抵消信号与n个外周麦克风采集的波束域降噪信号逐一进行自适应抵消，得到多通道纯净数据信号，其中为多麦克风阵列中圆周几何中心处的圆心麦克风的纯净数据信号，依次为多麦克风阵列中圆周处的n个外周麦克风的多通道纯净数据信号。</p><p>16、优选的，多通道信号预处理模块中，将多通道纯净数据信号进行多声源分离的过程：</p><p>17、将多通道纯净数据信号依次通过波束形成技术和fastica（快速独立成分分析算法）算法进行多声源分离，波束形成技术利用圆形布局的多麦克风阵列的全向感知特性，在方位角范围内进行逐角度扫描，扫描过程中，以为步长，即依次对共360个方向进行处理，通过构建定向波束形成器，对每个方向的声源信号进行空间滤波与能量增强，同时抑制其他方向的信号干扰，获得覆盖所有方位的定向增强信号集合,据此fastica算法基于信号的统计独立性原理，假设多个声源信号在统计上相互独立，通过迭代优化过程求解分离矩阵，将混合的定向增强信号分解为若干个相互独立的单声源信号流，其中考虑圆形布局的多麦克风阵列的空间分辨率及算法计算复杂度，限定单声源信号流的最大数量不超过3个，以确保分离精度与实时性的平衡。</p><p>18、优选的，声音信号特征提取模块中，对单声源信号流通过特征提取得到对应的单声源特征向量的过程：</p><p>19、对单声源信号流按照帧长为20ms和重叠率为50%进行分帧处理，得到个分帧单声源信号，据此将个分帧单声源信号分别通过短时能量公式、时域峰值公式、过零率公式和短时平均幅度差公式计算得到短时能量、时域峰值、过零率和短时平均幅度差；</p><p>20、同时将个分帧单声源信号均通过快速傅里叶变换处理，得到个分帧单声源信号对应的频谱幅值，并分别带入频谱质心公式、频谱通量公式和频谱带宽公式计算频谱质心、频谱通量和频谱带宽，据此得到包括短时能量、时域峰值、过零率、短时平均幅度差、频谱质心、频谱通量和频谱带宽的单声源特征向量；</p><p>21、所述短时能量公式为：；</p><p>22、其中，n是帧长，是采样点索引；</p><p>23、所述频谱质心公式为：；</p><p>24、其中，是第个频率点的实际频率值，是fft的点数，是频率点索引。</p><p>25、优选的，异常声音识别模块中，异常声音识别模型为双向长短期记忆网络与注意力机制相集成的模型架构，具体包括：</p><p>26、输入层，用于将单声源特征向量转换为×7维特征矩阵，其中为分帧单声源信号数量；</p><p>27、特征嵌入层，用于将×7维特征矩阵进行特征空间映射与维度适配，得到×d维时序嵌入特征，其中d大于7；</p><p>28、bilstm层，用于对×d维时序嵌入特征进行双向长短期依赖捕捉，得到×(2×h)维的时序依赖特征，其中h为lstm隐藏层维度；</p><p>29、注意力层，用于对×(2×h)维的时序依赖特征进行权重分配，并基于权重对×(2×h)维特征进行加权求和，得到1×(2×h)维全局特征；</p><p>30、全连接层，用于通过全连接网络将1×(2×h)维全局特征逐步映射到与异常声音识别结果的数量匹配的维度，得到1×4维的分类特征；</p><p>31、输出层，用于通过softmax激活函数对1×4维的分类特征进行分类概率输出，输出玻璃破碎、尖叫、爆炸和无异常的概率分布，概率最高的类别即为异常声音识别结果，其中异常声音识别结果为爆炸、尖叫、玻璃破碎或无异常。</p><p>32、优选的，声源定位模块中，对多通道纯净数据信号进行多阶段定位处理的具体方法步骤为：</p><p>33、s1.当异常声音识别模块输出结果为爆炸、尖叫或玻璃破碎时，触发声源定位模块，利用圆形布局的多麦克风阵列的双层结构，即圆心1个麦克风和圆周n个均匀分布麦克风，将圆心麦克风的纯净数据信号作为参考信号，分别与n个外周麦克风的纯净数据信号一一配对，形成n个麦克风信号对</p><p>34、，该配对方式利用圆心麦克风的空间中心性，确保每个麦克风信号对的时延差计算基准一致，减少因多麦克风阵列几何不对称导致的误差；</p><p>35、s2.采用gcc-phat算法（基于相位变换的广义互相关算法）计算每个麦克风信号对的麦克风对时延差，具体而言，对每个麦克风信号对</p><p>36、，先通过短时傅里叶变换将时域信号转换至频域，计算互功率谱并施加相位变换加权，再通过逆傅里叶变换得到加权互相关函数，其峰值位置即为两麦克风接收同一声音信号的麦克风对时延差；</p><p>37、将每个麦克风对时延差代入tdoa（到达时间差方程）方程：，其中，是初始位置估计的三维坐标，是圆心麦克风坐标，是第个外周麦克风坐标，是声速，最终构建包含n个tdoa方程的tdoa方程组；</p><p>38、s3.采用球形插值法对tdoa方程组进行求解，球形插值法基于球面交点原理，将每个麦克风视为球心，以声速乘以信号传播时间为半径构建球面，初始位置估计的三维坐标理论上为所有球面的交点，由于实际测量存在噪声，通过最小化各球面到候选点的距离误差，利用levenberg-marquardt（莱文贝格 - 马夸尔特非线性优化算法）非线性优化算法迭代求解，得到初始位置估计；</p><p>39、s4.以初始位置估计为圆心点，通过mds-music算法进行搜索以提升定位精度，mds-music（多维尺度分析多重信号分类算法）算法结合多重信号分类的超分辨特性与多维缩放的空间映射能力，在圆心点方位角、仰角和距离的限定范围内构建空间谱函数：</p><p>40、，其中是阵列流形向量，是噪声子空间矩阵，并通过搜索空间谱峰值位置，确定声源的异常声音三维坐标，即异常声音发声定位。</p><p>41、优选地，异常声音识别结果出现多种异常声音时，利用各类异常声音的频谱质心差异，将异常声音识别结果中的每个异常声音与单声源信号流的频谱质心特征比对，据此将每个异常声音关联对应的单声源信号流，对关联后的每个单声源信号流，分别并行对多通道纯净数据信号进行多阶段定位处理，即并行执行s1、s2、s3和s4，得到每个异常声音对应的异常声音发声定位，其中爆炸对应的的频谱质心小于500hz，尖叫对应的的频谱质心为2到5khz，玻璃破碎对应的的频谱质心为3到8khz；</p><p>42、所述并行执行s1、s2、s3和s4中，s4中的空间谱函数调整为，其中，分别对应爆炸、尖叫和玻璃破碎，是异常声音对应频段的加权函数；</p><p>43、通过对爆炸增强500hz以下频段的权重，对尖叫增强2-5khz频段权重，对玻璃破碎增强3-8khz频段权重，实现每个异常声音对应的谱峰分离，每个异常声音对应空间谱中的一个独立峰值，据此提取峰值位置作为每个异常声音对应的异常声音发声定位。</p><p>44、优选的，报警模块中，根据异常声音识别结果和异常声音发声定位进行报警的过程：</p><p>45、根据异常声音识别结果和异常声音发声定位生成报警信息，并通过4g/5g蜂窝网络向预设的手机号码或app服务器推送报警信息；</p><p>46、所述报警信息采用标准化数据格式构建，包括异常声音类型、位置坐标和时间戳，其中异常声音类型为爆炸、尖叫或玻璃破碎，位置坐标为转换为经纬度格式的异常声音发声定位。</p><p>47、由于采用了上述技术方案，本发明相对现有技术来说，取得的技术进步是：</p><p>48、1.本发明显著提升了复杂环境下异常声音监测的抗干扰能力与多目标处理效能，通过采n个外周麦克风均匀分布加1个圆心麦克风的圆形阵列布局，结合基于空间相关性的波束域降噪算法与nlms多通道自适应回声消除器，协同实现噪声与回声的高效抑制，同时通过波束形成技术和fastica算法的二级分离策略，可精准分离出最多3个单声源信号流，解决了现有技术中多声源叠加导致的混淆或漏检问题，支持对相同时间不同地点和不同时间不同地点的多异常声音进行并行处理。</p><p>49、2.本发明在识别精度与定位性能上实现了突破，通过提取涵盖时域和频域的7类关键特征，结合bilstm和注意力机制的异常声音识别模型，双向捕捉跨帧时序并加权关键帧，使异常声音识别准确率提升，同时采用gcc-phat时延估计、球形插值初始定位和mds-music精细搜索的多阶段定位策略，利用圆形布局的多麦克风阵列对称性优化空间谱估计，实现异常声音声源三维坐标的精准输出，且支持多异常声音并发定位，为应急响应提供精准空间信息，显著提升了系统的实用价值。</p>
+                    </div>
+                    <div class="gradBox"></div>
+                </div>
+                <div class="pages-module">
+    <a href="202511454158.html" class="page-item current">1</a>
+    <a href="202511454158_2.html" class="page-item">2</a>
+</div>
+
+                <!-- ========== 2. 下载按钮 ========== -->
+                <div class="download-wrapper">
+                    <a href="https://www.xjishu.com/zhuanli/down/43734619.html" class="btn-download" style="display: inline-flex; align-items: center; gap: 12px; background: linear-gradient(145deg, #107c07, #0d7005); color: #f6f6f6; font-weight: 700; font-size: 18px; padding: 14px 38px; border-radius: 60px; text-decoration: none; box-shadow: 0 8px 28px rgba(245, 138, 30, 0.45); transition: all 0.25s; border: 1px solid rgba(255,215,100,0.6); animation: glowPulse 2s infinite;">
+                        <span><i class="fas fa-file-pdf"></i> 完整全部详细技术资料下载</span>
+                    </a>
+                </div>
+
+                <!-- ========== 3. 信息列表 三行 (桌面/移动均为三行) ========== -->
+                <div class="info-grid">
+                    <div class="info-item"><span class="label">📌 声明</span><span class="value">该技术已申请专利。仅供学习研究，如用于商业用途，请联系技术所有人。</span></div>
+                    <div class="info-item"><span class="label">👨‍🔬 研发人员</span><span class="value">金天培,佘青山</span></div><div class="info-item"><span class="label">🏢 技术所有人</span><span class="value highlight">杭州电子科技大学</span></div>
+                </div>
+
+                <!-- ========== 4. 发明人链接 ========== -->
+                <div id="showFMR" class="inventor-link">
+                    <a href="https://www.xjishu.com/fmr_43734619.html">我是此专利的发明人</a>
+                </div>
+                <div class="inventor-link" >
+<a id="linkFindInvestor" href="javascript:void(0);">我有科技项目，找投资人</a>
+</div>
+
+                <div id="showPageW" class="art-meta">
+                    <span>上一篇：<a href="https://www.xjishu.com/zhuanli/10/202522038675.html">具有光伏系统的车载帐篷及车辆的制作方法</a></span><span>下一篇：<a  href="https://www.xjishu.com/zhuanli/34/202521928200.html">一种软塑包装抓取装箱码垛输送装置的制作方法</a></span>
+                </div>
+                <!-- ========== 5. 同类技术 ========== -->
+
+                
+                        <div class="col-box">
+                            <div class="col-box-header">同类技术</div>
+                            <div class="col-box-list">
+                                <ul>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/52/202411966135.html">一种麦克风声源阵列定位系统及方法与流程</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/52/202411728528.html">声源定位方法、声音识别方法及相关装置与流程</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/52/202311725660.html">准确定位声源的方法、装置、设备与存储介质与流程</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/52/202021168927.html">一种基于微型麦克风阵列的声源定位和声音类型识别装置的制作方法</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/52/202010120243.html">一种声源定位方法、智能音箱及存储介质与流程</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/55/201810473571.html">一种基于麦克风阵列与双目摄像头的说话人定位与识别方法与流程</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/62/201110315082.html">智能设备及其控制方法</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/52/201410547049.html">基于LabVIEW的麦克风阵列声源定位方法及装置制造方法</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/21/201410249428.html">用于噪声环境下声源分离和定位的助听装置及方法</a></li>
+                    
+                        </ul>
+                </div>
+                 </div>
+                    
+
+                <!-- ========== 6. 留言板 ========== -->
+                <div class="comment-box-wrapper">
+                    <div class="comment-header">
+                        <span class="tit">网友评论留言</span>
+                        <span class="raty-tit">评论:
+                            0
+                            条</span>
+                    </div>
+
+
+                    <div class="comment-list">
+                        <ul>
+
+                            
+                            <li>还没有人留言。</li>
+                        </ul>
+                    </div>
+
+                    <div class="col-comment">
+                        <div class="comment-box">
+                            <textarea id="beizhu" cols="30" rows="3" class="form-control" placeholder="写下您的评论留言…" onkeydown="if(event.keyCode==13){add_fb('43734619'); return false;}"></textarea>
+                        </div>
+                        <div class="comment-footer">
+                            <div class="comment-text">文明评论，给您点赞！</div>
+                            <button class="btn btn-submit" onclick="add_fb('43734619')" id="tijiaohuifu">发布评论</button>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+        <!-- ========== 登录注册弹窗 ========== -->
+        
+<div class="login-overlay" id="loginOverlay">
+    <div class="login-panel">
+        <button class="login-close" onclick="closeLoginModal()">×</button>
+
+        <div class="login-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            手机用户登录 & 注册
+        </div>
+
+        <div class="login-subtitle" id="loginSubtitle">输入您的手机号，系统将自动引导您登录或注册</div>
+
+        <div class="login-form-group">
+            <input type="tel" id="mobileInput" class="login-input" placeholder="请输入你的手机号" maxlength="11" inputmode="numeric" pattern="[0-9]*">
+        </div>
+
+        <div class="toast-message" id="toastMessage"></div>
+
+        <div class="login-form-group password-group" id="passwordGroup">
+            <input type="password" id="passwordInput" class="login-input" placeholder="请输入密码">
+        </div>
+
+        <div class="login-form-group code-group" id="codeGroup">
+            <div class="code-input-row">
+                <input type="text" id="codeInput" class="login-input" placeholder="请输入验证码" maxlength="4" inputmode="numeric" pattern="[0-9]*">
+                <button type="button" class="resend-btn" id="resendBtn" disabled>重新发送</button>
+            </div>
+        </div>
+
+        <button class="login-action-btn" id="nextBtn">下一步</button>
+
+        <div class="action-buttons-group" id="actionButtons">
+            <button class="login-action-btn" id="actionBtn">登录</button>
+        </div>
+
+        <button class="login-action-btn" id="codeBtn" style="display: none;">验证</button>
+
+        <div class="login-agreement">
+            <span class="icon">✔</span> 我已同意 <span class="links"><a href="https://www.xjishu.com/about_10.html" target="_blank">《用户协议》</a></span>
+        </div>
+    </div>
+</div>
+    </div>
+    <script>
+        var xjishuUrl = "https://www.xjishu.com/";
+    </script>
+    <script src="https://www.xjishu.com/js/LeftMenu.js"></script>
+
+</body>
+</html>
+
+<script>
+    // 页面加载完成后执行，本页面独有的 JS 逻辑
+    // 1. 获取元素
+    var artBody = document.querySelector('.art-body');
+    var conBox = document.querySelector('.con-box');
+    var gradBox = document.querySelector('.gradBox');
+    var imgshows = document.getElementById('imgshows');
+    var patentText = document.getElementById('patentText');
+    var artHeight = artBody ? artBody.offsetHeight : 0;
+    var lenthgH = 1300;
+    
+    if (artHeight < lenthgH) {
+        lenthgH = artHeight / 2;
+    } else {
+        lenthgH = artHeight / 4;
+        if (lenthgH > 1300) {
+            lenthgH = 1300;
+        }
+    }
+   
+    // 检查 PboxDIV 是否存在
+    var hasPbox = document.querySelectorAll('div.PboxDIV').length > 0;
+    if (hasPbox) {
+        lenthgH = lenthgH + 250;
+    }
+
+    var tu = "1";
+
+    // 2. 图片加载逻辑（用原生 JS 替代 jQuery 的 $.ajax / img load）
+    var tu = "1";
+
+    if (tu != "") {
+        window.addEventListener('DOMContentLoaded', function () {
+            var img = document.querySelector('#imgshows img');
+
+            function adjustHeight(success) {
+                if (gradBox) gradBox.style.display = 'block';
+                if (conBox) {
+                    var h = success ? lenthgH + img.height : lenthgH;
+                    conBox.style.height = h + 'px';
+                    conBox.style.overflow = 'hidden';
+                }
+            }
+
+            if (!img) {
+                adjustHeight(false);
+                return;
+            }
+
+            // 图片已就绪（缓存命中 / 加载很快）
+            if (img.complete) {
+                // naturalWidth > 0 表示加载成功，0 表示失败
+                adjustHeight(img.naturalWidth > 0);
+            } else {
+                // 图片还没加载完，等事件
+                img.addEventListener('load', function () { adjustHeight(true); });
+                img.addEventListener('error', function () { adjustHeight(false); });
+            }
+        });
+    } else {
+        if (gradBox) gradBox.style.display = 'block';
+        if (conBox) {
+            conBox.style.height = lenthgH + 'px';
+            conBox.style.overflow = 'hidden';
+        }
+    }
+
+    // 3. 提取 title 文字赋值给 patentText
+    var titleTag = document.getElementsByTagName('title')[0];
+    if (titleTag) {
+        var titleText = titleTag.innerText;
+        var cleanText = titleText
+            .replace('的制作方法', '')
+            .replace('与流程', '')
+            .replace('一种', '')
+            .replace('的制造方法', '')
+            .replace('及其制造方法', '')
+            .replace('的方法', '')
+            .replace('及其制备方法', '')
+            .replace('及其工艺', '')
+            .replace('的装置', '')
+            .replace('装置', '')
+            .replace('_2', '')
+            .replace('_3', '')
+            .replace('\t', '');
+        if (patentText) {
+            patentText.value = cleanText;
+        }
+    }
+    //留言处理
+    function add_fb(pid) {
+        var tijiaoBtn = document.getElementById('tijiaohuifu');
+        var beizhu = document.getElementById('beizhu');
+
+        tijiaoBtn.innerHTML = "提交中...";
+        var con = beizhu.value;
+
+        if (con.length === 0) {
+            alert("请输入留言内容");
+            tijiaoBtn.innerHTML = "提交";
+            return;
+        }
+        fetch('https://www.xjishu.com/ashx/AddHuifu.ashx', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
+            },
+            body: 'pid=' + encodeURIComponent(pid) + '&c=' + encodeURIComponent(con) + '&tb=C&ty=1'
+        })
+            .then(function (response) { return response.json(); })
+            .then(function (json) {
+                if (json.data >= 1) {
+                    alert("留言成功！审核后可以看到。");
+                    beizhu.value = "";
+                    tijiaoBtn.innerHTML = "评论成功,等待审核";
+                } else if (json.data < 0) {
+                    alert("短时间禁止重复留言！");
+                } else {
+                    alert("留言失败，请联系管理员！");
+                }
+            })
+            .catch(function (err) {
+                alert("留言失败，请联系管理员！");
+                tijiaoBtn.innerHTML = "提交";
+            });
+    }
+
+</script>
+
+<script>
+    document.getElementById('linkFindInvestor').addEventListener('click', function () {
+        // 1. 请求你的 ashx 接口检查登录状态
+        fetch('https://www.xjishu.com/ashx/logins.ashx')
+            .then(response => response.text())
+            .then(data => {
+                // 2. 判断返回的数据
+                if (data.trim() === "0") {
+                    // 未登录：弹出登录框
+                    if (typeof openLoginModal === 'function') {
+                        openLoginModal();
+                    } else {
+                        alert("请先登录！");
+                    }
+                } else {
+                    // 已登录：直接跳转
+                    // 注意：这里使用你原本的跳转地址
+                    window.location.href = 'https://www.xjishu.com/huiyuan/addxm.aspx';
+                }
+            })
+            .catch(error => {
+                console.error('检查登录状态失败:', error);
+                alert("系统繁忙，请稍后再试");
+            });
+    });
+</script>

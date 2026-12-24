@@ -1,0 +1,431 @@
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head id="head1"><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" /><title>
+	玻璃破碎检测方法、玻璃破碎报警器及存储介质与流程
+</title><meta property="og:title" content="玻璃破碎检测方法、玻璃破碎报警器及存储介质与流程" />
+<meta property="og:site_name" content="X技术" />
+<meta property="og:image" content="https://img.xjishu.com/img/zl/2019/1/10/2032416949835.gif" />
+
+<link href="https://www.xjishu.com/css/css-2.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"></head>
+
+
+<body>
+    <div class="app-wrappers">
+        <!-- 遮罩层 (侧边栏) -->
+        <div class="sidebar-overlay" id="overlay"></div>
+
+        <!-- 侧边栏 -->
+        
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <a href="https://www.xjishu.com/"><img src="https://img.xjishu.com/images/logo.png" alt="X技术" class="logo"></a>
+        <span class="close-btn" onclick="toggleSidebar()">×</span>
+    </div>
+    <div class="sidebar-nav">
+        <a href="https://www.xjishu.com/" >
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-house"></i></span> <span class="nav-title">检索首页</span></div>
+            <div class="sub-text">检索浏览自己需要的技术</div>
+        </a>
+        <a href="https://www.xjishu.com/techlist.aspx" >
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-seedling"></i></span> <span class="nav-title">小本创业技术</span></div>
+            <div class="sub-text">指定会员赠送，无惧经济下行，摆摊也能创业</div>
+        </a>
+        <a href="https://www.xjishu.com/PatentClassSort.aspx" >
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-file-lines"></i></span> <span class="nav-title">技术分类</span></div>
+            <div class="sub-text">技术分类浏览</div>
+        </a>
+        
+        <div style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 15px;"></div>
+        
+        <a href="https://www.xjishu.com/huiyuan/BuyCoin.aspx" class="need-login">
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-crown"></i></span> <span class="nav-title">买技术币</span></div>
+            <div class="sub-text" id="coinsNum">当前技术币：0</div>
+            <div class="sub-text">永久有效，无过期时间</div>
+        </a>
+        <a href="https://www.xjishu.com/huiyuan/xmlist.aspx" class="need-login">
+    <div class="nav-main-row"><span class="icon"><i class="fas fa-dollar-sign"></i></span> <span class="nav-title">我有项目找资金</span></div>
+    <div class="sub-text">有技术项目需要融资，免费对接投资人与对口企业</div>
+</a>
+        <a href="https://www.xjishu.com/huiyuan/DownHistory.aspx" class="need-login">
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-download"></i></span> <span class="nav-title">下载记录</span></div>
+            <div class="sub-text">下载过的技术资料</div>
+        </a>
+        <a href="https://www.xjishu.com/huiyuan/ViewingHistory.aspx" class="need-login">
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-clock"></i></span> <span class="nav-title">浏览历史</span></div>
+            <div class="sub-text">浏览过的技术在这里</div>
+        </a>
+        <a href="https://www.xjishu.com/huiyuan/PassModify.aspx" class="need-login">
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-gear"></i></span> <span class="nav-title">密码修改</span></div>
+            <div class="sub-text">修改您的密码</div>
+        </a>
+        <a href="#" onclick="loginout()">
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-eject"></i></span> <span class="nav-title">退出登录</span></div>
+            <div class="sub-text" id="loginoutText">退出当前登录，如您想保持登录请勿退出</div>
+        </a>
+    </div>
+    <div class="sidebar-footer">
+        <div class="title">联系我们</div>
+        <div>工作时间：9:00 - 22:00</div>
+        <div class="links">值班电话：<a href="tel:18102071363">18102071363</a></div>
+        <div class="title" style="margin-top: 15px;">关于我们</div>
+        
+        <div class="links"><a href="https://www.xjishu.com/about_2.html">我们是谁</a></div>
+        <div class="title" style="margin-top: 15px;">友情链接</div>
+        <div class="links"><a href="https://www.xjishu.com/baidulist.aspx">国</a><a href="https://www.most.gov.cn" title="国家科技部" target="_blank">家科技部</a> <a href="https://www.cnipa.gov.cn" target="_blank" title="中国知识产权局">国家知识产权局</a></div>
+        <div style="margin-top: 10px; font-size: 10px; color: #999;">
+            <div class="links"><a href="https://beian.miit.gov.cn/">津ICP备16005673号-3</a> </div>
+            <div>🛡️ 津公网安备 12019202000363号</div>
+            <div class="links"><a href="https://www.xjishu.com/about_10.html">版权与免责声明</a></div>
+            <div style="margin-top: 5px;">©2007-2026 X技术</div>
+        </div>
+    </div>
+</div>
+
+
+        <!-- 主页面内容 -->
+        <div class="main-content">
+            
+<div class="top-bar">
+    <div class="top-bar-left">
+        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        <img src="https://img.xjishu.com/images/logo.png" alt="X技术" class="top-bar-logo">
+        <span class="top-bar-ts"><i class="fas fa-lightbulb" style="color: #f5a623; font-size: 16px;"></i> 在这里输入关键词检索技术 <i class="fas fa-arrow-down" style="color: #f5a623; font-size: 16px;"></i></span>
+    </div>
+    <div class="top-bar-right" id="loginTrigger">
+        👤 登录
+    </div>
+</div>
+
+<div class="search-container">
+    <input type="text" class="search-input" placeholder="点此输入关键词检索技术" id="patentText" onkeydown="if(event.keyCode==13){patentS(); return false;}">
+    <button class="search-btn" id="searchBtn" onclick="patentS();return false;">搜索</button>
+</div>
+
+
+            <div class="list-container">
+                <div class="art-header">
+                    <h2 class="title">
+                        玻璃破碎检测方法、玻璃破碎报警器及存储介质与流程</h2>
+                    <div class="art-meta">
+                        <span class="doc-badge">📄 文档序号：16602225
+                            &nbsp;&nbsp;阅读：746</span>
+                        <span>📅发布日期：2019-01-14
+                            &nbsp;&nbsp;来源：国知局</span>
+                    </div>
+                    <div class="art-meta">
+                        <span>导航：<a href="https://www.xjishu.com/" title="X技术首页"> X技术</a> &gt; <a href="https://www.xjishu.com/zhuanli/" title="最新专利">最新专利</a>&gt;<a href="https://www.xjishu.com/zhuanli/52/" title="测量装置的制造及其应用技术类专利技术">测量装置的制造及其应用技术</a></span>
+                    </div>
+                </div>
+                <!-- 独立的装饰分割线：位于导航文字与正文之间 -->
+                <hr class="divider-line" aria-hidden="true">
+                <div class="con-box">
+                    <div class="art-body">
+                        <div class="PboxDIV"><b>技术简介：</b><br/>本专利针对玻璃破碎检测误报率高的问题，提出一种基于音频信号频率分析的检测方法。通过采集环境音频波形，过滤6kHz以上及4kHz以下干扰频率，分时段分析波峰频率区间变化特征，结合直流电压模型进行综合判断，有效提升检测精度。该方法显著降低误报率，优化用户使用体验。<br/><b>关键词：</b>玻璃破碎检测,频率分析</div><span id="imgshows"><img src="https://img.xjishu.com/img/zl/2019/1/10/2032416949835.gif" alt="玻璃破碎检测方法、玻璃破碎报警器及存储介质与流程图" /></span><p>本发明涉及安防领域，特别是涉及一种玻璃破碎检测方法、玻璃破碎报警器及存储介质。</p><p><br/><b>背景技术：</b><br/></p><p>玻璃破碎报警器的主要用途是检测到有玻璃破碎发生时，发出报警信号。传统的玻璃破碎报警器主要依靠检测环境的声音的强度来实现报警：当声音的强度达到一定的值后，就会发生报警。由于周边环境能够产生大音量的东西较多，导致这种检测方法的误报现象非常严重，如铁门的开关门声、汽车的喇叭声、较大的音响音乐声等都可能会导致误报，误报率太高极大的影响到用户体验。</p><p><br/><b>技术实现要素：</b><br/></p><p>基于此，有必要针对传统的玻璃破碎报警器误报率高导致用户体验较差的问题，提供一种玻璃破碎检测方法、玻璃破碎报警器及存储介质。</p><p>本发明第一方面提供一种玻璃破碎检测方法，包括如下步骤：</p><p>获取周边环境的音频信息，并得到音频信号波形；</p><p>对音频信息进行预设处理，保留处于预设频率区间的音频信号波形；</p><p>根据不同时刻的信号波形的波峰所处的频率区间判断玻璃的破碎信息。</p><p>在其中一个实施例中，所述对音频信息进行预设处理，保留处于预设频率区间的频率采集点的步骤具体包括：</p><p>去除频率大于6khz的频率采集点，并去除频率小于4khz的频率采集点。</p><p>在其中一个实施例中，所述根据不同时刻的信号波形的波峰所处的频率区间判断玻璃的破碎信息的步骤具体包括：</p><p>确定音频信号波形内第一个处于第一预设频率区间的初始波形；</p><p>获取初始波形之后的第一预设时间内的多个音频信号波形的波峰的频率并判断频率所属区间；</p><p>获取第一预设时间之后的第二预设时间内的多个音频信号波形的波峰的频率并判断频率所属区间；</p><p>获取第二预设时间之后的第三预设时间内的多个音频信号波形的波峰的频率并判断频率所属区间；</p><p>获取第三预设时间之后的第四预设时间内的多个音频信号波形的波峰的频率并判断频率所属区间；</p><p>若第一预设时间内波峰的频率处于第一预设频率区间的音频信号波形的数量大于预设值，且第二预设时间内波峰的频率处于第二预设频率区间的音频信号波形的数量大于预设值，第三预设时间内波峰的频率处于第三预设频率区间的音频信号波形的数量大于预设值，第四预设时间内波峰的频率处于第四预设频率区间的音频信号波形的数量大于预设值，则判断发生了玻璃破碎。</p><p>在其中一个实施例中，所述第一预设频率区间为5.3khz～5.8khz，所述第二预设频率区间为4.5khz～5.0khz，所述第三预设频率区间为5.0khz～6.0khz，所述第四预设频率区间为4.0khz～5.0khz。</p><p>在其中一个实施例中，所述根据不同时刻的信号波形的波峰所处的频率区间判断玻璃的破碎信息的步骤还包括：</p><p>若第一预设时间内波峰的频率处于第一预设频率区间的音频信号波形的数量小于预设值，或第二预设时间内波峰的频率处于第二预设频率区间的音频信号波形的数量小于预设值，或第三预设时间内波峰的频率处于第一预设频率区间的音频信号波形的数量小于预设值，或第四预设时间内波峰的频率处于第四预设频率区间的音频信号波形的数量小于预设值，继续查找下一个处于第一预设频率区间的音频信号波形。</p><p>在其中一个实施例中，所述获取周边环境的音频信息具体为电压采样。</p><p>在其中一个实施例中，所述根据不同时刻的信号波形的波峰所处的频率区间判断玻璃的破碎信息的步骤具体包括：</p><p>将采样电压由交流信号转换成直流信号，得到直流电压-时间函数模型；</p><p>根据直流电压-时间函数模型的形状得到玻璃的破碎信息。</p><p>本发明实施例的玻璃破碎检测方法，通过去除干扰采集点，保留处于预设频率区间的频率采集点，再对不同时间段的采集的频率采集点所处的频率区间进行分析，从而判断是否发生了玻璃破碎现象，极大的降低了误报率，提高了用户的使用体验。</p><p>本发明第二方面提供一种玻璃破碎报警器，包括：</p><p>音频信息采集部件，获取周边环境的音频信息，并得到音频信号波形；</p><p>预处理部件，用于对音频信息进行预设处理，保留处于预设频率区间的频率采集点；</p><p>逻辑判断部件，根据不同时刻的信号波形的波峰所处的频率区间判断玻璃的破碎信息；</p><p>报警部件，用于在发生玻璃破碎时发出报警信号。</p><p>在其中一个实施例中，其中，所述预处理部件包括：</p><p>第一过滤组件，用于去除频率大于6khz的频率采集点；</p><p>第二过滤组件，用于去除频率小于4khz的频率采集点；</p><p>其中，所述逻辑判断部件包括：</p><p>初始波形确定组件，用于确定音频信号波形内第一个处于第一预设频率区间的初始波形；</p><p>第一判断组件，用于获取初始波形之后的第一预设时间内的多个音频信号波形的波峰的频率并判断频率所属区间；</p><p>第二判断组件，用于获取第一预设时间之后的第二预设时间内的多个音频信号波形的波峰的频率并判断频率所属区间；</p><p>第三判断组件，用于获取第二预设时间之后的第三预设时间内的多个音频信号波形的波峰的频率并判断频率所属区间；</p><p>第四判断组件，用于获取第三预设时间之后的第四预设时间内的多个音频信号波形的波峰的频率并判断频率所属区间；及</p><p>综合判断组件，用于获取第一判断组件、第二判断组件、第三判断组件、第四判断组件的判断结果，若第一预设时间内波峰的频率处于第一预设频率区间的音频信号波形的数量大于预设值，且第二预设时间内波峰的频率处于第二预设频率区间的音频信号波形的数量大于预设值，第三预设时间内波峰的频率处于第三预设频率区间的音频信号波形的数量大于预设值，第四预设时间内波峰的频率处于第四预设频率区间的音频信号波形的数量大于预设值，则判断发生了玻璃破碎。</p><p>本发明实施例的玻璃破碎报警器，通过去除干扰采集点，保留处于预设频率区间的频率采集点，再对不同时间段的采集的频率采集点所处的频率区间进行分析，从而判断是否发生了玻璃破碎现象，极大的降低了误报率，提高了用户的使用体验。</p><p>本发明第三方面提供一种机器可读存储介质，其上存储有计算机程序，其中所述计算机程序在由处理器执行时实现上述任一所述的玻璃破碎检测方法。</p><p>附图说明</p><p>图1为本发明一实施例的玻璃破碎检测方法的流程图；</p><p>图2为本发明又一实施例的玻璃破碎检测方法的流程图；</p><p>图3为本发明又一实施例的玻璃破碎检测方法的流程图；</p><p>图4为本发明一实施例的玻璃破碎报警器的结构框图；</p><p>图5为本发明一实施例的玻璃破碎报警器的预处理部件的结构框图；</p><p>图6为本发明一实施例的玻璃破碎报警器的逻辑判断部件的结构框图；</p><p>图7为本发明又一实施例的玻璃破碎报警器的结构框图。</p><p>具体实施方式</p><p>为了便于理解本发明，下面将参照相关附图对本发明进行更全面的描述。附图中给出了本发明的较佳实施方式。但是，本发明可以以许多不同的形式来实现，并不限于本文所描述的实施方式。相反地，提供这些实施方式的目的是使对本发明的公开内容理解的更加透彻全面。</p><p>需要说明的是，当元件被称为“固定于”另一个元件，它可以直接在另一个元件上或者也可以存在居中的元件。当一个元件被认为是“连接”另一个元件，它可以是直接连接到另一个元件或者可能同时存在居中元件。本文所使用的术语“垂直的”、“水平的”、“左”、“右”以及类似的表述只是为了说明的目的，并不表示是唯一的实施方式。</p><p>除非另有定义，本文所使用的所有的技术和科学术语与属于本发明的技术领域的技术人员通常理解的含义相同。本文中在本发明的说明书中所使用的术语只是为了描述具体的实施方式的目的，不是旨在于限制本发明。本文所使用的术语“及/或”包括一个或多个相关的所列项目的任意的和所有的组合。</p><p>请参阅图1，示例性的示出了本发明一实施例的玻璃破碎检测方法的流程图，所述玻璃破碎检测方法可以应用于玻璃破碎报警器，可以极大的降低玻璃破碎报警器的误报率，提升用户体验。</p><p>如图1所示，玻璃破碎检测方法可以包括：</p><p>s102：获取周边环境的音频信息，并得到音频信号波形；</p><p>在本发明的实施例中，可以通过采集周边环境的音频信息，并在一定分析的基础上得到玻璃的破碎信息，因此，首先需要获取玻璃报警器所处环境的音频信息。</p><p>具体的，可以在玻璃报警器内置一个音频采样元件，例如，可以是麦克风，通过音频采样元件实时采集周边环境的音频信息，并得到多个连续的音频信号波形，音频信号波形具有间隔的多个波峰，可以通过波峰所处的频率判断采集的音频所述的频率区间。</p><p>在具体的实施例中，音频采样元件的采样可以为电压采样。在接收到不同频率的音频信号时，可以引起音频采样元件的电压变化，从而，可以通过音频采样元件的电压变化来标识不同频率的音频信号。可以理解，不同频率的音频信号与不同的电压之间可以通过一关联函数进行关联，从而使音频信号与电压能够相互转化。</p><p>s104：对音频信息进行预设处理，保留处于预设频率区间的音频信号波形；</p><p>在完成音频采样后，为了避免错误报警，需要对采样的音频信号按照预设的规则进行处理，消除偏差较大的音频信号。例如，汽车的喇叭声等高分贝的声音被采集后，其采样的频率采样点拟合形成的波形与玻璃破碎的的波形相去较大，因而，可以预先除去这样的高分贝声音的频率采集点。同理，由于玻璃的破碎的声音清脆，具有一定的声音强度，因此，也可以将过低的声音进行过滤处理。从而，通过初步的处理，可以滤去和玻璃破碎的声音相差较大的音频信号波形，从而降低分析的区间，提升分析的精度，有利于降低误报。</p><p>请参阅图2，在具体的实施例中，步骤s104可以包括如下子步骤：</p><p>s41：去除频率大于6khz的频率采集点，并去除频率小于4khz的频率采集点；</p><p>玻璃在破碎时，声音的频率不会高于6khz，因此，可以将采集到的大于频率大于6khz的频率采集点除去。同时，玻璃在破碎时具有一定的声音强度，声音的频率不会低于4khz，因此，可以将采集到的大于频率小于4khz的频率采集点除去。</p><p>s106：根据不同时刻的信号波形的波峰所处的频率区间判断玻璃的破碎信息。</p><p>玻璃破碎的声音具有连续变化的趋势，因此，只要采集的音频信号波形符合玻璃破碎的变化波形，即可认定为发生了玻璃破碎。</p><p>请参阅图3，具体的，步骤s106可以包括如下子步骤：</p><p>s61：确定音频信号波形内第一个波峰的频率处于第一预设频率区间的初始波形；</p><p>在去除了干扰的音频信号波形后，只保留了处于4khz～6khz这个频率区间的音频信号波形，按照时间确定多个连续的音频信号波形内第一个处于第一预设频率区间的初始波形，其中，第一预设频率区间为玻璃破碎的第一阶段的频率区间。</p><p>可以理解，由于音频采集的滞后性，因此，可以直接在每接收一个新的音频信号波形的时候即判断波峰的频率是否处于第一预设频率区间。</p><p>s62：获取初始波形之后的第一预设时间内的多个音频信号波形的波峰的频率并判断频率所属区间；</p><p>在确定初始波形后，在接下来的第一预设时间内，如果第一预设时间内的音频信号波形的波峰的频率均处于第一预设频率区间，则说明，采集的音频信号符合玻璃破碎的第一阶段的音频发生规律，可能发生了玻璃破碎现象。在具体的实施例中，第一预设时间内可以包括50～80个频率采集点，第一预设频率区间可以是5.3khz～5.8khz。</p><p>可以理解，在每接收一个音频信号波形时，即可以判断该音频信号波形的波峰的频率所处的频率区间，如果在初始波形后的50～80个音频信号波形的波峰的频率落在第一预设频率区间，则需要进行下一步的判断，否则，则可以判断没有发生玻璃破碎现象。</p><p>s63：获取第一预设时间之后的第二预设时间内的多个音频信号波形的波峰的频率并判断频率所属区间；</p><p>当第一预设时间符合玻璃破碎的音频发生规律时，继续判断后续接收的若干个音频信号波形的波峰的频率所属区间，若属于第二预设频率区间，则说明第二预设时间的音频频率符合玻璃破碎的音频发生规律，需要进入下一步继续判断，否则，则可以判断没有发生玻璃破碎现象。</p><p>在具体的实施例中，第二预设时间内可以包括100～200个频率采集点，第二预设频率区间可以是4.5khz～5.0khz。</p><p>s64：获取第二预设时间之后的第三预设时间内的多个音频信号波形的波峰的频率并判断频率所属区间；</p><p>当第二预设时间符合玻璃破碎的音频发生规律时，继续判断后续接收的若干个音频信号波形的波峰的频率所属区间，若属于第三预设频率区间，则说明第三预设时间的音频频率符合玻璃破碎的音频发生规律，需要进入下一步继续判断，否则，则可以判断没有发生玻璃破碎现象。</p><p>在具体的实施例中，第三预设时间内可以包括100～200个频率采集点，所述第三预设频率区间可以为5.0khz～6.0khz。</p><p>s65：获取第三预设时间之后的第四预设时间内的多个音频信号波形的波峰的频率并判断频率所属区间；</p><p>当第三预设时间符合玻璃破碎的音频发生规律时，继续判断后续接收的若干个音频信号波形的波峰的频率所属区间，若属于第四预设频率区间，则说明第四预设时间的音频频率符合玻璃破碎的音频发生规律，即可以判断发生了玻璃破碎，否则，则可以判断没有发生玻璃破碎现象。</p><p>在具体的实施例中，第二预设时间内可以包括300～400个频率采集点，所述第四预设频率区间为4.0khz～5.0khz。</p><p>s66：若第一预设时间内波峰的频率处于第一预设频率区间的音频信号波形的数量大于预设值，且第二预设时间内波峰的频率处于第二预设频率区间的音频信号波形的数量大于预设值，第三预设时间内波峰的频率处于第三预设频率区间的音频信号波形的数量大于预设值，第四预设时间内波峰的频率处于第四预设频率区间的音频信号波形的数量大于预设值，则判断发生了玻璃破碎。</p><p>可以理解，为了消减误差，只要在对应的预设时间内，波峰的频率处于对应的预设频率区间的音频信号波形的数量大于预设值，即可以判断符合条件，可以进入下一步的判断操作。</p><p>可以理解，由于玻璃破碎的连续性，在第一预设时间、第二预设时间、第三预设时间及第四预设时间内包含的音频信号波形的数量包括了已经去除的音频信号波形。也就是说，在第一预设时间、第二预设之间、第三预设之间及第四预设时间内所包含的音频信号波形可能少于预定的音频信号波形的数量。</p><p>步骤s106还可以包括步骤：</p><p>s68：若第一预设时间内波峰的频率处于第一预设频率区间的音频信号波形的数量小于预设值，或第二预设时间内波峰的频率处于第二预设频率区间的音频信号波形的数量小于预设值，或第三预设时间内波峰的频率处于第一预设频率区间的音频信号波形的数量小于预设值，或第四预设时间内波峰的频率处于第四预设频率区间的音频信号波形的数量小于预设值，继续查找下一个波峰频率处于第一预设频率区间的音频信号波形。</p><p>在第一预设时间、第二预设之间、第三预设时间及第四预设时间内，若是采集的音频信号波形的波峰频率不符合预设的预设区间，即波峰的频率落入对应的预设频率区间的音频信号波形数少于预设值，则判断此前采集的音频信号并未发生玻璃破碎，因此，需要重新查找确定下一个初始波形。</p><p>可以理解，下一个波峰频率处于第一预设频率区间的音频信号波形的查找可以具有追溯性。也就是说，当接受到第n个音频信号波形时，判断没有发生玻璃破碎现象，则可以从第n个音频信号波形之前查找波峰频率处于第一预设频率区间的音频信号波形。</p><p>由于音频的采样为电压采样，因此，可以对采样电压进行处理后，再进行分析。具体的，采样电压为交流电压信号，可以将采样电压由交流信号转换成直流信号，得到直流电压-时间函数模型，再根据直流电压-时间函数模型的形状得到玻璃的破碎信息。</p><p>直流电压-时间的函数模型为线性函数模型，因此，将第一预设频率区间、第二预设频率区间、第三预设频率区间、第四预设频率区间通过关联函数换算为直流电压的多个阈值区间，从而可以通过电压值进行判断。</p><p>本发明实施例的玻璃破碎检测方法，通过去除干扰采集点，保留处于预设频率区间的频率采集点，再对不同时间段的采集的频率采集点所处的频率区间进行分析，从而判断是否发生了玻璃破碎现象，极大的降低了误报率，提高了用户的使用体验。</p><p>需要说明的是，对于方法实施例，为了简单描述，故将其都表述为一系列的动作组合，但是本领域技术人员应该知悉，本发明实施例并不受所描述的动作顺序的限制，因为依据本发明实施例，某些步骤可以采用其他顺序或者同时进行。其次，本领域技术人员也应该知悉，说明书中所描述的实施例均属于优选实施例，所涉及的动作并不一定是本发明实施例所必须的。</p><p>请参阅图4，示例性的示出了本发明一实施例的玻璃破碎报警器10的结构框图，具体可以包括以下部件：</p><p>音频信息采集部件110，获取周边环境的音频信息，并得到音频信号波形；</p><p>预处理部件120，用于对音频信息进行预设处理，保留处于预设频率区间的频率采集点；</p><p>逻辑判断部件130，根据不同时刻的信号波形的波峰所处的频率区间判断玻璃的破碎信息；</p><p>报警部件140，用于在发生玻璃破碎时发出报警信号。</p><p>请参阅图5，在一个或多个实施例中，所述预处理部件120可以包括：</p><p>第一过滤组件121，用于去除频率大于6khz的频率采集点；</p><p>第二过滤组件123，用于去除频率小于4khz的频率采集点；</p><p>请参阅图6，在一个或多个实施例中，所述逻辑判断部件130包括：</p><p>初始波形确定组件131，用于确定音频信号波形内第一个波峰频率处于第一预设频率区间的初始波形；</p><p>第一判断组件132，用于获取初始波形之后的第一预设时间内的多个音频信号波形的波峰的频率并判断频率所属区间；</p><p>第二判断组件133，用于获取第一预设时间之后的第二预设时间内的多个音频信号波形的波峰的频率并判断频率所属区间；</p><p>第三判断组件134，用于获取第二预设时间之后的第三预设时间内的多个音频信号波形的波峰的频率并判断频率所属区间；</p><p>第四判断组件135，用于获取第三预设时间之后的第四预设时间内的多个音频信号波形的波峰的频率并判断频率所属区间；及</p><p>综合判断组件136，用于获取第一判断组件、第二判断组件、第三判断组件、第四判断组件的判断结果，若第一预设时间内波峰的频率处于第一预设频率区间的音频信号波形的数量大于预设值，且第二预设时间内波峰的频率处于第二预设频率区间的音频信号波形的数量大于预设值，第三预设时间内波峰的频率处于第三预设频率区间的音频信号波形的数量大于预设值，第四预设时间内波峰的频率处于第四预设频率区间的音频信号波形的数量大于预设值，则判断发生了玻璃破碎。</p><p>在一个或多个实施例中，初始波形确定组件131还用于：在第一预设时间内波峰的频率处于第一预设频率区间的音频信号波形的数量小于预设值，且第二预设时间内波峰的频率处于第二预设频率区间的音频信号波形的数量小于预设值，且第三预设时间内波峰的频率处于第一预设频率区间的音频信号波形的数量小于预设值，且第四预设时间内波峰的频率处于第四预设频率区间的音频信号波形的数量小于预设值时，继续查找下一个波峰频率处于第一预设频率区间的音频信号波形。</p><p>在一个或多个实施例中，玻璃破碎报警器10还可以包括：</p><p>电压转换部件150，用于将采样电压由交流信号转换成直流信号，得到直流电压-时间函数模型。</p><p>本发明实施例的玻璃破碎报警器10，通过去除干扰采集点，保留处于预设频率区间的频率采集点，再对不同时间段的采集的频率采集点所处的频率区间进行分析，从而判断是否发生了玻璃破碎现象，极大的降低了误报率，提高了用户的使用体验。</p><p>本发明一实施例还提供一种机器可读存储介质，其上存储有计算机程序，其中所述计算机程序在由处理器执行时实现上述任一实施例所述的玻璃破碎检测方法。</p><p>所述系统/计算机装置集成的部件/模块/单元如果以软件功能单元的形式实现并作为独立的产品销售或使用时，可以存储在一个计算机可读取存储介质中。基于这样的理解，本发明实现上述实施方式方法中的全部或部分流程，也可以通过计算机程序来指令相关的硬件来完成，所述的计算机程序可存储于一计算机可读存储介质中，所述计算机程序在被处理器执行时，可实现上述各个方法实施方式的步骤。其中，所述计算机程序包括计算机程序代码，所述计算机程序代码可以为源代码形式、对象代码形式、可执行文件或某些中间形式等。所述计算机可读存储介质可以包括：能够携带所述计算机程序代码的任何实体或装置、记录介质、u盘、移动硬盘、磁碟、光盘、计算机存储器、只读存储器(rom，read-onlymemory)、随机存取存储器(ram，randomaccessmemory)、电载波信号、电信信号以及软件分发介质等。需要说明的是，所述计算机可读介质包含的内容可以根据司法管辖区内立法和专利实践的要求进行适当的增减，例如在某些司法管辖区，根据立法和专利实践，计算机可读介质不包括电载波信号和电信信号。</p><p>在本发明所提供的几个具体实施方式中，应该理解到，所揭露的系统和方法，可以通过其它的方式实现。例如，以上所描述的系统实施方式仅仅是示意性的，例如，所述部件的划分，仅仅为一种逻辑功能划分，实际实现时可以有另外的划分方式。</p><p>另外，在本发明各个实施例中的各功能模块/部件可以集成在相同处理模块/部件中，也可以是各个模块/部件单独物理存在，也可以两个或两个以上模块/部件集成在相同模块/部件中。上述集成的模块/部件既可以采用硬件的形式实现，也可以采用硬件加软件功能模块/部件的形式实现。</p><p>对于本领域技术人员而言，显然本发明实施例不限于上述示范性实施例的细节，而且在不背离本发明实施例的精神或基本特征的情况下，能够以其他的具体形式实现本发明实施例。因此，无论从哪一点来看，均应将实施例看作是示范性的，而且是非限制性的，本发明实施例的范围由所附权利要求而不是上述说明限定，因此旨在将落在权利要求的等同要件的含义和范围内的所有变化涵括在本发明实施例内。不应将权利要求中的任何附图标记视为限制所涉及的权利要求。此外，显然“包括”一词不排除其他单元或步骤，单数不排除复数。系统、装置或终端权利要求中陈述的多个单元、模块或装置也可以由同一个单元、模块或装置通过软件或者硬件来实现。第一，第二等词语用来表示名称，而并不表示任何特定的顺序。</p><p>以上所述实施例仅表达了本发明的几种实施方式，其描述较为具体和详细，但并不能因此而理解为对发明专利范围的限制。应当指出的是，对于本领域的普通技术人员来说，在不脱离本发明构思的前提下，还可以做出若干变形和改进，这些都属于本发明的保护范围。因此，本发明专利的保护范围应以所附权利要求为准。</p>
+                    </div>
+                    <div class="gradBox"></div>
+                </div>
+                <div class="pages-module">
+    <a href="201810980607.html" class="page-item current">1</a>
+    <a href="201810980607_2.html" class="page-item">2</a>
+</div>
+
+                <!-- ========== 2. 下载按钮 ========== -->
+                <div class="download-wrapper">
+                    <a href="https://www.xjishu.com/zhuanli/down/16602225.html" class="btn-download" style="display: inline-flex; align-items: center; gap: 12px; background: linear-gradient(145deg, #107c07, #0d7005); color: #f6f6f6; font-weight: 700; font-size: 18px; padding: 14px 38px; border-radius: 60px; text-decoration: none; box-shadow: 0 8px 28px rgba(245, 138, 30, 0.45); transition: all 0.25s; border: 1px solid rgba(255,215,100,0.6); animation: glowPulse 2s infinite;">
+                        <span><i class="fas fa-file-pdf"></i> 完整全部详细技术资料下载</span>
+                    </a>
+                </div>
+
+                <!-- ========== 3. 信息列表 三行 (桌面/移动均为三行) ========== -->
+                <div class="info-grid">
+                    <div class="info-item"><span class="label">📌 声明</span><span class="value">该技术已申请专利。仅供学习研究，如用于商业用途，请联系技术所有人。</span></div>
+                    <div class="info-item"><span class="label">👨‍🔬 研发人员</span><span class="value">杨建辉;刘建平;韩良波</span></div><div class="info-item"><span class="label">🏢 技术所有人</span><span class="value highlight">深圳市刻锐智能科技有限公司</span></div>
+                </div>
+
+                <!-- ========== 4. 发明人链接 ========== -->
+                <div id="showFMR" class="inventor-link">
+                    <a href="https://www.xjishu.com/fmr_16602225.html">我是此专利的发明人</a>
+                </div>
+                <div class="inventor-link" >
+<a id="linkFindInvestor" href="javascript:void(0);">我有科技项目，找投资人</a>
+</div>
+
+                <div id="showPageW" class="art-meta">
+                    <span>上一篇：<a href="https://www.xjishu.com/zhuanli/52/201811007116.html">一种基于静力触探试验的剪切波速估算方法与流程</a></span><span>下一篇：<a  href="https://www.xjishu.com/zhuanli/52/201810930084.html">大型储罐底板焊缝健康状态在线监测方法与流程</a></span>
+                </div>
+                <!-- ========== 5. 同类技术 ========== -->
+
+                
+                        <div class="col-box">
+                            <div class="col-box-header">同类技术</div>
+                            <div class="col-box-list">
+                                <ul>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/62/202421596380.html">一种Lora无线玻璃破碎监测传感器的制作方法</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/52/202220880234.html">一种具有玻璃破碎传感器的玻璃系统的制作方法</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/52/202222105417.html">一种玻璃破碎检测装置的制作方法</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/52/202110568473.html">一种具有玻璃破碎传感器的玻璃系统的制作方法</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/52/201910959215.html">一种准确高灵敏的玻璃破碎检测算法的制作方法</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/52/201910330588.html">一种玻璃破碎检测装置及方法与流程</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/52/201910330576.html">一种玻璃破碎检测装置及方法与流程</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/55/CN105975884.html">一种检测玻璃破碎的系统及方法</a></li>
+                    
+                        </ul>
+                </div>
+                 </div>
+                    
+
+                <!-- ========== 6. 留言板 ========== -->
+                <div class="comment-box-wrapper">
+                    <div class="comment-header">
+                        <span class="tit">网友评论留言</span>
+                        <span class="raty-tit">评论:
+                            0
+                            条</span>
+                    </div>
+
+
+                    <div class="comment-list">
+                        <ul>
+
+                            
+                            <li>还没有人留言。</li>
+                        </ul>
+                    </div>
+
+                    <div class="col-comment">
+                        <div class="comment-box">
+                            <textarea id="beizhu" cols="30" rows="3" class="form-control" placeholder="写下您的评论留言…" onkeydown="if(event.keyCode==13){add_fb('16602225'); return false;}"></textarea>
+                        </div>
+                        <div class="comment-footer">
+                            <div class="comment-text">文明评论，给您点赞！</div>
+                            <button class="btn btn-submit" onclick="add_fb('16602225')" id="tijiaohuifu">发布评论</button>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+        <!-- ========== 登录注册弹窗 ========== -->
+        
+<div class="login-overlay" id="loginOverlay">
+    <div class="login-panel">
+        <button class="login-close" onclick="closeLoginModal()">×</button>
+
+        <div class="login-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            手机用户登录 & 注册
+        </div>
+
+        <div class="login-subtitle" id="loginSubtitle">输入您的手机号，系统将自动引导您登录或注册</div>
+
+        <div class="login-form-group">
+            <input type="tel" id="mobileInput" class="login-input" placeholder="请输入你的手机号" maxlength="11" inputmode="numeric" pattern="[0-9]*">
+        </div>
+
+        <div class="toast-message" id="toastMessage"></div>
+
+        <div class="login-form-group password-group" id="passwordGroup">
+            <input type="password" id="passwordInput" class="login-input" placeholder="请输入密码">
+        </div>
+
+        <div class="login-form-group code-group" id="codeGroup">
+            <div class="code-input-row">
+                <input type="text" id="codeInput" class="login-input" placeholder="请输入验证码" maxlength="4" inputmode="numeric" pattern="[0-9]*">
+                <button type="button" class="resend-btn" id="resendBtn" disabled>重新发送</button>
+            </div>
+        </div>
+
+        <button class="login-action-btn" id="nextBtn">下一步</button>
+
+        <div class="action-buttons-group" id="actionButtons">
+            <button class="login-action-btn" id="actionBtn">登录</button>
+        </div>
+
+        <button class="login-action-btn" id="codeBtn" style="display: none;">验证</button>
+
+        <div class="login-agreement">
+            <span class="icon">✔</span> 我已同意 <span class="links"><a href="https://www.xjishu.com/about_10.html" target="_blank">《用户协议》</a></span>
+        </div>
+    </div>
+</div>
+    </div>
+    <script>
+        var xjishuUrl = "https://www.xjishu.com/";
+    </script>
+    <script src="https://www.xjishu.com/js/LeftMenu.js"></script>
+
+</body>
+</html>
+
+<script>
+    // 页面加载完成后执行，本页面独有的 JS 逻辑
+    // 1. 获取元素
+    var artBody = document.querySelector('.art-body');
+    var conBox = document.querySelector('.con-box');
+    var gradBox = document.querySelector('.gradBox');
+    var imgshows = document.getElementById('imgshows');
+    var patentText = document.getElementById('patentText');
+    var artHeight = artBody ? artBody.offsetHeight : 0;
+    var lenthgH = 1300;
+    
+    if (artHeight < lenthgH) {
+        lenthgH = artHeight / 2;
+    } else {
+        lenthgH = artHeight / 4;
+        if (lenthgH > 1300) {
+            lenthgH = 1300;
+        }
+    }
+   
+    // 检查 PboxDIV 是否存在
+    var hasPbox = document.querySelectorAll('div.PboxDIV').length > 0;
+    if (hasPbox) {
+        lenthgH = lenthgH + 250;
+    }
+
+    var tu = "1";
+
+    // 2. 图片加载逻辑（用原生 JS 替代 jQuery 的 $.ajax / img load）
+    var tu = "1";
+
+    if (tu != "") {
+        window.addEventListener('DOMContentLoaded', function () {
+            var img = document.querySelector('#imgshows img');
+
+            function adjustHeight(success) {
+                if (gradBox) gradBox.style.display = 'block';
+                if (conBox) {
+                    var h = success ? lenthgH + img.height : lenthgH;
+                    conBox.style.height = h + 'px';
+                    conBox.style.overflow = 'hidden';
+                }
+            }
+
+            if (!img) {
+                adjustHeight(false);
+                return;
+            }
+
+            // 图片已就绪（缓存命中 / 加载很快）
+            if (img.complete) {
+                // naturalWidth > 0 表示加载成功，0 表示失败
+                adjustHeight(img.naturalWidth > 0);
+            } else {
+                // 图片还没加载完，等事件
+                img.addEventListener('load', function () { adjustHeight(true); });
+                img.addEventListener('error', function () { adjustHeight(false); });
+            }
+        });
+    } else {
+        if (gradBox) gradBox.style.display = 'block';
+        if (conBox) {
+            conBox.style.height = lenthgH + 'px';
+            conBox.style.overflow = 'hidden';
+        }
+    }
+
+    // 3. 提取 title 文字赋值给 patentText
+    var titleTag = document.getElementsByTagName('title')[0];
+    if (titleTag) {
+        var titleText = titleTag.innerText;
+        var cleanText = titleText
+            .replace('的制作方法', '')
+            .replace('与流程', '')
+            .replace('一种', '')
+            .replace('的制造方法', '')
+            .replace('及其制造方法', '')
+            .replace('的方法', '')
+            .replace('及其制备方法', '')
+            .replace('及其工艺', '')
+            .replace('的装置', '')
+            .replace('装置', '')
+            .replace('_2', '')
+            .replace('_3', '')
+            .replace('\t', '');
+        if (patentText) {
+            patentText.value = cleanText;
+        }
+    }
+    //留言处理
+    function add_fb(pid) {
+        var tijiaoBtn = document.getElementById('tijiaohuifu');
+        var beizhu = document.getElementById('beizhu');
+
+        tijiaoBtn.innerHTML = "提交中...";
+        var con = beizhu.value;
+
+        if (con.length === 0) {
+            alert("请输入留言内容");
+            tijiaoBtn.innerHTML = "提交";
+            return;
+        }
+        fetch('https://www.xjishu.com/ashx/AddHuifu.ashx', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
+            },
+            body: 'pid=' + encodeURIComponent(pid) + '&c=' + encodeURIComponent(con) + '&tb=C&ty=1'
+        })
+            .then(function (response) { return response.json(); })
+            .then(function (json) {
+                if (json.data >= 1) {
+                    alert("留言成功！审核后可以看到。");
+                    beizhu.value = "";
+                    tijiaoBtn.innerHTML = "评论成功,等待审核";
+                } else if (json.data < 0) {
+                    alert("短时间禁止重复留言！");
+                } else {
+                    alert("留言失败，请联系管理员！");
+                }
+            })
+            .catch(function (err) {
+                alert("留言失败，请联系管理员！");
+                tijiaoBtn.innerHTML = "提交";
+            });
+    }
+
+</script>
+
+<script>
+    document.getElementById('linkFindInvestor').addEventListener('click', function () {
+        // 1. 请求你的 ashx 接口检查登录状态
+        fetch('https://www.xjishu.com/ashx/logins.ashx')
+            .then(response => response.text())
+            .then(data => {
+                // 2. 判断返回的数据
+                if (data.trim() === "0") {
+                    // 未登录：弹出登录框
+                    if (typeof openLoginModal === 'function') {
+                        openLoginModal();
+                    } else {
+                        alert("请先登录！");
+                    }
+                } else {
+                    // 已登录：直接跳转
+                    // 注意：这里使用你原本的跳转地址
+                    window.location.href = 'https://www.xjishu.com/huiyuan/addxm.aspx';
+                }
+            })
+            .catch(error => {
+                console.error('检查登录状态失败:', error);
+                alert("系统繁忙，请稍后再试");
+            });
+    });
+</script>

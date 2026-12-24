@@ -1,0 +1,433 @@
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head id="head1"><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" /><title>
+	一种基于频谱分析的车窗远程防盗报警系统及方法与流程
+</title><meta property="og:title" content="一种基于频谱分析的车窗远程防盗报警系统及方法与流程" />
+<meta property="og:site_name" content="X技术" />
+<meta property="og:image" content="https://img.xjishu.com/img/zl/2022/2/1/lmiskeqjs.jpg" />
+
+<link href="https://www.xjishu.com/css/css-2.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"></head>
+
+
+<body>
+    <div class="app-wrappers">
+        <!-- 遮罩层 (侧边栏) -->
+        <div class="sidebar-overlay" id="overlay"></div>
+
+        <!-- 侧边栏 -->
+        
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <a href="https://www.xjishu.com/"><img src="https://img.xjishu.com/images/logo.png" alt="X技术" class="logo"></a>
+        <span class="close-btn" onclick="toggleSidebar()">×</span>
+    </div>
+    <div class="sidebar-nav">
+        <a href="https://www.xjishu.com/" >
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-house"></i></span> <span class="nav-title">检索首页</span></div>
+            <div class="sub-text">检索浏览自己需要的技术</div>
+        </a>
+        <a href="https://www.xjishu.com/techlist.aspx" >
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-seedling"></i></span> <span class="nav-title">小本创业技术</span></div>
+            <div class="sub-text">指定会员赠送，无惧经济下行，摆摊也能创业</div>
+        </a>
+        <a href="https://www.xjishu.com/PatentClassSort.aspx" >
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-file-lines"></i></span> <span class="nav-title">技术分类</span></div>
+            <div class="sub-text">技术分类浏览</div>
+        </a>
+        
+        <div style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 15px;"></div>
+        
+        <a href="https://www.xjishu.com/huiyuan/BuyCoin.aspx" class="need-login">
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-crown"></i></span> <span class="nav-title">买技术币</span></div>
+            <div class="sub-text" id="coinsNum">当前技术币：0</div>
+            <div class="sub-text">永久有效，无过期时间</div>
+        </a>
+        <a href="https://www.xjishu.com/huiyuan/xmlist.aspx" class="need-login">
+    <div class="nav-main-row"><span class="icon"><i class="fas fa-dollar-sign"></i></span> <span class="nav-title">我有项目找资金</span></div>
+    <div class="sub-text">有技术项目需要融资，免费对接投资人与对口企业</div>
+</a>
+        <a href="https://www.xjishu.com/huiyuan/DownHistory.aspx" class="need-login">
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-download"></i></span> <span class="nav-title">下载记录</span></div>
+            <div class="sub-text">下载过的技术资料</div>
+        </a>
+        <a href="https://www.xjishu.com/huiyuan/ViewingHistory.aspx" class="need-login">
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-clock"></i></span> <span class="nav-title">浏览历史</span></div>
+            <div class="sub-text">浏览过的技术在这里</div>
+        </a>
+        <a href="https://www.xjishu.com/huiyuan/PassModify.aspx" class="need-login">
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-gear"></i></span> <span class="nav-title">密码修改</span></div>
+            <div class="sub-text">修改您的密码</div>
+        </a>
+        <a href="#" onclick="loginout()">
+            <div class="nav-main-row"><span class="icon"><i class="fas fa-eject"></i></span> <span class="nav-title">退出登录</span></div>
+            <div class="sub-text" id="loginoutText">退出当前登录，如您想保持登录请勿退出</div>
+        </a>
+    </div>
+    <div class="sidebar-footer">
+        <div class="title">联系我们</div>
+        <div>工作时间：9:00 - 22:00</div>
+        <div class="links">值班电话：<a href="tel:18102071363">18102071363</a></div>
+        <div class="title" style="margin-top: 15px;">关于我们</div>
+        
+        <div class="links"><a href="https://www.xjishu.com/about_2.html">我们是谁</a></div>
+        <div class="title" style="margin-top: 15px;">友情链接</div>
+        <div class="links"><a href="https://www.xjishu.com/baidulist.aspx">国</a><a href="https://www.most.gov.cn" title="国家科技部" target="_blank">家科技部</a> <a href="https://www.cnipa.gov.cn" target="_blank" title="中国知识产权局">国家知识产权局</a></div>
+        <div style="margin-top: 10px; font-size: 10px; color: #999;">
+            <div class="links"><a href="https://beian.miit.gov.cn/">津ICP备16005673号-3</a> </div>
+            <div>🛡️ 津公网安备 12019202000363号</div>
+            <div class="links"><a href="https://www.xjishu.com/about_10.html">版权与免责声明</a></div>
+            <div style="margin-top: 5px;">©2007-2026 X技术</div>
+        </div>
+    </div>
+</div>
+
+
+        <!-- 主页面内容 -->
+        <div class="main-content">
+            
+<div class="top-bar">
+    <div class="top-bar-left">
+        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        <img src="https://img.xjishu.com/images/logo.png" alt="X技术" class="top-bar-logo">
+        <span class="top-bar-ts"><i class="fas fa-lightbulb" style="color: #f5a623; font-size: 16px;"></i> 在这里输入关键词检索技术 <i class="fas fa-arrow-down" style="color: #f5a623; font-size: 16px;"></i></span>
+    </div>
+    <div class="top-bar-right" id="loginTrigger">
+        👤 登录
+    </div>
+</div>
+
+<div class="search-container">
+    <input type="text" class="search-input" placeholder="点此输入关键词检索技术" id="patentText" onkeydown="if(event.keyCode==13){patentS(); return false;}">
+    <button class="search-btn" id="searchBtn" onclick="patentS();return false;">搜索</button>
+</div>
+
+
+            <div class="list-container">
+                <div class="art-header">
+                    <h2 class="title">
+                        一种基于频谱分析的车窗远程防盗报警系统及方法与流程</h2>
+                    <div class="art-meta">
+                        <span class="doc-badge">📄 文档序号：28751807
+                            &nbsp;&nbsp;阅读：181</span>
+                        <span>📅发布日期：2022-02-08
+                            &nbsp;&nbsp;来源：国知局</span>
+                    </div>
+                    <div class="art-meta">
+                        <span>导航：<a href="https://www.xjishu.com/" title="X技术首页"> X技术</a> &gt; <a href="https://www.xjishu.com/zhuanli/" title="最新专利">最新专利</a>&gt;<a href="https://www.xjishu.com/zhuanli/29/" title="车辆装置的制造及其改造技术类专利技术">车辆装置的制造及其改造技术</a></span>
+                    </div>
+                </div>
+                <!-- 独立的装饰分割线：位于导航文字与正文之间 -->
+                <hr class="divider-line" aria-hidden="true">
+                <div class="con-box">
+                    <div class="art-body">
+                        <span id="imgshows"><img src="https://img.xjishu.com/img/zl/2022/2/1/lmiskeqjs.jpg" alt="基于频谱分析的车窗远程防盗报警系统及方法与流程图" /></span><br/>1.本发明涉及一种基于频谱分析的车窗远程防盗报警系统及方法。<br/><br/><b>背景技术：</b><br/>2.现有技术通过远程控制器震动模块检测车辆震动来进行报警提示，但因车窗碎裂对车体产生的震动微小，只能通过提高震动检测技术的灵敏度来实现。与此同时，外部环境的影响，例如鞭炮、风力等都会使车体产生微小震动，提高检测灵敏度极易造成误报警。故需降低振动检测灵敏度，因此此技术目前无法精确检测到车窗砸碎的报警。<br/>3.已有的发明创造一般采用车窗防护膜、车窗导电装置等，此技术需增设零件会导致造车成本增加，目前无基于声音频谱分析的车窗远程防盗报警的方法。<br/>4.专利文献1(cn105292049a)涉及一种汽车车窗防盗报警器，属于汽车防盗领域。发明包括：车窗防护膜、接触模块、防盗终控器,所述接触模块包括:壳体,壳体内设有导电板,导电板一端设导触点,导电板另端与导线连接,导线与防盗终控器连接,防盗终控器与电源连接；所述车窗防护膜上设有防盗导线,所述防盗导线两端分别设有导电片,防盗导线上导电片通过接触模块上的触点与防盗终控器连接。当防盗导线发生变形或断开后,防盗终控器内的报警装置启动,通过无线模块发送到车主用户端报警器。本发明防盗车窗膜作为一种车辆防盗的新成员,将成为车主的福音,在车辆密集的地区,车主将不再担心偷盗者破窗进入车辆盗取物品的事件发生。<br/>5.专利文献2(cn103543739b)本发明提供了一种车窗防盗装置,印刷电路集成在车窗玻璃内侧,连接开关电路形成通路,由车载电源进行供电,开关电路的输出端连接驱动电路,防盗栅栏安装在车窗下部的车门内,当车窗玻璃破碎时,印刷电路短路,开关电路激活驱动电路工作,驱动防盗栅栏上升,挡住车窗。本发明结构简单,成本低廉,能够有效地在车主赶到现场前防止不法分子侵入车内,保护车内财物。<br/>6.专利文献3(cn106004995a)公开了一种通过手机软件远程控制汽车防流报警器的方法,属于通信技术领域,主要解决传统的汽车防盗报警器传输距离近、使用不方便的问题。它包括布防过程、报警过程、接警过程、撤防过程和定位过程,用于控制手机利用手机软件通过公众无线通信网络远程控制汽车防盗报警器,基于手机软件技术、手机地图技术和移动通信技术,利用控制手机通过手机软件经公众无线通信网络传输短信和语音信息进行远程控制汽车防盗报警器,从而实现了对汽车的远程防盗报警能。本发明简化了用户通过手机远程控制汽车防盗报警器的过程,缩短了操作时间,并且杜绝了由于短信格式复杂难记、输入麻烦或等待振铃次数带来的误操作,一简单快捷,使用非常方便。<br/><br/><b>技术实现要素：</b><br/>7.本发明主要为了解决车辆熄火停放车内无人时，车窗被非法砸碎以盗取车内财物的问题。现有的远程控制模块震动报警技术，易因鞭炮、风声等产生震动的环境因素影响，易在特殊节日、特殊天气等发出误报警的信息至车主手机，影响车主使用车辆的舒适性。<br/>8.为解决上述技术问题，本发明是采用如下技术方案实现的，结合附图说明如下：<br/>9.需要说明的是，在本文中，诸如第一和第二等之类的关系术语仅仅用来将一个实体或者操作与另一个实体或操作区分开来，而不一定要求或者暗示这些实体或操作之间存在任何这种实际的关系或者顺序。而且，术语“包括”、“包含”或者其任何其他变体意在涵盖非排他性的包含，从而使得包括一系列要素的过程、方法、物品或者设备不仅包括那些要素，而且还包括没有明确列出的其他要素，或者是还包括为这种过程、方法、物品或者设备所固有的要素。<br/>10.一种基于频谱分析的车窗远程防盗报警系统，包括车辆状态检测模块、远程控制单元、云端、手机端；<br/>11.所述车辆状态检测模块用来检测车辆处于车身防盗状态；<br/>12.所述远程控制单元通过数据网络将信息传送至云端，与手机进行通讯；<br/>13.云端下发短信信息至手机，手机端显示提示信息。<br/>14.进一步地，所述远程控制单元包括远程控制模块震动组件、远程控制模块声音组件、逻辑判断单元；<br/>15.所述远程控制模块震动组件用来检测车体震动；<br/>16.所述远程控制模块声音组件用来搜集声音，并将声音进行傅里叶变换为频谱，捕捉中心频点fx发送至逻辑判断单元；<br/>17.进一步地，所述逻辑判断单元内部存储车窗碎裂的频率范围f1《f《f2，接收远程控制模块声音组件发来的中心频点fx是否处于车窗碎裂的频率范围内，同时判断远程控制模块震动组件发来的车体震动信息，输出提示信息至云端。<br/>18.优选地，所述f1为44.52hz；<br/>19.优选地，f2为49.99hz。<br/>20.进一步地，所述数据网络为2g或3g或4g或5g数据网络。<br/>21.一种基于频谱分析的车窗远程防盗报警方法，包括以下步骤：<br/>22.步骤一、车辆状态检测模块检测车辆是否处于熄火设防状态；<br/>23.步骤二、远程控制激活车窗防盗模式；<br/>24.步骤三、远程控制模块震动组件检测车体是否有震动；<br/>25.步骤四、远程控制模块震动组件将震动信号发送至逻辑判断单元；<br/>26.步骤五、远程控制模块声音组件检测车体是否有声音；<br/>27.步骤六、远程控制模块声音组件将声音进行傅里叶变换为频谱，捕捉中心频点fx发送至逻辑判断单元；<br/>28.步骤七、逻辑判断单元将远程控制模块声音组件发来的中心频点与车窗碎裂的频率范围比较，判断是否处于车窗碎裂的频率范围内；<br/>29.步骤八、逻辑判断单元向云端发送车窗异常碎裂的信号；<br/>30.步骤九、云端向手机下发车窗异常碎裂报警提示。<br/>31.步骤十、重复步骤一至步骤九。<br/>32.与现有技术相比本发明的有益效果是：<br/>33.与现有技术相比，本发明在远程控制模块震动报警技术基础上，完善报警控制条件，增加声音频谱对比分析的判断，降低因单一振动条件误报警的概率。<br/>附图说明<br/>34.下面结合附图对本发明作进一步的说明：<br/>35.图1为本发明所述一种基于频谱分析的车窗远程防盗报警系统组成示意图；<br/>36.图2a为车窗碎裂声音时域图谱示意图；<br/>37.图2b为车窗碎裂频域图谱示意图；<br/>38.图3为本发明所述基于频谱分析的车窗远程防盗报警的方法控制流程图；<br/>具体实施方式<br/>39.为使本发明实施的目的、技术方案和优点更加清楚，下面将结合本发明实施例中的附图，对本发明实施例中的技术方案进行更加详细的描述。在附图中，自始至终相同或类似的标号表示相同或类似的元件或具有相同或类似功能的元件。所描述的实施例是本发明一部分实施例，而不是全部的实施例。下面通过参考附图描述的实施例是示例性的，旨在用于解释本发明，而不能理解为对本发明的限制。基于本发明中的实施例，本领域普通技术人员在没有作出创造性劳动前提下所获得的所有其他实施例，都属于本发明保护的范围。下面结合附图对本发明的实施例进行详细说明。<br/>40.在本发明的描述中，需要理解的是，术语“中心”、“纵向”、“横向”、“前”、“后”、“左”、“右”、“竖直”、“水平”、“顶”、“底”、“内”、“外”等指示的方位或位置关系为基于附图所示的方位或位置关系，仅是为了便于描述本发明和简化描述，而不是指示或暗示所指的装置或元件必须具有特定的方位、以特定的方位构造和操作，因此不能理解为对本发明保护范围的限制。<br/>41.下面结合附图对本发明作详细的描述：<br/>42.参阅图1，本发明基于频谱分析的车窗远程防盗报警系统包括以下组成：车辆状态检测模块、远程控制单元、云端、手机端，远程控制单元(包括：远程控制模块震动组件、远程控制模块声音组件、逻辑判断单元)。其中，车辆状态检测模块用来检测车辆处于车身防盗状态；远程控制单元可通过4g网络将信息传送至云端，与手机进行通讯；远程控制模块震动组件用来检测车体震动；远程控制模块声音组件用来搜集声音，并将声音进行傅里叶变换为频谱，捕捉中心频点fx发送至逻辑判断单元；逻辑判断单元内部已存储车窗碎裂的频点范围f1《f《f2，接收远程控制模块声音组件发来的中心频点fx是否处于车窗碎裂的频点范围内，同时判断远程控制模块震动组件发来的车体震动信息，输出提示信息至云端；云端下发短信信息至手机，手机端显示提示信息。根据matlab仿真信息，上文所述f1为44.52hz，f2为49.99hz。<br/>43.参阅图2a、图2b，当车辆熄火停放处于设防时，当远程控制模块震动组件检测到车辆震动且远程控制模块声音组件检测到声音时，远程控制模块声音组件对检测到的声音进行傅里叶变换，生成对应频谱，逻辑判断单元用此频谱的中心频点与车窗碎裂声音频点范围进行对比分析，此段频谱的中心频点处于车窗碎裂声音频点范围内且检测到车辆震动，则认为车窗被非法砸碎，远程控制单元将此信息上传至云端，云端发送信息至车主手机短信提示车辆可能遭到非法砸碎的危险，尽快查看车辆。<br/>44.参阅图3，一种基于频谱分析的车窗远程防盗报警方法，包括以下步骤：<br/>45.步骤一、车辆状态检测模块检测车辆是否处于熄火设防状态；<br/>46.步骤二、远程控制激活车窗防盗模式；<br/>47.步骤三、远程控制模块震动组件检测车体是否有震动；<br/>48.步骤四、远程控制模块震动组件将震动信号发送至逻辑判断单元；<br/>49.步骤五、远程控制模块声音组件检测车体是否有声音；<br/>50.步骤六、远程控制模块声音组件将声音进行傅里叶变换为频谱，捕捉中心频点fx发送至逻辑判断单元；<br/>51.步骤七、逻辑判断单元将远程控制模块声音组件发来的中心频点与车窗碎裂的频率范围比较，判断是否处于车窗碎裂的频率范围内；<br/>52.步骤八、逻辑判断单元向云端发送车窗异常碎裂的信号；<br/>53.步骤九、云端向手机下发车窗异常碎裂报警提示。<br/>54.步骤十、重复步骤一至步骤九。<br/>55.以上所述，仅为本发明的具体实施方式，但本发明的保护范围并不局限于此，任何熟悉本技术领域的技术人员在本发明揭露的技术范围内，凡在本发明的精神和原则之内所作的任何修改、等同替换和改进等，都应涵盖在本发明的保护范围之内。同时本说明书中未作详细描述的内容均属于本领域技术人员公知的现有技术。<br/>
+                    </div>
+                    <div class="gradBox"></div>
+                </div>
+                <div class="pages-module">
+    <a href="202111303058.html" class="page-item current">1</a>
+    <a href="202111303058_2.html" class="page-item">2</a>
+</div>
+
+                <!-- ========== 2. 下载按钮 ========== -->
+                <div class="download-wrapper">
+                    <a href="https://www.xjishu.com/zhuanli/down/28751807.html" class="btn-download" style="display: inline-flex; align-items: center; gap: 12px; background: linear-gradient(145deg, #107c07, #0d7005); color: #f6f6f6; font-weight: 700; font-size: 18px; padding: 14px 38px; border-radius: 60px; text-decoration: none; box-shadow: 0 8px 28px rgba(245, 138, 30, 0.45); transition: all 0.25s; border: 1px solid rgba(255,215,100,0.6); animation: glowPulse 2s infinite;">
+                        <span><i class="fas fa-file-pdf"></i> 完整全部详细技术资料下载</span>
+                    </a>
+                </div>
+
+                <!-- ========== 3. 信息列表 三行 (桌面/移动均为三行) ========== -->
+                <div class="info-grid">
+                    <div class="info-item"><span class="label">📌 声明</span><span class="value">该技术已申请专利。仅供学习研究，如用于商业用途，请联系技术所有人。</span></div>
+                    <div class="info-item"><span class="label">👨‍🔬 研发人员</span><span class="value">丛衍钞;于晓倩;王子军;赵文渤;盖沙沙;李镇瀛;魏佳勇;孙福鑫;梁海洋;钟鑫</span></div><div class="info-item"><span class="label">🏢 技术所有人</span><span class="value highlight">一汽奔腾轿车有限公司</span></div>
+                </div>
+
+                <!-- ========== 4. 发明人链接 ========== -->
+                <div id="showFMR" class="inventor-link">
+                    <a href="https://www.xjishu.com/fmr_28751807.html">我是此专利的发明人</a>
+                </div>
+                <div class="inventor-link" >
+<a id="linkFindInvestor" href="javascript:void(0);">我有科技项目，找投资人</a>
+</div>
+
+                <div id="showPageW" class="art-meta">
+                    <span>上一篇：<a href="https://www.xjishu.com/zhuanli/24/202111244126.html">用于核电反应堆芯端面研磨的机器人系统的制作方法</a></span><span>下一篇：<a  href="https://www.xjishu.com/zhuanli/41/202111244116.html">一种水分散粒剂生产线的制作方法</a></span>
+                </div>
+                <!-- ========== 5. 同类技术 ========== -->
+
+                
+                        <div class="col-box">
+                            <div class="col-box-header">同类技术</div>
+                            <div class="col-box-list">
+                                <ul>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/57/201911423551.html">压差式防盗报警系统的制作方法</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/29/201710146197.html">汽车网络式防盗报警方法及报警系统与流程</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/29/201810247677.html">车辆主动防盗系统及控制方法与流程</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/62/201010273763.html">一种基于3g、gps双层操控车载定位监控系统的制作方法</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/57/201310393366.html">一种防盗系统的制作方法</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/57/02139525.html">一种变压器远程防盗报警系统的制作方法</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/52/201210237815.html">Gprs网络远程变压器监测及防盗报警系统的制作方法</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/29/201420344702.html">一种电动车防盗跟踪装置制造方法</a></li>
+                    
+                        <li><a href="https://www.xjishu.com/zhuanli/29/201310222994.html">智能车载报警系统的制作方法</a></li>
+                    
+                        </ul>
+                </div>
+                 </div>
+                    
+
+                <!-- ========== 6. 留言板 ========== -->
+                <div class="comment-box-wrapper">
+                    <div class="comment-header">
+                        <span class="tit">网友评论留言</span>
+                        <span class="raty-tit">评论:
+                            0
+                            条</span>
+                    </div>
+
+
+                    <div class="comment-list">
+                        <ul>
+
+                            
+                            <li>还没有人留言。</li>
+                        </ul>
+                    </div>
+
+                    <div class="col-comment">
+                        <div class="comment-box">
+                            <textarea id="beizhu" cols="30" rows="3" class="form-control" placeholder="写下您的评论留言…" onkeydown="if(event.keyCode==13){add_fb('28751807'); return false;}"></textarea>
+                        </div>
+                        <div class="comment-footer">
+                            <div class="comment-text">文明评论，给您点赞！</div>
+                            <button class="btn btn-submit" onclick="add_fb('28751807')" id="tijiaohuifu">发布评论</button>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+        <!-- ========== 登录注册弹窗 ========== -->
+        
+<div class="login-overlay" id="loginOverlay">
+    <div class="login-panel">
+        <button class="login-close" onclick="closeLoginModal()">×</button>
+
+        <div class="login-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            手机用户登录 & 注册
+        </div>
+
+        <div class="login-subtitle" id="loginSubtitle">输入您的手机号，系统将自动引导您登录或注册</div>
+
+        <div class="login-form-group">
+            <input type="tel" id="mobileInput" class="login-input" placeholder="请输入你的手机号" maxlength="11" inputmode="numeric" pattern="[0-9]*">
+        </div>
+
+        <div class="toast-message" id="toastMessage"></div>
+
+        <div class="login-form-group password-group" id="passwordGroup">
+            <input type="password" id="passwordInput" class="login-input" placeholder="请输入密码">
+        </div>
+
+        <div class="login-form-group code-group" id="codeGroup">
+            <div class="code-input-row">
+                <input type="text" id="codeInput" class="login-input" placeholder="请输入验证码" maxlength="4" inputmode="numeric" pattern="[0-9]*">
+                <button type="button" class="resend-btn" id="resendBtn" disabled>重新发送</button>
+            </div>
+        </div>
+
+        <button class="login-action-btn" id="nextBtn">下一步</button>
+
+        <div class="action-buttons-group" id="actionButtons">
+            <button class="login-action-btn" id="actionBtn">登录</button>
+        </div>
+
+        <button class="login-action-btn" id="codeBtn" style="display: none;">验证</button>
+
+        <div class="login-agreement">
+            <span class="icon">✔</span> 我已同意 <span class="links"><a href="https://www.xjishu.com/about_10.html" target="_blank">《用户协议》</a></span>
+        </div>
+    </div>
+</div>
+    </div>
+    <script>
+        var xjishuUrl = "https://www.xjishu.com/";
+    </script>
+    <script src="https://www.xjishu.com/js/LeftMenu.js"></script>
+
+</body>
+</html>
+
+<script>
+    // 页面加载完成后执行，本页面独有的 JS 逻辑
+    // 1. 获取元素
+    var artBody = document.querySelector('.art-body');
+    var conBox = document.querySelector('.con-box');
+    var gradBox = document.querySelector('.gradBox');
+    var imgshows = document.getElementById('imgshows');
+    var patentText = document.getElementById('patentText');
+    var artHeight = artBody ? artBody.offsetHeight : 0;
+    var lenthgH = 1300;
+    
+    if (artHeight < lenthgH) {
+        lenthgH = artHeight / 2;
+    } else {
+        lenthgH = artHeight / 4;
+        if (lenthgH > 1300) {
+            lenthgH = 1300;
+        }
+    }
+   
+    // 检查 PboxDIV 是否存在
+    var hasPbox = document.querySelectorAll('div.PboxDIV').length > 0;
+    if (hasPbox) {
+        lenthgH = lenthgH + 250;
+    }
+
+    var tu = "1";
+
+    // 2. 图片加载逻辑（用原生 JS 替代 jQuery 的 $.ajax / img load）
+    var tu = "1";
+
+    if (tu != "") {
+        window.addEventListener('DOMContentLoaded', function () {
+            var img = document.querySelector('#imgshows img');
+
+            function adjustHeight(success) {
+                if (gradBox) gradBox.style.display = 'block';
+                if (conBox) {
+                    var h = success ? lenthgH + img.height : lenthgH;
+                    conBox.style.height = h + 'px';
+                    conBox.style.overflow = 'hidden';
+                }
+            }
+
+            if (!img) {
+                adjustHeight(false);
+                return;
+            }
+
+            // 图片已就绪（缓存命中 / 加载很快）
+            if (img.complete) {
+                // naturalWidth > 0 表示加载成功，0 表示失败
+                adjustHeight(img.naturalWidth > 0);
+            } else {
+                // 图片还没加载完，等事件
+                img.addEventListener('load', function () { adjustHeight(true); });
+                img.addEventListener('error', function () { adjustHeight(false); });
+            }
+        });
+    } else {
+        if (gradBox) gradBox.style.display = 'block';
+        if (conBox) {
+            conBox.style.height = lenthgH + 'px';
+            conBox.style.overflow = 'hidden';
+        }
+    }
+
+    // 3. 提取 title 文字赋值给 patentText
+    var titleTag = document.getElementsByTagName('title')[0];
+    if (titleTag) {
+        var titleText = titleTag.innerText;
+        var cleanText = titleText
+            .replace('的制作方法', '')
+            .replace('与流程', '')
+            .replace('一种', '')
+            .replace('的制造方法', '')
+            .replace('及其制造方法', '')
+            .replace('的方法', '')
+            .replace('及其制备方法', '')
+            .replace('及其工艺', '')
+            .replace('的装置', '')
+            .replace('装置', '')
+            .replace('_2', '')
+            .replace('_3', '')
+            .replace('\t', '');
+        if (patentText) {
+            patentText.value = cleanText;
+        }
+    }
+    //留言处理
+    function add_fb(pid) {
+        var tijiaoBtn = document.getElementById('tijiaohuifu');
+        var beizhu = document.getElementById('beizhu');
+
+        tijiaoBtn.innerHTML = "提交中...";
+        var con = beizhu.value;
+
+        if (con.length === 0) {
+            alert("请输入留言内容");
+            tijiaoBtn.innerHTML = "提交";
+            return;
+        }
+        fetch('https://www.xjishu.com/ashx/AddHuifu.ashx', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
+            },
+            body: 'pid=' + encodeURIComponent(pid) + '&c=' + encodeURIComponent(con) + '&tb=C&ty=1'
+        })
+            .then(function (response) { return response.json(); })
+            .then(function (json) {
+                if (json.data >= 1) {
+                    alert("留言成功！审核后可以看到。");
+                    beizhu.value = "";
+                    tijiaoBtn.innerHTML = "评论成功,等待审核";
+                } else if (json.data < 0) {
+                    alert("短时间禁止重复留言！");
+                } else {
+                    alert("留言失败，请联系管理员！");
+                }
+            })
+            .catch(function (err) {
+                alert("留言失败，请联系管理员！");
+                tijiaoBtn.innerHTML = "提交";
+            });
+    }
+
+</script>
+
+<script>
+    document.getElementById('linkFindInvestor').addEventListener('click', function () {
+        // 1. 请求你的 ashx 接口检查登录状态
+        fetch('https://www.xjishu.com/ashx/logins.ashx')
+            .then(response => response.text())
+            .then(data => {
+                // 2. 判断返回的数据
+                if (data.trim() === "0") {
+                    // 未登录：弹出登录框
+                    if (typeof openLoginModal === 'function') {
+                        openLoginModal();
+                    } else {
+                        alert("请先登录！");
+                    }
+                } else {
+                    // 已登录：直接跳转
+                    // 注意：这里使用你原本的跳转地址
+                    window.location.href = 'https://www.xjishu.com/huiyuan/addxm.aspx';
+                }
+            })
+            .catch(error => {
+                console.error('检查登录状态失败:', error);
+                alert("系统繁忙，请稍后再试");
+            });
+    });
+</script>
